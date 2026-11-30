@@ -1,9 +1,3 @@
-<div align="center">
-
-<a href="https://github.com/rtynbirf/polimat-hub"><img src="banner.png" width="100%" alt="polimat-hub — штандарт мастерской в каноне ORNAMENTAL MYTHO-REALISM"></a>
-
-</div>
-
 <!--ФОРЖ:МУЗА:НАЧАЛО-->
 <div align="center">
   <img src="https://cdn.jsdelivr.net/gh/rtynbirf/polimat-hub@main/repo-muse.svg" width="100%" alt="Муза polimat-hub: мастерская КЛЕЕ · ЛИНИЯ, кузня ПОЛИМАТ, раунд 12 · REVE=РЕВО" />
@@ -19,8 +13,20 @@
 
 | ФАЙЛОВ | ПАПОК | КОММИТОВ | ОБНОВЛЕНО | РЕЛИЗОВ |
 |---:|---:|---:|---|---:|
-| 272 | 25 | 220 | 2026-11-28 | 1 |
+| 277 | 28 | 234 | 2026-11-30 | 1 |
 <!--ФОРЖ:ПАСПОРТ:КОНЕЦ-->
+
+# polimat-hub
+
+<div align="center">
+
+<a href="https://github.com/rtynbirf/polimat-hub"><img src="banner.png" width="100%" alt="polimat-hub — штандарт мастерской в каноне ORNAMENTAL MYTHO-REALISM"></a>
+
+</div>
+
+
+
+
 
 # polimat-hub
 
