@@ -4,7 +4,7 @@ name: inventory-weekly
 
 on:
   schedule:
-    - cron: "17 5 * * 1"   # понедельник, нечётное время против шаблонных кронов
+    - cron: "40 6 * * 1"   # понедельник, нечётное время против шаблонных кронов
   workflow_dispatch:
 
 permissions:

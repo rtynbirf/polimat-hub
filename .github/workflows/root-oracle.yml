@@ -6,7 +6,7 @@ name: "root-oracle — оракул корня (П-23)"
 
 on:
   schedule:
-    - cron: "41 3 * * 4"
+    - cron: "30 5 * * 4"
   workflow_dispatch:
 
 permissions:
