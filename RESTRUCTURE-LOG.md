@@ -282,3 +282,13 @@ rumu — мембрана-пломба (не хвост), nous — правка 
 - Подтверждено: `yazyk-skvoz-epohi` v21 — каноническая финальная редакция; `language-through-the-ages` — предыдущая редакция, сохранённая исторически. Предыдущие поколения `polymath-atlas` и `polymath-atlas-v107` сохранены отдельно от текущего Gestalt canon. Удаление не предлагается.
 - `polymath-core`: README декларирует книгу общих органов, но показывает только главу `polymath-gen`; полнота покрытия оставлена UNKNOWN.
 - Актуальные blob SHA после уточнений: architecture `c46140009c18d48c5e5a8ac6aa6d1a3a4028592a`; matrix `335732cd519c9d45f64aa07ac2e5cd6cc83df514`.
+
+
+## 2026-12-05 · EXECUTABLE ACCOUNT ORGANISM GATE · SSOT repair
+
+- **Live evidence:** GitHub repository listing returned 91 bodies: 90 active + 1 archived. The previous `index/projects.json` contained 89 active descriptors.
+- **Direct repair:** added active `phoenix-engine` to `rtynbirf/index/projects.json`, with default-branch HEAD prefix `00e0d3088849`, size 1661 KB and repository description. Main commit: `b181aeb1e601fc2bd9fa909749db6f7a2bac796b`. Index now contains 90 active descriptors.
+- **Executable gate:** added `tools/account_organism_gate.py`. It compares live inventory JSON, index SSOT and the 91-row role matrix; reports missing/extra/duplicate records and incomplete active descriptors. It is read-only and never infers undocumented edges or performs destructive actions.
+- **Tests:** added `tests/test_account_organism_gate.py` with membership, archive handling, drift, duplicate and UNKNOWN-preservation cases; wired into `.github/workflows/smoke.yml`.
+- **Run:** `python3 tools/repo_inventory.py`, then `python3 tools/account_organism_gate.py --inventory audit/inventory-YYYY-MM-DD.json --index ../index/projects.json --matrix REPOSITORY-ROLE-MATRIX-2026-12-05.md --json-out audit/account-organism-report.json`.
+- **Boundary:** gate verifies membership and descriptor hygiene only. It does not claim semantic correctness of roles, prove graph edges, or audit every source file. Those require separate evidence-bearing checks.
