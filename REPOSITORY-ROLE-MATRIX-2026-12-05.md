@@ -23,7 +23,7 @@
 | 16 | `github-runbook` | GOVERNANCE / operations | Практическое руководство по настройкам GitHub | KEEP; runbook, не закон/конституция |
 | 17 | `commons` | RUNTIME / external integration | Сборка внешних open-source органов по consent/license/contracts | KEEP; интеграция внешних проектов, не дублировать cell-swarm |
 | 18 | `domovoy-tweaker` | SYSTEM / Windows product | Управление Windows как состоянием с ledger/drift/undo | KEEP; отдельный исполняемый продукт |
-| 19 | `polymath-atlas-v107` | FORMAL / audit framework | Версия evidence-ready audit framework, не theorem prover | KEEP; пометить поколение и ограничения |
+| 19 | `polymath-atlas-v107` | FORMAL / legacy generation | Предыдущее поколение операционного атласа | LEGACY; сохранить оригинал/историю, не считать текущим каноном |
 | 20 | `neutral-browser` | PRODUCT / browser | Отдельный браузерный движок/продукт | KEEP; самостоятельный lifecycle |
 | 21 | `uace-pml` | PRODUCT / AI export | Основной экспортёр диалогов и PML-структура | KEEP; кандидат на canonical core UACE |
 | 22 | `task-graph-propagator` | RUNTIME / graph engine | Универсальный пропагатор графа задач | KEEP; дать typed API и consumers |
@@ -36,7 +36,7 @@
 | 29 | `agryp` | RUNTIME / supervisor | PID1-процессный супервизор агентов | KEEP; runtime component |
 | 30 | `runtime-protocol` | RUNTIME / cell model | Исполняемая модель динамики клетки и фаз | KEEP; contract для клеток |
 | 31 | `web-evolution-1991-2026` | EXPOSITION / web history | Автономная веб-экспозиция | KEEP; самостоятельный артефакт с источниками |
-| 32 | `language-through-the-ages` | EXPOSITION / language | Семь исторических способов мыслить язык | BOUNDARY REVIEW с yazyk-skvoz-epohi |
+| 32 | `language-through-the-ages` | EXPOSITION / legacy edition | Предыдущая редакция темы языка, сохранённая как исторический оригинал | LEGACY; не удалять, ссылки и provenance сохранить |
 | 33 | `universal-agent` | RUNTIME / historical | Исторический универсальный агент | ARCHIVED; сохранить историю, не считать активным runtime |
 | 34 | `edinyy-svod` | GOVERNANCE / human constitution | Конституция Хозяина и процедура изменения канона | KEEP; human-owned constitutional source |
 | 35 | `release-vault` | CONTROL PLANE / release storage | Шифрованное хранение релизных ассетов | KEEP; не заменяет Git mirror |
@@ -50,23 +50,23 @@
 | 43 | `polymath-stckg-core` | FORMAL / knowledge graph | Проверяемый мост ST-CKG к Lean core | KEEP; explicit loss map |
 | 44 | `uace-polymat` | PRODUCT / browser tools | Userscripts и Cookie Vault bundle | BOUNDARY REVIEW с uace-pml; разделить core, packaging и products |
 | 45 | `combain-v2` | PRODUCT / messaging | Self-hosted messenger | KEEP; независимый продукт |
-| 46 | `polymath-atlas` | FORMAL / operational atlas | Операционный атлас/синтаксическая модель | KEEP; поколение/отношения с v107 и Gestalt формализовать |
+| 46 | `polymath-atlas` | FORMAL / legacy generation | Предыдущее поколение атласа перед Gestalt canon | LEGACY; сохранить оригинал и связь SUPERSEDED_BY |
 | 47 | `domovenok` | PRODUCT / home app | Командный центр задач/комнат/расходов дома | KEEP; продуктовый слой |
 | 48 | `polymat-hive` | RUNTIME / agent crew | Экипаж агентов на GitHub Actions | KEEP; orchestration pattern, границу с polymath-multiagent описать |
 | 49 | `polymath-multiagent` | RUNTIME / orchestration + semantic core | Мультиагентная оркестрация и интеграционный контур USE | KEEP; основной интегратор семантического устройства |
 | 50 | `POLYMATH-ATLAS-GESTALT-CANON` | FORMAL / Lean canon | Машинно-доказанный Gestalt/knowledge graph canon | KEEP; canonical Lean source |
-| 51 | `yazyk-skvoz-epohi` | EXPOSITION / language FSM | Языковая экспозиция как детерминированный автомат | BOUNDARY REVIEW с language-through-the-ages; определить отличие/канон |
+| 51 | `yazyk-skvoz-epohi` | EXPOSITION / canonical language | Каноническая финальная редакция v21, зафиксированная книгой ekspozicii | KEEP; canonical edition; supersedes language-through-the-ages |
 | 52 | `domovoy-ritual` | GOVERNANCE / agent lifecycle | Исполняемый FSM рабочего такта агента | KEEP; общая процедура, не account health |
 | 53 | `linguistic-code` | EXPOSITION / language experience | Интерактивный философский артефакт о языке/теле/опыте | KEEP; самостоятельный продукт |
 | 54 | `khozyain` | CONTROL PLANE / account FSM | Состояние и терминальные инварианты всего аккаунта | KEEP; account health/lifecycle authority |
 | 55 | `github-doctrine` | DERIVED / documentation book | Снимки repo-doctrine и github-runbook | DERIVED; read-only, source refs + generator |
 | 56 | `ekonomika` | DERIVED / research book | Снимки red-thread-debt-audit и rent-mechanism-q43 | DERIVED; read-only |
-| 57 | `uace` | DERIVED / product book | Снимки UACE source repos | DERIVED; read-only |
-| 58 | `lean-canon` | DERIVED / formal book | Снимки Lean/Gestalt/ST-CKG canonical repos | DERIVED; read-only |
+| 57 | `uace` | DERIVED / product book | Снимки uace-pml и uace-polymat | DERIVED; read-only; two source modules retained |
+| 58 | `lean-canon` | DERIVED / formal book | Снимки POLYMATH-ATLAS-GESTALT-CANON и polymath-stckg-core | DERIVED; read-only; earlier atlas generations remain historical |
 | 59 | `domovoy` | DERIVED / home book | Снимки шести органов Домового | DERIVED; read-only |
-| 60 | `ekspozicii` | DERIVED / exposition book | Снимки автономных HTML-экспозиций | DERIVED; read-only |
+| 60 | `ekspozicii` | DERIVED / exposition book | Снимки шести текущих экспозиций и historical previous language edition | DERIVED; read-only; yazyk-skvoz-epohi v21 is canonical |
 | 61 | `ruvson` | DERIVED / RUVSON book | Снимки песенной вселенной и смежных органов | DERIVED; read-only; edits only in source organs |
-| 62 | `polymath-core` | DERIVED / POLYMATH book | Книга общих органов POLYMATH | DERIVED; состав/генератор требуют уточнения |
+| 62 | `polymath-core` | DERIVED / POLYMATH book | Книга общих органов POLYMATH; README currently lists only polymath-gen | DERIVED; coverage UNKNOWN pending generator/tree audit |
 | 63 | `index` | CONTROL PLANE / SSOT | Машиночитаемый реестр проектов, refs и статусов | KEEP; schema owner for repo descriptors |
 | 64 | `free-man` | PRODUCT / browser privacy | Локальная блокировка трекеров/рекламы | KEEP; complements cell65-host |
 | 65 | `hologram` | CONTROL PLANE / integrity | Merkle/erasure-coded verification of account snapshot | KEEP; integrity only, not semantic truth |
@@ -104,6 +104,6 @@
 - Active/archived: 90 active + 1 archived (`universal-agent`).
 - Fork: `markitdown` (fork status is independent of active/archived).
 - Known derived books: `github-doctrine`, `ekonomika`, `uace`, `lean-canon`, `domovoy`, `ekspozicii`, `ruvson`, `polymath-core`.
-- Explicit boundary reviews: `language-through-the-ages` ↔ `yazyk-skvoz-epohi`; `uace-pml` ↔ `uace-polymat`; `polymath-atlas` ↔ `polymath-atlas-v107` ↔ `POLYMATH-ATLAS-GESTALT-CANON` ↔ `polymath-stckg-core`; `polymath-multiagent` ↔ `polymat-hive`; `free-man` ↔ `cell65-host` ↔ `svobodny-dom`.
+- Explicit boundary reviews: `uace-pml` ↔ `uace-polymat` (two modules, exact ownership/overlap); `polymath-multiagent` ↔ `polymat-hive`; `free-man` ↔ `cell65-host` ↔ `svobodny-dom`. Documented lineage: `language-through-the-ages` → `yazyk-skvoz-epohi` v21; `polymath-atlas`/v107 → Gestalt canon; both previous generations retained.
 
 **Матрица — первичная роль и целевое положение, а не доказательство всех технических связей.** Следующий этап для каждого BOUNDARY REVIEW — открыть исходники/контракты/потребителей, установить typed relation с evidence или оставить UNKNOWN.
