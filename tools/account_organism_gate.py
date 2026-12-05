@@ -63,6 +63,7 @@ def audit(inventory: dict[str, Any], index: dict[str, Any], matrix: list[str]) -
     matrix_set = set(matrix)
     index_set = set(index_names)
     live_set = set(live_names)
+    index_by_id = {p["id"]: p for p in projects if isinstance(p, dict) and p.get("id")}
 
     findings = {
         "live_missing_from_index": sorted(active_names - index_set),
@@ -81,6 +82,16 @@ def audit(inventory: dict[str, Any], index: dict[str, Any], matrix: list[str]) -
             p.get("id", "<unknown>") for p in projects
             if isinstance(p, dict) and p.get("status") == "ACTIVE"
             and not p.get("description")
+        ),
+        "index_ref_drift": sorted(
+            name for name in active_names
+            if name in index_by_id
+            and next((r.get("head_sha") for r in repos if r.get("name") == name), None)
+            and not next(r.get("head_sha") for r in repos if r.get("name") == name).startswith(str(index_by_id[name].get("ref", "")))
+        ),
+        "head_sha_unknown": sorted(
+            r["name"] for r in repos
+            if r.get("name") in active_names and not r.get("head_sha")
         ),
     }
     failures = sum(len(items) for items in findings.values())
