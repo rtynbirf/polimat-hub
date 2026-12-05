@@ -102,11 +102,11 @@
 - `polimat-task174` — протокол проверки канона и независимой приёмки.
 - `assembly-protocol` — исполняемая сборка/гейт и второй независимый исполнитель.
 - `singulyar-a0-audit` — независимые аудиторские пакеты и мутационные испытания.
-- `polymath-atlas` и `polymath-atlas-v107` — поколения операционного/доказательного атласа; поколения не смешивать.
+- `polymath-atlas` и `polymath-atlas-v107` — предыдущие поколения атласа; README `lean-canon` указывает их как прежние редакции, сохранённые в оригинальных репозиториях. Не считать текущими каноническими версиями без нового свидетельства.
 - `POLYMATH-ATLAS-GESTALT-CANON` — формальный Lean-канон графа знаний и доказательств.
 - `polymath-stckg-core` — мост ST-CKG к Lean-ядру с явной классификацией потерь.
 - `lean-canon` — производная книга/снимок Lean-канона, не источник правок.
-- `polymath-core` — книга общих органов POLYMATH; определить по главам, какие части являются только снимками.
+- `polymath-core` — производная книга общих органов POLYMATH; текущий README перечисляет только главу `polymath-gen`, поэтому полнота состава общего ядра = UNKNOWN до сверки дерева и генератора.
 - `lex-domus` — домовой claim-журнал; использует формат и проверки `lex-naturae`, не дублирует его валидатор.
 
 **Главная инженерная задача:** проверка сохранности смысла письменного текста должна быть самостоятельным исполняемым слоем. COMET/MetricX — сигналы оценивания, не доказательства истинности/сохранения смысла. Сопоставление пропозиций, участников, отношений, отрицания, модальности, чисел, времени, добавлений и пропусков должно иметь собственные свидетельства и UNKNOWN.
@@ -150,7 +150,7 @@
 Производные книги не должны становиться вторым источником истины. Сохранять снимки, дату, SHA источников, генератор и режим read-only; исправлять оригиналы и пересобирать книгу.
 
 - `web-evolution-1991-2026` — самостоятельная экспозиция.
-- `language-through-the-ages` и `yazyk-skvoz-epohi` — две близкие экспозиции по истории языка; требуется решение о каноническом продукте и явном различии второй версии, не сливать по похожему названию.
+- `yazyk-skvoz-epohi` — каноническая финальная редакция v21; `language-through-the-ages` — предыдущая редакция, сохранённая как исторический оригинал (это не основание удалять репозиторий). `ekspozicii` прямо фиксирует эту преемственность.
 - `linguistic-code` — интерактивный философский артефакт.
 - `ekspozicii` — книга-снимок набора экспозиций.
 - `github-doctrine` — книга-снимок `repo-doctrine` + `github-runbook`.
@@ -158,7 +158,7 @@
 - `domovoy` — книга-снимок шести органов Домового.
 - `ruvson` — книга-снимок органов RUVSON.
 - `lean-canon` — книга-снимок формальных атласов.
-- `polymath-core` — книга общих органов; проверить состав/полноту и точную роль.
+- `polymath-core` — книга общих органов; текущий README показывает только одну главу (`polymath-gen`), поэтому полнота общего ядра пока UNKNOWN.
 
 ### I. Границы, архивы и специальные носители
 - `door-zero` — намеренно пустой boundary/sentinel; не заполнять контентом и не удалять без доказательства, что контракт больше не нужен.
@@ -167,6 +167,19 @@
 - `release-vault` — зашифрованные release assets.
 - `markitdown` — fork, upstream-происхождение и лицензия должны быть явно отделены от собственного кода.
 - `rumu` — pointer/compatibility body; целостность пина должна быть проверяема.
+
+## 2.1. Реестр производных книг и доказанные источники
+
+| Книга | Источники, прямо перечисленные в README | Целевое правило |
+|---|---|---|
+| `github-doctrine` | `repo-doctrine`, `github-runbook` | read-only snapshot; правки только в двух оригиналах |
+| `ekonomika` | `red-thread-debt-audit`, `rent-mechanism-q43` | read-only snapshot; сохранять SHA глав |
+| `uace` | `uace-pml`, `uace-polymat` | read-only combined book; оба модуля имеют отдельные исходники |
+| `lean-canon` | `POLYMATH-ATLAS-GESTALT-CANON`, `polymath-stckg-core` | read-only final book; старые поколения атласа остаются в оригиналах |
+| `domovoy` | `domovenok`, `domovoy-tweaker`, `domovoy-ritual`, `khozyain`, `H-PE11-PHOENIX`, `os-forge` | read-only snapshot of six source organs |
+| `ekspozicii` | `yazyk-skvoz-epohi`, `web-evolution-1991-2026`, `windows-chronicle`, `linguistic-code`, `polymath-tools-atlas`, `global-video-platforms-registry`; previous `language-through-the-ages` edition retained historically | read-only; v21 is canonical language exposition |
+| `ruvson` | `ruvson-lyrics`, `ruvson-rse2`, `karaoke-dream`, `rumu`, `singulyar-llm`, `voice-atlas-llm` | read-only workshop book; `singulyar` is separate live product |
+| `polymath-core` | README currently lists only `polymath-gen` | declared scope is broader than visible chapter list; coverage UNKNOWN until generator/tree audit |
 
 ## 3. Контракт каждого репозитория
 
