@@ -274,3 +274,11 @@ rumu — мембрана-пломба (не хвост), nous — правка 
 - **Ключевой обнаруженный разрыв:** несколько AGENTS-файлов заявляют канонический статус; утверждение о наследовании произвольного AGENTS.md через default community health files не подтверждается моделью GitHub. Нужен PR-based synchronizer с сохранением локальных правил.
 - **Граница операции:** ни один репозиторий не удалён, не архивирован, не слит и не переписан; исходники и ветки органов не менялись. Это архитектурный/инвентарный этап, не завершённая реорганизация.
 - **Ветка:** `feat/account-organism-architecture-2026-12-05`. Дальше — проверка CI и review; только затем волны исправления SSOT, закона агентов и typed relations.
+
+
+## 2026-12-05 · ACCOUNT ORGANISM v2 · уточнение lineage и derived views
+
+- После чтения README производных книг и оригиналов уточнены доказанные отношения: `github-doctrine` ← repo-doctrine + github-runbook; `ekonomika` ← red-thread-debt-audit + rent-mechanism-q43; `uace` ← uace-pml + uace-polymat; `lean-canon` ← POLYMATH-ATLAS-GESTALT-CANON + polymath-stckg-core; `domovoy` ← шесть органов дома; `ekspozicii` ← шесть текущих экспозиций + сохранённая предыдущая редакция языка; `ruvson` ← шесть мастерских органов.
+- Подтверждено: `yazyk-skvoz-epohi` v21 — каноническая финальная редакция; `language-through-the-ages` — предыдущая редакция, сохранённая исторически. Предыдущие поколения `polymath-atlas` и `polymath-atlas-v107` сохранены отдельно от текущего Gestalt canon. Удаление не предлагается.
+- `polymath-core`: README декларирует книгу общих органов, но показывает только главу `polymath-gen`; полнота покрытия оставлена UNKNOWN.
+- Актуальные blob SHA после уточнений: architecture `c46140009c18d48c5e5a8ac6aa6d1a3a4028592a`; matrix `335732cd519c9d45f64aa07ac2e5cd6cc83df514`.
