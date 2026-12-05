@@ -94,7 +94,9 @@ def audit(inventory: dict[str, Any], index: dict[str, Any], matrix: list[str]) -
             if r.get("name") in active_names and not r.get("head_sha")
         ),
     }
-    failures = sum(len(items) for items in findings.values())
+    failures = sum(len(items) for key, items in findings.items() if key != "head_sha_unknown")
+    unknowns = len(findings["head_sha_unknown"])
+    verdict = "DRIFT" if failures else ("PASS_WITH_UNKNOWN" if unknowns else "PASS")
     return {
         "schema": "account-organism-audit/v1",
         "collected_at": inventory.get("collected_at"),
@@ -107,8 +109,9 @@ def audit(inventory: dict[str, Any], index: dict[str, Any], matrix: list[str]) -
             "matrix_total": len(matrix),
         },
         "findings": findings,
-        "verdict": "PASS" if failures == 0 else "DRIFT",
+        "verdict": verdict,
         "failure_count": failures,
+        "unknown_count": unknowns,
         "policy": {
             "destructive_actions": "never performed",
             "unknown_relations": "preserved as unknown; membership audit does not infer edges",
@@ -129,7 +132,7 @@ def main(argv: list[str] | None = None) -> int:
     print(rendered)
     if args.json_out:
         Path(args.json_out).write_text(rendered + "\n", encoding="utf-8")
-    return 0 if report["verdict"] == "PASS" else 1
+    return 0 if report["verdict"] == "PASS" else (2 if report["verdict"] == "PASS_WITH_UNKNOWN" else 1)
 
 
 if __name__ == "__main__":
