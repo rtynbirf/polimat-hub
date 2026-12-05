@@ -6,7 +6,7 @@
 | # | Репозиторий | Целевой домен | Каноническая ответственность | Целевое положение |
 |---:|---|---|---|---|
 | 1 | `cell65-host` | SYSTEM / browser autonomy | Сетевой узел, прокси и антицензорная инфраструктура | KEEP; дополнить контрактом к browser family |
-| 2 | `singulyar` | RUVSON / product | Главный офлайн-продукт и оркестратор песенной вселенной | KEEP; центральный потребитель корпуса и моделей |
+| 2 | `singulyar` | RUVSON / живое применение Semantic Core | PWA/offline-first среда человеческого взаимодействия: произведения, языки, текст, синхрон, голос, поиск, представления и выбор | KEEP; не только consumer: двунаправленная живая среда Semantic Core; semantic service ↔ human interaction; provenance и consent обязательны |
 | 3 | `singulyar-llm` | RUVSON / model | Локальная модель команд/голосового управления | KEEP; версионировать модель и inference contract |
 | 4 | `polymath-os` | RUNTIME / substrate | Суверенная базовая среда и системные слои | KEEP; substrate, не аккаунтный монолит |
 | 5 | `H-PE11-PHOENIX` | SYSTEM / Windows | WinPE, операционная сборка и память поставок | KEEP; отдельный Windows organ |
