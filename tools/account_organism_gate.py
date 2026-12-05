@@ -117,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
     rendered = json.dumps(report, ensure_ascii=False, indent=2)
     print(rendered)
     if args.json_out:
-        Path(args.json_out).write_text(rendered + "\\n", encoding="utf-8")
+        Path(args.json_out).write_text(rendered + "\n", encoding="utf-8")
     return 0 if report["verdict"] == "PASS" else 1
 
 
