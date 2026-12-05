@@ -292,3 +292,11 @@ rumu — мембрана-пломба (не хвост), nous — правка 
 - **Tests:** added `tests/test_account_organism_gate.py` with membership, archive handling, drift, duplicate and UNKNOWN-preservation cases; wired into `.github/workflows/smoke.yml`.
 - **Run:** `python3 tools/repo_inventory.py`, then `python3 tools/account_organism_gate.py --inventory audit/inventory-YYYY-MM-DD.json --index ../index/projects.json --matrix REPOSITORY-ROLE-MATRIX-2026-12-05.md --json-out audit/account-organism-report.json`.
 - **Boundary:** gate verifies membership and descriptor hygiene only. It does not claim semantic correctness of roles, prove graph edges, or audit every source file. Those require separate evidence-bearing checks.
+
+
+## 2026-12-05 · PIN-DRIFT GATE · расширение доказательств
+
+- `tools/repo_inventory.py` дополнен чтением `default_branch` и фактического commit SHA для каждого тела. Недоступный SHA остаётся null/UNKNOWN.
+- `tools/account_organism_gate.py` сравнивает фактический HEAD с pinned `index.projects.json.ref`; короткий pin принимается только если он является префиксом фактического SHA. Расхождение = DRIFT; недоступный HEAD = PASS_WITH_UNKNOWN, не ложное отрицание.
+- Добавлены тесты на pin drift и UNKNOWN; smoke run `47567609796` завершился SUCCESS.
+- Граница: это membership + pin integrity, не доказательство корректности семантических ролей и межрепозиторных рёбер.
