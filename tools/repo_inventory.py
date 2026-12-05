@@ -8,6 +8,7 @@ import json
 import os
 import sys
 import urllib.request
+from urllib.parse import quote
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -36,6 +37,22 @@ def main() -> int:
     except Exception:
         me = {}                          # installation-токен: /user недоступен — не врём, просто пусто
     repos, source = get_repos()
+    # Resolve each default-branch HEAD independently. Failures remain UNKNOWN,
+    # never silently copied from the index or inferred from a stale snapshot.
+    enriched = []
+    for r in repos:
+        row = dict(r)
+        branch = r.get("default_branch") or ""
+        row["head_sha"] = None
+        if branch:
+            try:
+                owner = r.get("owner", {}).get("login") or "rtynbirf"
+                commit = api(f"{API}/repos/{owner}/{r['name']}/commits/{quote(branch, safe='')}")
+                row["head_sha"] = commit.get("sha")
+            except Exception:
+                pass
+        enriched.append(row)
+    repos = enriched
     inventory = {
         "collected_at": date.today().isoformat(),
         "source": source,
@@ -47,6 +64,8 @@ def main() -> int:
         "repos": [
             {
                 "name": r["name"],
+                "default_branch": r.get("default_branch"),
+                "head_sha": r.get("head_sha"),
                 "private": r["private"],
                 "fork": r["fork"],
                 "language": r["language"],

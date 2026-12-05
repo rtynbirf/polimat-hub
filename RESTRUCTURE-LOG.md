@@ -260,3 +260,43 @@
 Ветка-хвост `rumu/membrane-2026-11-05` и dependabot-хвосты `nous` не тронуты:
 rumu — мембрана-пломба (не хвост), nous — правка без прямой команды Хозяина запрещена.
 | 11 | FIX | snake-гонка | дубль generate-snake.yml (SHA256 = snake.yml байт-в-байт) удалён из rtynbirf; concurrency-группа; коммит 5b4e7e0; свидетельство: пары прогонов 12:38/12:40, loser failure «Push to output branch» |
+
+
+---
+
+## 2026-12-05 · ACCOUNT ORGANISM v2 · полный структурный проход 91 репозитория
+
+- **Операция:** восстановлена актуальная архитектура аккаунта как единого организма специализированных репозиториев; создана целевая архитектура v2 и поимённая матрица ролей.
+- **Свидетельство инвентаризации:** GitHub API вернул 91 репозиторий (90 активных, 1 archived); README прочитан для каждого; recursive Git tree получен для каждого (91/91, без truncated); корневой AGENTS.md найден во всех 91 деревьях.
+- **Свидетельство реестров:** `index/projects.json` содержит 89 descriptors; среди активных GitHub repos отсутствует `phoenix-engine`. Archived `universal-agent` в активный SSOT не включается.
+- **Свидетельство архитектурного долга:** `karta/README.md` сообщает 25 нераздекодированных репозиториев; старый `ARCHITECTURE.md` основан на инвентаре 2026-11-08 (40 репозиториев). Он сохранён, но помечен историческим и указывает на v2.
+- **Новые артефакты:** `ARCHITECTURE-ACCOUNT-ORGANISM-v2.md` (blob SHA `5fc68135883486de42bb83619953ce5cf94c02db`); `REPOSITORY-ROLE-MATRIX-2026-12-05.md` (blob SHA `29ea7d4820216f2f115660c3d99773db96e669bc`). Матрица содержит 91 уникальную запись — проверено программно.
+- **Ключевой обнаруженный разрыв:** несколько AGENTS-файлов заявляют канонический статус; утверждение о наследовании произвольного AGENTS.md через default community health files не подтверждается моделью GitHub. Нужен PR-based synchronizer с сохранением локальных правил.
+- **Граница операции:** ни один репозиторий не удалён, не архивирован, не слит и не переписан; исходники и ветки органов не менялись. Это архитектурный/инвентарный этап, не завершённая реорганизация.
+- **Ветка:** `feat/account-organism-architecture-2026-12-05`. Дальше — проверка CI и review; только затем волны исправления SSOT, закона агентов и typed relations.
+
+
+## 2026-12-05 · ACCOUNT ORGANISM v2 · уточнение lineage и derived views
+
+- После чтения README производных книг и оригиналов уточнены доказанные отношения: `github-doctrine` ← repo-doctrine + github-runbook; `ekonomika` ← red-thread-debt-audit + rent-mechanism-q43; `uace` ← uace-pml + uace-polymat; `lean-canon` ← POLYMATH-ATLAS-GESTALT-CANON + polymath-stckg-core; `domovoy` ← шесть органов дома; `ekspozicii` ← шесть текущих экспозиций + сохранённая предыдущая редакция языка; `ruvson` ← шесть мастерских органов.
+- Подтверждено: `yazyk-skvoz-epohi` v21 — каноническая финальная редакция; `language-through-the-ages` — предыдущая редакция, сохранённая исторически. Предыдущие поколения `polymath-atlas` и `polymath-atlas-v107` сохранены отдельно от текущего Gestalt canon. Удаление не предлагается.
+- `polymath-core`: README декларирует книгу общих органов, но показывает только главу `polymath-gen`; полнота покрытия оставлена UNKNOWN.
+- Актуальные blob SHA после уточнений: architecture `c46140009c18d48c5e5a8ac6aa6d1a3a4028592a`; matrix `335732cd519c9d45f64aa07ac2e5cd6cc83df514`.
+
+
+## 2026-12-05 · EXECUTABLE ACCOUNT ORGANISM GATE · SSOT repair
+
+- **Live evidence:** GitHub repository listing returned 91 bodies: 90 active + 1 archived. The previous `index/projects.json` contained 89 active descriptors.
+- **Direct repair:** added active `phoenix-engine` to `rtynbirf/index/projects.json`, with default-branch HEAD prefix `00e0d3088849`, size 1661 KB and repository description. Main commit: `b181aeb1e601fc2bd9fa909749db6f7a2bac796b`. Index now contains 90 active descriptors.
+- **Executable gate:** added `tools/account_organism_gate.py`. It compares live inventory JSON, index SSOT and the 91-row role matrix; reports missing/extra/duplicate records and incomplete active descriptors. It is read-only and never infers undocumented edges or performs destructive actions.
+- **Tests:** added `tests/test_account_organism_gate.py` with membership, archive handling, drift, duplicate and UNKNOWN-preservation cases; wired into `.github/workflows/smoke.yml`.
+- **Run:** `python3 tools/repo_inventory.py`, then `python3 tools/account_organism_gate.py --inventory audit/inventory-YYYY-MM-DD.json --index ../index/projects.json --matrix REPOSITORY-ROLE-MATRIX-2026-12-05.md --json-out audit/account-organism-report.json`.
+- **Boundary:** gate verifies membership and descriptor hygiene only. It does not claim semantic correctness of roles, prove graph edges, or audit every source file. Those require separate evidence-bearing checks.
+
+
+## 2026-12-05 · PIN-DRIFT GATE · расширение доказательств
+
+- `tools/repo_inventory.py` дополнен чтением `default_branch` и фактического commit SHA для каждого тела. Недоступный SHA остаётся null/UNKNOWN.
+- `tools/account_organism_gate.py` сравнивает фактический HEAD с pinned `index.projects.json.ref`; короткий pin принимается только если он является префиксом фактического SHA. Расхождение = DRIFT; недоступный HEAD = PASS_WITH_UNKNOWN, не ложное отрицание.
+- Добавлены тесты на pin drift и UNKNOWN; smoke run `47567609796` завершился SUCCESS.
+- Граница: это membership + pin integrity, не доказательство корректности семантических ролей и межрепозиторных рёбер.

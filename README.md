@@ -74,8 +74,11 @@
 |---|---|
 | `KOSSYAKI-2026-11-08.md` | **ЧИТАТЬ ПЕРВОМУ**: полный нумерованный список недоделок и косяков аккаунта + что исправлено; блоки Хозяина помечены |
 | `ARCHITECTURE.md` | Целевая архитектура репозиториев аккаунта: кластеры, канон, правила |
+| `ARCHITECTURE-ACCOUNT-ORGANISM-v2.md` | Целевая архитектура единого организма по срезу 91 репозитория (2026-12-05) |
+| `REPOSITORY-ROLE-MATRIX-2026-12-05.md` | Поимённая матрица ролей и целевого положения всех 91 репозитория |
 | `RESTRUCTURE-LOG.md` | Журнал операций реструктуризации с машинными свидетельствами |
-| `tools/repo_inventory.py` | Полная опись аккаунта: API → JSON/CSV, без памяти, только вывод |
+| `tools/repo_inventory.py` | Полная опись аккаунта: API → JSON, без памяти, только вывод |
+| `tools/account_organism_gate.py` | Исполняемая сверка live inventory ↔ index SSOT ↔ матрица ролей; без разрушительных действий |
 | `tools/verify_architecture.py` | Проверка соответствия аккаунта целевой архитектуре: дубли, размеры, гигиена |
 | `audit/inventory-2026-11-08.json` | Снимок-сверка аккаунта на дату мандата (41 репозиторий) |
 
@@ -84,6 +87,7 @@
 ```bash
 export GITHUB_TOKEN="***"         # реальный токен НЕ пишется в файлы — только в переменную окружения
 python3 tools/repo_inventory.py    # опись → audit/inventory-<дата>.json
+python3 tools/account_organism_gate.py --inventory audit/inventory-<дата>.json --index ../index/projects.json --matrix REPOSITORY-ROLE-MATRIX-2026-12-05.md
 python3 tools/verify_architecture.py audit/inventory-2026-11-08.json   # сверка с архитектурой
 ```
 
