@@ -15,13 +15,13 @@ SPEC.loader.exec_module(GATE)
 class AccountOrganismGateTests(unittest.TestCase):
     def setUp(self):
         self.inventory = {"collected_at": "2026-12-05", "repos": [
-            {"name": "alpha", "archived": False},
-            {"name": "beta", "archived": False},
+            {"name": "alpha", "archived": False, "head_sha": "a" * 40},
+            {"name": "beta", "archived": False, "head_sha": "b" * 40},
             {"name": "old", "archived": True},
         ]}
         self.index = {"owner": "rtynbirf", "projects": [
-            {"id": "alpha", "status": "ACTIVE", "ref": "a" * 40, "description": "A"},
-            {"id": "beta", "status": "ACTIVE", "ref": "b" * 40, "description": "B"},
+            {"id": "alpha", "status": "ACTIVE", "ref": "a" * 12, "description": "A"},
+            {"id": "beta", "status": "ACTIVE", "ref": "b" * 12, "description": "B"},
         ]}
 
     def test_exact_membership_passes_and_archived_is_excluded_from_ssot(self):
@@ -40,6 +40,18 @@ class AccountOrganismGateTests(unittest.TestCase):
     def test_unknown_relationships_are_not_inferred(self):
         report = GATE.audit(self.inventory, self.index, ["alpha", "beta", "old"])
         self.assertIn("unknown", report["policy"]["unknown_relations"])
+
+    def test_live_head_drift_is_detected(self):
+        self.inventory["repos"][0]["head_sha"] = "c" * 40
+        report = GATE.audit(self.inventory, self.index, ["alpha", "beta", "old"])
+        self.assertEqual(report["findings"]["index_ref_drift"], ["alpha"])
+        self.assertEqual(report["verdict"], "DRIFT")
+
+    def test_unknown_head_is_not_misreported_as_false(self):
+        self.inventory["repos"][0]["head_sha"] = None
+        report = GATE.audit(self.inventory, self.index, ["alpha", "beta", "old"])
+        self.assertEqual(report["verdict"], "PASS_WITH_UNKNOWN")
+        self.assertEqual(report["unknown_count"], 1)
 
     def test_duplicates_are_reported(self):
         report = GATE.audit(self.inventory, self.index, ["alpha", "alpha", "beta", "old"])
