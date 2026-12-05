@@ -181,6 +181,10 @@
 | `ruvson` | `ruvson-lyrics`, `ruvson-rse2`, `karaoke-dream`, `rumu`, `singulyar-llm`, `voice-atlas-llm` | read-only workshop book; `singulyar` is separate live product |
 | `polymath-core` | README currently lists only `polymath-gen` | declared scope is broader than visible chapter list; coverage UNKNOWN until generator/tree audit |
 
+## 2.2. Исполняемый membership/pin gate
+
+В `tools/account_organism_gate.py` реализована read-only сверка трёх представлений: live GitHub inventory, `index/projects.json` и поимённая матрица ролей. `tools/repo_inventory.py` получает default branch и фактический HEAD SHA каждого доступного репозитория. Gate обнаруживает пропуски, лишние записи, дубликаты, неполные descriptors и pin drift. Недоступный HEAD выдаётся как UNKNOWN и не объявляется ложным drift. Gate не выводит семантические рёбра из совпадения названий и не выполняет destructive actions. Offline tests подключены к smoke workflow.
+
 ## 3. Контракт каждого репозитория
 
 В `index/projects.json` должен появиться единый descriptor (следующая совместимая схема, не ломая текущих потребителей):
