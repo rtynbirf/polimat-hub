@@ -24,7 +24,7 @@
 | cell-swarm | docs/initiative-continuity · [#31](https://github.com/rtynbirf/cell-swarm/pull/31) | Указатель из локального AGENTS.md | OPEN, not merged |
 | repo-doctrine | docs/initiative-continuity · [#72](https://github.com/rtynbirf/repo-doctrine/pull/72) | Указатель из локального AGENTS.md | OPEN, not merged |
 | singulyar | docs/spatial-project-v2 · [#124](https://github.com/rtynbirf/singulyar/pull/124) | Пакет пространственного проекта v2; указатель инициативы ещё требуется добавить | OPEN, not merged |
-| .github | docs/account-initiative-discovery-20261207 · PR создаётся/проверяется в этой волне | Канонический платформенный AGENTS.md указывает на реестр инициатив и существующие SSOT | см. PR после открытия |
+| .github | docs/account-initiative-discovery-20261207 · [PR #30](https://github.com/rtynbirf/.github/pull/30) | Канонический платформенный AGENTS.md указывает на реестр инициатив и существующие SSOT | OPEN, not merged |
 
 ## Проверки PR (точные HEAD на момент обхода)
 - rtynbirf#17, head 8a2f67190858956d43e5987f06fa74ae53f5e225: летопись-страж, protocol-verify, CodeQL, zizmor завершились `action_required`; не считать success.
