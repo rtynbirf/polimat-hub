@@ -84,3 +84,12 @@ blob-ша текущего баннера); иначе тишина: 0 комм�
 звёзды 0→0), а не каждое касание. Данных API нет — молчать, не рисовать.
 ЖИВАЯ КАРТА — тот же sha-дедуп. Хелпер дедупа: zhivoe_litso_commit.py.
 Маркер блока: r21-ДЕДУП. REVE=РЕВО
+
+
+<!-- ACCOUNT-INITIATIVE-REGISTRY:BEGIN -->
+## Реестр инициатив аккаунта
+
+После обязательного локального порядка чтения сверяй [реестр инициатив аккаунта](https://github.com/rtynbirf/rtynbirf/blob/docs/initiative-continuity/INITIATIVES.md) (PR [rtynbirf#17](https://github.com/rtynbirf/rtynbirf/pull/17)). Роли и положение органов бери из этой действующей [матрицы 91 репозитория](./REPOSITORY-ROLE-MATRIX-2026-12-05.md), состав и refs — из [index/projects.json](https://github.com/rtynbirf/index/blob/main/projects.json). Не создавай параллельную карту или реестр.
+
+Реестр инициатив не заменяет локальные задачи, полномочия, audit register и operating protocol. Не назначай органу работу по одному упоминанию; если прямой вклад не доказан, оставляй UNKNOWN / NO DIRECT TASK.
+<!-- ACCOUNT-INITIATIVE-REGISTRY:END -->
