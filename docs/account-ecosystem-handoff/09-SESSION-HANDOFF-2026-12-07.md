@@ -26,7 +26,7 @@
 | singulyar | docs/spatial-project-v2 · [#124](https://github.com/rtynbirf/singulyar/pull/124) | Пакет пространственного проекта v2; указатель инициативы добавлен в этот PR; проверки на новом HEAD наблюдаются | OPEN, not merged |
 | .github | docs/account-initiative-discovery-20261207 · [PR #30](https://github.com/rtynbirf/.github/pull/30) | Канонический платформенный AGENTS.md указывает на реестр инициатив и существующие SSOT | OPEN, not merged; workflow action_required |
 | polimat-hub | docs/account-initiative-discovery-20261207 · [PR #113](https://github.com/rtynbirf/polimat-hub/pull/113) | AGENTS.md, handoff README, audit register, срез 09 | OPEN, not merged; PR-runs не обнаружены |
-| H-PE11-PHOENIX | docs/account-initiative-discovery-20261207 · [PR #14](https://github.com/rtynbirf/H-PE11-PHOENIX/pull/14) | AGENTS.md + append-only worklog Task ID 22 | OPEN, not merged; protocol/страж/CodeQL success |
+| H-PE11-PHOENIX | docs/account-initiative-discovery-20261207 · [PR #14](https://github.com/rtynbirf/H-PE11-PHOENIX/pull/14) | AGENTS.md + append-only worklog Task ID 22 | MERGED squash `b8d0f94f31b44f87257966a13bfdef5d5fd3ee00`; 3/3 checks success |
 
 ## Проверки PR (точные HEAD на момент обхода)
 - rtynbirf#17: текущий head `f576279fd3b9d72b4c5bd231a63cc0483f367a8b` — PR-runs не обнаружены; непосредственно перед последним изменением registry head `01e9ea5b…` четыре workflow завершились `action_required`, API показал 0 jobs. Для нового HEAD статус неизвестен до нового запуска.
@@ -48,7 +48,7 @@
 
 ## Продолжить отсюда
 
-**Следующее конкретное действие:** завершить review семирепозиторного пилота: дождаться checks на точных HEAD, выяснить action_required в root/.github, затем расширять следующей волной только после подтверждения безопасного шаблона.
+**Следующее конкретное действие:** завершить оставшиеся 6 PR пилота: дождаться/разобрать checks на точных HEAD, выяснить action_required в root/.github/cell-swarm, затем расширять следующей волной только после подтверждения безопасного шаблона.
 
 **Почему оно следующее:** account handoff §4 запрещает массовое распространение до доказательства idempotency, rollback и сохранения локальных отличий.
 
