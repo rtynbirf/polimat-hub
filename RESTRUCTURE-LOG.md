@@ -449,3 +449,64 @@ rumu — мембрана-пломба (не хвост), nous — правка 
 ### Дополнительный вердикт
 
 Из 11 sitemap omissions: один явный noindex (·49), один объект ошибочно типизирован как дверь (·50), девять без noindex (·51, ·52, ·57–·63). Поэтому следующий шаг — классификация surface lifecycle, а не массовая генерация sitemap.
+
+
+---
+
+
+
+## 2026-12-06 · CORRECTION + SINGULYAR-LINK BOUNDARY + REAL RUVSON PILOT
+
+### A. Correction to the previous SINGULAR-LINK finding
+
+Withdraw the earlier claim that the SINGULAR-LINK page path returned 404. The exact folder spelling is **SINGULYAR-LINK** (with Y): the root Singulyar index links to СВЯЗЬ/SINGULYAR-LINK-0.7.0/public/index.html, which exists on branch rumu. The earlier negative result came from my query spelling SINGULAR-LINK without Y. This was an audit-query error, not a missing file or broken route. Preserve the earlier observation as a revision trail, but do not use it as current evidence.
+
+Current source pins:
+- folder entry point: СВЯЗЬ/SINGULYAR-LINK-0.7.0/public/index.html (SHA 51502840…);
+- package.json (SHA f58798481138e0f7d83f93eed670e171788b1d53);
+- Dockerfile (SHA 01adb87d777ac4f517ccf9680554256a8be65118);
+- server/index.mjs (SHA 44d2fce244fd11c0f911f1e7cd419a336fe232b8);
+- public/app.js (SHA 3eb93ab576278861e5b3f420a6db992c87e82de6);
+- public/use-translation-bridge.js (SHA c8761cb6e2d75d5c8b42d4e9a1715055a48c2c00);
+- public/use-result-transport.js (SHA c7cd4c842d98686ee787e5336e42fe39ce9a4924);
+- tests/use-translation-bridge.test.mjs (SHA dd2d69702dbdb9a3decb3ef908660a8a6f2ac016);
+- tests/use-result-transport.test.mjs (SHA a05e466290debc0bd15346266aceacccd4aeee5b).
+
+### B. Repository boundary: SINGULYAR-LINK
+
+package.json declares name=singulyar-link, version=0.7.0, private=true, Node >=20, dependencies werift and ws, and independent start/test/check/test:e2e scripts. The folder has its own server entry point, Dockerfile, PWA public surface, translation core, transport bridges and tests. This is a **HIGH-CONFIDENCE REPOSITORY-EXTRACTION CANDIDATE**, not an absent implementation: the code already exists inside singulyar.
+
+The current evidence supports independent build/run/test boundaries. Before extraction, verify independent release ownership and deployment lifecycle, enumerate every relative asset and workflow dependency, then split history with git subtree/filter-repo rather than copying files. Preserve the old site route as a compatibility link/redirect and update account index, site registry, CI pins and relation ledger. Do not merge this product into combain-v2: combain-v2 has a different Express/SQLite persistent-messenger architecture; no shared code or direct dependency was found.
+
+### C. USE bridge state: contract exists; live UI wiring remains unproven
+
+The Singulyar Link folder contains use-translation-bridge.js and use-result-transport.js, with tests. The peer workflow polimat-multiagent/.github/workflows/use-integration-tests.yml (SHA 38df5519e888d1a6bdb4b9c940051a3aac576b78) pins the Singulyar source at commit 53024d7… and runs peer integration tests, including use-result-transport.test.mjs. Therefore the bridge contract is CI-tested at the peer level; do not claim that transport tests are wholly absent.
+
+However, public/app.js does not import either bridge module. It uses its existing local translateIncoming / translate.js path. The current UI therefore has no observed runtime call through the USE result transport. The bridge modules and their peer tests prove component-level contract compatibility, not a live user-to-USE transaction.
+
+The current USE task register (SHA 2a15f11dd7e0fee6c97463300c74f1f067606c86) marks USE-019/020 as completed and USE-056 (real RUVSON pilot) as OPEN. USE-050/051/054/055 also require state/acceptance reconciliation: task rows remain OPEN in places where the prose references closed/merged PRs or peer CI. PR #56 was explicitly closed as superseded by PR #68. The task register remains the authority for task state, but it should record whether OPEN means implementation absent, acceptance pending, or live pilot not run.
+
+### D. RUVSON track 64: exact source is available and matched
+
+At rtynbirf/ruvson commit d848e304890b01998585da0a293c9041bb4d0ea7, manifest glavy/ruvson-lyrics/download/RUVSON_ТЕКСТЫ_71_ПЛОМБЫ.json has SHA f1a5c8f741b41997464d638d919f89c9fe24bead and counts 71 songs = 68 clean + 3 ASR. Entry n=64:
+- title: Когда теряем (feat OutShadow)
+- source: ruvson-lyrics/download/64_Когда_теряем_feat_OutShadow_ЧИСТОВИК.txt
+- YouTube ID: rWpYxmFjm9g
+- duration: 3:51
+- manifest sha256_source: f4de2cb47f4f6d1cd7cee011c6a1dd6d111cd87f68d4ea1f35a058801a4ae591
+
+The same source file in rtynbirf/ruvson-lyrics and the mirrored rtynbirf/ruvson/glavy/ruvson-lyrics has identical Git blob SHA d340c7d697db750a9428b97412b4ae94cb2a6944. In singulyar/СИНГУЛЯР_32_СЦЕНА.html (SHA d0ae7dd1767c613d2ffc1706f619bc89e36e16eb), the song object with id rWpYxmFjm9g contains 48 lyric lines; normalized comparison with the canonical source file is exact 48/48. This is a verified pilot source, not a guessed title match.
+
+### E. Actual end-to-end gap and next implementation
+
+The next implementation is not to invent another Semantic Core repository. It is to complete the existing USE path on the real track64 source:
+1. Bind the track64 source bytes, source SHA256, song ID and provenance into a StartRun/source-evidence contract.
+2. Wire the existing browser translation bridge and result transport into the actual Singulyar user flow (page32 or an explicitly chosen review surface); app.js currently does not do this.
+3. Use the existing authenticated capability flow and USE translation-result ingress; retain processor/model/version, language pair, output hash and uncertainty.
+4. Return a ReviewPackage to the live Singulyar session, capture one authenticated HumanChoice, and send the decision/evidence back to USE.
+5. Verify the full round trip on track64, including source preservation, processor results, semantic audit, review decision, outbox/readback/replay and Nemoy witness.
+6. Only after that, decide whether the SINGULYAR-LINK extraction is an independent repo release or remains a separately versioned package inside the Singulyar monorepo.
+
+### F. Repository creation boundary
+
+No new repository has been created. The available GitHub connection can update existing repositories and create branches/PRs, but it does not expose a repository-creation operation. The extraction candidate and history-preserving migration contract are now documented; do not pretend a new repository exists.
