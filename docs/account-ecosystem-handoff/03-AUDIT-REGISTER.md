@@ -5,11 +5,11 @@
 | ID | Приоритет | Область | Наблюдение | Статус | Следующий шаг |
 |---|---|---|---|---|---|
 | R-001 | P0 | repo-doctrine | Репозиторий обнаружен публичным, хотя документация описывает его как приватный | CONFIRMED / DECISION-REQUIRED | Подготовить варианты и последствия; ничего не менять без отдельного решения |
-| R-002 | P1 | .github | README сообщает 88/87, live inventory был 91/90 | CONFIRMED / NEEDS-RECHECK | Найти источник счётчика, переснять и исправить после определения SSOT |
+| R-002 | P1 | .github | README сообщает 88/87, live inventory был 91/90 | **FIXED 2026-12-07** | Счёт 91/90/85 @2026-12-07 записан в маркере ФОРЖ:АККАУНТ с источниками (squash `24a7fd9a21`) |
 | R-003 | P1 | index | 90 уникальных ACTIVE descriptors соответствовали 90 активным репозиториям; 1 архивный отсутствовал в active index | CONFIRMED / NEEDS-RECHECK | Пересверить все SHA/ref и актуальность статусов |
 | R-004 | P1 | karta | Issues #24/#26/#27 сообщают дрейф commits_total генератора/API | CONFIRMED | Воспроизвести на одном repo, проверить pagination/cache/rate limit/time window |
 | R-005 | P1 | repo-doctrine | Issues #68/#70 содержат одинаковое описание 204 проблемных pin | CONFIRMED / NEEDS-RECHECK | Сравнить скан-время, pin list, comments; определить один canonical tracking issue |
-| R-006 | P1 | polimat-hub | PR #109 и #110 были открыты; по 4 CI checks успешно на момент проверки | CONFIRMED / NEEDS-RECHECK | Повторно проверить diff, base freshness, review, checks |
+| R-006 | P1 | polimat-hub | PR #109 и #110 были открыты; по 4 CI checks успешно на момент проверки | **PARTIALLY-CLOSED 2026-12-07** | #109 MERGED `e4d3c94a19` (CI 4/4 наблюдено, шов пентады решён: ledger 41); #110 — DRAFT, review следующей волной |
 | R-007 | P1 | polimat-hub | В журнале упомянута ветка feat/account-organism-architecture-2026-12-05, прежний точечный поиск не нашёл её | UNKNOWN | Проверить refs и историю журнала; не делать вывод о потере ветки без доказательств |
 | R-008 | P2 | Fleet | Полный workflow inventory 91 репозитория не завершён | UNKNOWN | Собрать по репозиториям и workflows с pagination |
 | R-009 | P2 | Fleet | Полная проверка tests/build/runtime не проводилась | UNKNOWN | Классифицировать проекты по стеку/критичности и запускать применимые проверки |
@@ -33,3 +33,5 @@
 ## Ключ backlog
 
 Использовать уникальный ключ `owner/repo#number`. Не суммировать contribution activity как backlog. Не закрывать duplicate-candidate, пока не подтверждены одинаковая причина, период и набор доказательств.
+| R-009 | P2 | Fleet | 134 открытых PR = 119 dependabot + 15 содержательных (6 ready / 9 draft), срез 2026-12-07 | CONFIRMED | Сливать ready по одному с наблюдением CI: singulyar #113→#114, nemoy-svidetel #5, polymat-hive #21, затем singulyar #124; dependabot — волнами по репо |
+| R-010 | P1 | singulyar | EIR/semantic-core поток: #113 ready, #114 ready (поверх #113), #119/#120 draft (ядро сохранения смысла v0.1), #123 draft (CI cancelled≠green) | CONFIRMED | Держать порядок #113→#114→(#119,#120,#123), не сливать draft без review |
