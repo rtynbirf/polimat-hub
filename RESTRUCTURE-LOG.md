@@ -300,3 +300,213 @@ rumu — мембрана-пломба (не хвост), nous — правка 
 - `tools/account_organism_gate.py` сравнивает фактический HEAD с pinned `index.projects.json.ref`; короткий pin принимается только если он является префиксом фактического SHA. Расхождение = DRIFT; недоступный HEAD = PASS_WITH_UNKNOWN, не ложное отрицание.
 - Добавлены тесты на pin drift и UNKNOWN; smoke run `47567609796` завершился SUCCESS.
 - Граница: это membership + pin integrity, не доказательство корректности семантических ролей и межрепозиторных рёбер.
+
+
+---
+
+
+## 2026-12-06 · SITE ↔ REPOSITORY CROSSWALK · первый evidence-bearing проход
+
+### 1. Границы и источники
+
+Это аудит исходников GitHub, не заявление о проверенной браузерной доступности каждой опубликованной страницы. Все 51 локальных пути из 52 дверей реестра были получены из rtynbirf/singulyar@rumu через Contents API; ·56 — внешний адрес. Никаких репозиториев, веток или файлов продукта не создавалось и не удалялось.
+
+Опорные снимки:
+- аккаунт: 91 репозиторий = 90 active + 1 archived; существующая матрица polimat-hub/REPOSITORY-ROLE-MATRIX-2026-12-05.md содержит 91 уникальную запись (SHA 7a28d0f9c53bf3a71df4a4b7a45ccee437d5020e);
+- архитектура аккаунта v2: polimat-hub/ARCHITECTURE-ACCOUNT-ORGANISM-v2.md (SHA c2023e52c03ce7bf6bb4569aa6b28ef474c33472);
+- singulyar/data/versions.json @ rumu: SHA 330e9689557de055ae0f1cfb6049e9392f252957;
+- singulyar/index.html @ rumu: SHA 71f9331de2bac18f6e48922a8d566e179d049c76;
+- singulyar/sitemap.xml @ rumu: SHA af0f9e81e2f9ebd2471154e5665ef92ba048a115.
+
+### 2. Полный реестр дверей ↔ репозиторий-носитель
+
+В versions.json — 52 дверей (плюс хаб ·00). Все локальные реализации ниже находятся в одном репозитории singulyar@rumu; это доказательство физического носителя, но не утверждение, что каждый экран — самостоятельный продукт или что все его зависимости локальны.
+
+| Дверь | Название | Файл / адрес | Носитель по исходнику |
+|---|---|---|---|
+| ·01 | КОГДА ТЕРЯЕМ | СИНГУЛЯР_01_Когда_теряем_157_голосов.html | singulyar@rumu |
+| ·02 | РЕЗОНАНС | СИНГУЛЯР_02_РЕЗОНАНС_Когда_теряем_157_голосов.html | singulyar@rumu |
+| ·02б | ФАБРИКА | СИНГУЛЯР_02_ФАБРИКА_эмерджентная_архитектура.html | singulyar@rumu |
+| ·15 | ОРКЕСТРАТОР | СИНГУЛЯР_15_ОРКЕСТРАТОР.html | singulyar@rumu |
+| ·16 | СУФЛЁР | СИНГУЛЯР_16_СУФЛЁР.html | singulyar@rumu |
+| ·17 | ЗАЛ | СИНГУЛЯР_17_ЗАЛ.html | singulyar@rumu |
+| ·18 | СОБЫТИЕ | СИНГУЛЯР_18_СОБЫТИЕ.html | singulyar@rumu |
+| ·19 | ЧЕЛОВЕК | СИНГУЛЯР_19_ЧЕЛОВЕК.html | singulyar@rumu |
+| ·20 | ФОНЕТИКА | СИНГУЛЯР_20_ФОНЕТИКА.html | singulyar@rumu |
+| ·21 | ОБЩЕНИЕ | СИНГУЛЯР_21_ОБЩЕНИЕ.html | singulyar@rumu |
+| ·22 | СВЯЗЬ | СИНГУЛЯР_22_СВЯЗЬ.html | singulyar@rumu |
+| ·23 | КРУГ | СИНГУЛЯР_23_КРУГ.html | singulyar@rumu |
+| ·24 | ПОЧТА | СИНГУЛЯР_24_ПОЧТА.html | singulyar@rumu |
+| ·25 | КОШЕЛЁК | СИНГУЛЯР_25_КОШЕЛЁК.html | singulyar@rumu |
+| ·26 | ЛИНИЯ | СИНГУЛЯР_26_ЛИНИЯ.html | singulyar@rumu |
+| ·27 | ФУНДАМЕНТ | СИНГУЛЯР_27_ФУНДАМЕНТ.html | singulyar@rumu |
+| ·28 | УЗЕЛ | СИНГУЛЯР_28_УЗЕЛ.html | singulyar@rumu |
+| ·29 | СВОБОДА | СИНГУЛЯР_29_СВОБОДА.html | singulyar@rumu |
+| ·30 | ТКАНЬ | СИНГУЛЯР_30_ТКАНЬ.html | singulyar@rumu |
+| ·31 | ЛАДОМ | СИНГУЛЯР_31_ЛАДОМ.html | singulyar@rumu |
+| ·32 | СЦЕНА | СИНГУЛЯР_32_СЦЕНА.html | singulyar@rumu |
+| ·33 | ФОНД | СИНГУЛЯР_33_ФОНД.html | singulyar@rumu |
+| ·34 | ДОМ ФОНДА | СИНГУЛЯР_34_ДОМ_ФОНДА.html | singulyar@rumu |
+| ·35 | ВОПРОСЫ | СИНГУЛЯР_35_ВОПРОСЫ.html | singulyar@rumu |
+| ·36 | СЛОВАРЬ | СИНГУЛЯР_36_СЛОВАРЬ.html | singulyar@rumu |
+| ·37 | О ДОМЕ | СИНГУЛЯР_37_О_ДОМЕ.html | singulyar@rumu |
+| ·38 | ПУЛЬС | СИНГУЛЯР_38_ПУЛЬС.html | singulyar@rumu |
+| ·39 | ОРГАНИЗМ | organism-living-prototype.html | singulyar@rumu |
+| ·40 | ГАРМОНИЯ | harmonia-prototype.html | singulyar@rumu |
+| ·41 | НАМЕРЕНИЕ | hir-prototype.html | singulyar@rumu |
+| ·42 | КОЛОНКА | СИНГУЛЯР_39_КОЛОНКА.html | singulyar@rumu |
+| ·43 | ШТАБ РЕВИЗИИ | ШТАБ_РЕВИЗИИ_31.html | singulyar@rumu |
+| ·44 | ПУЛЬТ ТЕЛЕФОНА | ЛАДОМ_ПУЛЬТ_ТЕЛЕФОН.html | singulyar@rumu |
+| ·45 | ДОКУМЕНТАЦИЯ | ДОКУМЕНТАЦИЯ.html | singulyar@rumu |
+| ·46 | УСТАНОВКА | ИНСТРУКЦИЯ_УСТАНОВКИ.html | singulyar@rumu |
+| ·47 | ИНСТРУКЦИЯ ДОМА | ИНСТРУКЦИЯ_ДОМА.html | singulyar@rumu |
+| ·48 | ПРОТОКОЛ ЭКРАНА | ПРОТОКОЛ_ВЫВОДА_НА_ЭКРАН.html | singulyar@rumu |
+| ·49 | ПОДДЕРЖАТЬ | ДОКУМЕНТЫ/ПОДДЕРЖАТЬ.html | singulyar@rumu |
+| ·50 | РАСТЕРИЗАТОР | ИНСТРУМЕНТЫ/растеризатор.html | singulyar@rumu |
+| ·51 | ADAPTER-OS | БИБЛИОТЕКИ/adapter-os/prototype/index.html | singulyar@rumu |
+| ·52 | ПРОТОТИП КОЛОНКИ | КОЛОНКА/prototype/index.html | singulyar@rumu |
+| ·53 | СВЯЗЬ ЧЕЛОВЕКА | СИНГУЛЯР_53_СВЯЗЬ_ЧЕЛОВЕКА.html | singulyar@rumu |
+| ·54 | ПИР | СИНГУЛЯР_54_ПИР.html | singulyar@rumu |
+| ·55 | ЕДИНОЕ ОКНО | СИНГУЛЯР_43_ЕДИНОЕ_ОКНО_КОММУНИКАЦИИ.html | singulyar@rumu |
+| ·56 | МЕГА-ПЛЕЕР | https://rtynbirf.github.io/ | rtynbirf.github.io |
+| ·57 | КВАРТИРНИК | КВАРТИРНИК/КВАРТИРНИК.html | singulyar@rumu |
+| ·58 | ЛАКОРНИЯ | streaming.html | singulyar@rumu |
+| ·59 | МЕТА-МЕГА | metaplayer.html | singulyar@rumu |
+| ·60 | КАРТА КАНАЛОВ | singulyar-search-prototype.html | singulyar@rumu |
+| ·61 | ЛАДОМ v0.1 | ladom-prototype/index.html | singulyar@rumu |
+| ·62 | ЛАДОМ v0.2 | ladom-v2/index.html | singulyar@rumu |
+| ·63 | ПРОГОН ЯДРА | БИБЛИОТЕКИ/рантайм-намерений/prototype/index.html | singulyar@rumu |
+
+### 3. Синхронизация реестра, навигации и sitemap
+
+- sitemap.xml: 42 URL, из них 40 файловых страниц; отдельно присутствуют index.html и 404.html. Значения lastmod: 2026-10-14, 2026-10-15.
+- 11 зарегистрированных локальных дверей отсутствуют в sitemap: ·49 ПОДДЕРЖАТЬ (ДОКУМЕНТЫ/ПОДДЕРЖАТЬ.html); ·50 РАСТЕРИЗАТОР (ИНСТРУМЕНТЫ/растеризатор.html); ·51 ADAPTER-OS (БИБЛИОТЕКИ/adapter-os/prototype/index.html); ·52 ПРОТОТИП КОЛОНКИ (КОЛОНКА/prototype/index.html); ·57 КВАРТИРНИК (КВАРТИРНИК/КВАРТИРНИК.html); ·58 ЛАКОРНИЯ (streaming.html); ·59 МЕТА-МЕГА (metaplayer.html); ·60 КАРТА КАНАЛОВ (singulyar-search-prototype.html); ·61 ЛАДОМ v0.1 (ladom-prototype/index.html); ·62 ЛАДОМ v0.2 (ladom-v2/index.html); ·63 ПРОГОН ЯДРА (БИБЛИОТЕКИ/рантайм-намерений/prototype/index.html).
+- В навигации index.html обнаружены 5 HTML-пути вне versions.json: GALEREYA_MUZ.html, СВЯЗЬ/SINGULYAR-LINK-0.7.0/public/index.html, НООСЕТКА.html, cinema.html, kino.html.
+- GALEREYA_MUZ.html существует; страница обозначает себя как дверь ·64, но отсутствует в versions.json и sitemap.
+- НООСЕТКА.html существует как локальная страница, но отсутствует в реестре дверей.
+- cinema.html и kino.html существуют вне реестра; их отношение к зарегистрированной streaming.html ещё нужно классифицировать как alias / historical variant / separate surface.
+- Навигационная ссылка СВЯЗЬ/SINGULAR-LINK-0.7.0/public/index.html возвращает GitHub Contents API 404 на ветке rumu. Это подтверждает отсутствие файла по указанному пути в проверенной ветке, но не доказывает отсутствие отдельного репозитория или исторического артефакта.
+
+### 4. Подтверждённые межрепозиторные рёбра
+
+1. **СИНГУЛЯР ·21 ОБЩЕНИЕ —USES→ singulyar-llm.** Страница импортирует локальный БИБЛИОТЕКИ/adapter-os/llm.mjs (SHA b7092524f9f2e64cab8759dde2d849c66b1fbf65); модуль прямо объявляет источник весов rtynbirf/singulyar-llm, tag v0.8.0, браузерный локальный inference. SHA страницы ·21: 8953ab527cfbaa0a67d6ddf7cd31bb03fe2fe06a. Это реальная зависимость, а не сходство названий.
+2. **СИНГУЛЯР ·01 и ·32 СЦЕНА —USES / DERIVES_FROM→ ruvson-lyrics.** ·01 называет тексты чистовиками ruvson-lyrics (SHA страницы fb9c4e386ba8bc0962c52a5b04df717e2d20c2bd). Встроенный корпус ·32 версии 2.3.0 указывает снимок чистовиков ruvson-lyrics n01–n65; массив содержит 71 запись (SHA страницы d0ae7dd1767c613d2ffc1706f619bc89e36e16eb). README ruvson-lyrics (SHA 6de5ffb5ad8d8a42eabcd0d4d09a9083f5b797bd) описывает фонд 71: 68 чистовиков + 3 ASR-транскрипции. Это lineage данных; отдельный репозиторий корпуса не отсутствует.
+3. **СИНГУЛЯР ·02 РЕЗОНАНС —DOCUMENTS / LINKS_TO→ cell65-host.** В странице есть пакет установщика и скрипты заливки в rtynbirf/cell65-host (SHA страницы 5f7a0d0ef89573312a37d0f18e9f4bdfdbece97b). Это документированная/установочная связь, не доказательство runtime-зависимости страницы от хоста.
+4. **noosetka —USES→ данные singulyar/noo/миры.json (по README/index репозитория noosetka).** Локальная singulyar/НООСЕТКА.html использует собственный noo-kernel.js и данные комнат. Следовательно, это две поверхности/проекции, не доказанный дубль одного приложения.
+5. **fond-host —DOCUMENTED_FOR→ audio fund delivery.** README fond-host описывает CORS-доставку аудио-фонда; текущий singulyar/js/minus-fond.js формирует URL к raw.githubusercontent.com и cdn.jsdelivr.net, прямого вызова fond-host в этом проверенном потребителе нет. Ребро HOSTS остаётся **UNKNOWN / requires consumer audit**, а документация и фактический клиент требуют сверки.
+
+### 5. Несовпадения и кандидаты, которые нельзя объявлять доказанными связями
+
+- **Дверь ·56 «МЕГА-ПЛЕЕР».** versions.json указывает https://rtynbirf.github.io/. Исходник корневого index.html репозитория rtynbirf.github.io имеет title RTYNBIRF LΛBS — 41 Worlds. One Organism; в том же репозитории отдельный lacornia.html существует как самостоятельная страница. README-витрины продолжает описывать корень как Mega Player. Вероятное исправление — уточнить целевой URL ·56 до /lacornia.html, но сначала подтвердить intended route; live HTTP через браузерный источник в этом проходе не подтверждён.
+- **Счётчики RUVSON.** versions.json сообщает песен=71, языков=197; его примечание разделяет 157 готовых языков и 40 языков конвейера. Страница ·01 показывает 62 трека / 61 песню и 157 языков. Эти поля могут отражать разные срезы (готово / всего / очередь), поэтому это не объявляется ложью без семантической сверки; labels и источник счётчика надо привести к единому контракту.
+- **Кандидаты без доказанного ребра из страниц:** combain-v2 ↔ ·22 «Связь»; voice-atlas-llm ↔ ·20 «Фонетика»; polymath-os / polymath-multiagent ↔ ·41/·63; polymath-stckg-core и USE ↔ семантические поверхности Singulyar. Репозитории существуют и имеют роли в матрице, но inspected page sources не дают достаточного доказательства USES/IMPLEMENTS. Статус — **UNKNOWN / candidate**, не FALSE.
+- SINGULAR-LINK — отдельная проблема маршрута/артефакта. 404 по пути в singulyar@rumu не является доказательством, что нужно создать новый репозиторий.
+
+### 6. Принцип выделения репозитория — внешние инженерные ориентиры
+
+Репозиторий отделяется не по названию страницы, а при наличии самостоятельной границы: единая ответственность / bounded context, собственный стабильный интерфейс, независимое изменение и выпуск, слабая связанность и отдельный lifecycle. Если компоненты часто меняются вместе, атомарные изменения и общая CI дают основание оставить их в monorepo. Если граница неясна — сначала более крупная связная единица, затем разделение при доказанной независимости. Практические источники:
+- Microsoft Azure Architecture Center, Identify microservice boundaries: https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries
+- GitLab Engineering ADR 001, Tooling repository strategy: https://handbook.gitlab.com/handbook/engineering/architecture/design-documents/mfe_platform/decisions/001_tooling_repository_strategy/
+- GitHub Docs, About code owners: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+### 7. Вердикт и следующий проход
+
+**На текущих доказательствах новый репозиторий не обоснован.** 51 локальная дверь физически реализована в singulyar; отдельные самостоятельные органы уже имеют репозитории. Найденные долги сейчас — синхронизация реестра/sitemap, неверно уточнённый внешний маршрут ·56, счётчики/происхождение данных, недоказанные runtime-рёбра и один путь SINGULAR-LINK с API 404.
+
+Следующая волна:
+1. классифицировать 5 навигационных путей вне реестра и 11 дверей вне sitemap;
+2. подтвердить правильный URL двери ·56 и назначение lacornia.html;
+3. свести контракт счётчиков/корпуса RUVSON (62/61 ↔ 68 clean + 3 ASR ↔ 71 total; 157 ready + 40 pipeline = 197);
+4. проверить всех потребителей fond-host и зафиксировать фактическое HOSTS-ребро либо устаревшую документацию;
+5. проверить контракт Singulyar ↔ ST-CKG/USE и соседние механизмы ·20/·22/·41/·63;
+6. только после этого принимать решение о выделении/создании самостоятельных репозиториев.
+
+**Граница этого прохода:** только read-only исследование исходников и append-only запись результатов; без миграций, удаления, переписывания истории и создания новых репозиториев. UNKNOWN сохранён.
+
+
+---
+
+
+
+## 2026-12-06 · SITE CROSSWALK FOLLOW-UP · sitemap and route classification
+
+Дополнительный проход по HTML-метаданным 11 локальных дверей, отсутствующих в sitemap, и 5 навигационных путей вне versions.json.
+
+### Sitemap exclusions: intentional vs unexplained
+
+- ·49 ПОДДЕРЖАТЬ: robots = noindex, nofollow. Исключение из sitemap объяснимо и должно остаться.
+- ·50 РАСТЕРИЗАТОР: title прямо говорит «инструмент дома, не дверь». Ошибка здесь в типе сущности реестра, а не только в sitemap.
+- ·51 Adapter OS prototype, ·52 Column prototype, ·57 Квартирник, ·58 streaming, ·59 metaplayer, ·60 search prototype, ·61 Ladom v0.1, ·62 Ladom v0.2, ·63 Intent Runtime prototype: в проверенных HTML нет meta robots noindex. Отсутствие в sitemap не объяснено явной директивой; нужно решить отдельно для product pages и prototype surfaces. Не добавлять автоматически до классификации.
+- Для ·59 metaplayer.html title сообщает «дверь 44», тогда как versions.json регистрирует файл как ·59 МЕТА-МЕГА. При этом файл ·44 ЛАДОМ_ПУЛЬТ_ТЕЛЕФОН.html сам описывает архив мобильного пульта ·44. Это внутренний numbering drift, а не основание перенумеровывать двери автоматически.
+
+### Навигационные поверхности вне реестра
+
+- cinema.html, kino.html и streaming.html имеют одинаковые title и description («ЛАКОРНИЯ — личный кинотеатр BL/GL»), но разные blob SHA и размеры (103 848 / 103 130 / 110 254 байта). Canonical link отсутствует во всех трёх. Это варианты одной предметной поверхности, но не байт-в-байт дубли; нужен выбор canonical route и сохранение истории вариантов.
+- GALEREYA_MUZ.html — самостоятельная страница, прямо называющая себя дверью ·64; в HTML нет noindex. Кандидат на добавление в door registry и sitemap после проверки содержимого/владельца данных.
+- НООСЕТКА.html — самостоятельная локальная карта миров; в HTML нет noindex. Классифицировать как service surface или дверь и связать с отдельным repo noosetka только при наличии интерфейсного контракта.
+- СВЯЗЬ/SINGULAR-LINK-0.7.0/public/index.html: путь не найден в проверенной ветке rumu; у singulyar нет ref main, поэтому проверка main невозможна. Страница ·22 СВЯЗЬ не содержит упоминаний SINGULAR-LINK или combain-v2 в проверенном исходнике. combain-v2 существует как самостоятельный self-hosted messenger, но связь с дверью ·22 не доказана.
+
+### Дополнительный вердикт
+
+Из 11 sitemap omissions: один явный noindex (·49), один объект ошибочно типизирован как дверь (·50), девять без noindex (·51, ·52, ·57–·63). Поэтому следующий шаг — классификация surface lifecycle, а не массовая генерация sitemap.
+
+
+---
+
+
+
+## 2026-12-06 · CORRECTION + SINGULYAR-LINK BOUNDARY + REAL RUVSON PILOT
+
+### A. Correction to the previous SINGULAR-LINK finding
+
+Withdraw the earlier claim that the SINGULAR-LINK page path returned 404. The exact folder spelling is **SINGULYAR-LINK** (with Y): the root Singulyar index links to СВЯЗЬ/SINGULYAR-LINK-0.7.0/public/index.html, which exists on branch rumu. The earlier negative result came from my query spelling SINGULAR-LINK without Y. This was an audit-query error, not a missing file or broken route. Preserve the earlier observation as a revision trail, but do not use it as current evidence.
+
+Current source pins:
+- folder entry point: СВЯЗЬ/SINGULYAR-LINK-0.7.0/public/index.html (SHA 51502840…);
+- package.json (SHA f58798481138e0f7d83f93eed670e171788b1d53);
+- Dockerfile (SHA 01adb87d777ac4f517ccf9680554256a8be65118);
+- server/index.mjs (SHA 44d2fce244fd11c0f911f1e7cd419a336fe232b8);
+- public/app.js (SHA 3eb93ab576278861e5b3f420a6db992c87e82de6);
+- public/use-translation-bridge.js (SHA c8761cb6e2d75d5c8b42d4e9a1715055a48c2c00);
+- public/use-result-transport.js (SHA c7cd4c842d98686ee787e5336e42fe39ce9a4924);
+- tests/use-translation-bridge.test.mjs (SHA dd2d69702dbdb9a3decb3ef908660a8a6f2ac016);
+- tests/use-result-transport.test.mjs (SHA a05e466290debc0bd15346266aceacccd4aeee5b).
+
+### B. Repository boundary: SINGULYAR-LINK
+
+package.json declares name=singulyar-link, version=0.7.0, private=true, Node >=20, dependencies werift and ws, and independent start/test/check/test:e2e scripts. The folder has its own server entry point, Dockerfile, PWA public surface, translation core, transport bridges and tests. This is a **HIGH-CONFIDENCE REPOSITORY-EXTRACTION CANDIDATE**, not an absent implementation: the code already exists inside singulyar.
+
+The current evidence supports independent build/run/test boundaries. Before extraction, verify independent release ownership and deployment lifecycle, enumerate every relative asset and workflow dependency, then split history with git subtree/filter-repo rather than copying files. Preserve the old site route as a compatibility link/redirect and update account index, site registry, CI pins and relation ledger. Do not merge this product into combain-v2: combain-v2 has a different Express/SQLite persistent-messenger architecture; no shared code or direct dependency was found.
+
+### C. USE bridge state: contract exists; live UI wiring remains unproven
+
+The Singulyar Link folder contains use-translation-bridge.js and use-result-transport.js, with tests. The peer workflow polimat-multiagent/.github/workflows/use-integration-tests.yml (SHA 38df5519e888d1a6bdb4b9c940051a3aac576b78) pins the Singulyar source at commit 53024d7… and runs peer integration tests, including use-result-transport.test.mjs. Therefore the bridge contract is CI-tested at the peer level; do not claim that transport tests are wholly absent.
+
+However, public/app.js does not import either bridge module. It uses its existing local translateIncoming / translate.js path. The current UI therefore has no observed runtime call through the USE result transport. The bridge modules and their peer tests prove component-level contract compatibility, not a live user-to-USE transaction.
+
+The current USE task register (SHA 2a15f11dd7e0fee6c97463300c74f1f067606c86) marks USE-019/020 as completed and USE-056 (real RUVSON pilot) as OPEN. USE-050/051/054/055 also require state/acceptance reconciliation: task rows remain OPEN in places where the prose references closed/merged PRs or peer CI. PR #56 was explicitly closed as superseded by PR #68. The task register remains the authority for task state, but it should record whether OPEN means implementation absent, acceptance pending, or live pilot not run.
+
+### D. RUVSON track 64: exact source is available and matched
+
+At rtynbirf/ruvson commit d848e304890b01998585da0a293c9041bb4d0ea7, manifest glavy/ruvson-lyrics/download/RUVSON_ТЕКСТЫ_71_ПЛОМБЫ.json has SHA f1a5c8f741b41997464d638d919f89c9fe24bead and counts 71 songs = 68 clean + 3 ASR. Entry n=64:
+- title: Когда теряем (feat OutShadow)
+- source: ruvson-lyrics/download/64_Когда_теряем_feat_OutShadow_ЧИСТОВИК.txt
+- YouTube ID: rWpYxmFjm9g
+- duration: 3:51
+- manifest sha256_source: f4de2cb47f4f6d1cd7cee011c6a1dd6d111cd87f68d4ea1f35a058801a4ae591
+
+The same source file in rtynbirf/ruvson-lyrics and the mirrored rtynbirf/ruvson/glavy/ruvson-lyrics has identical Git blob SHA d340c7d697db750a9428b97412b4ae94cb2a6944. In singulyar/СИНГУЛЯР_32_СЦЕНА.html (SHA d0ae7dd1767c613d2ffc1706f619bc89e36e16eb), the song object with id rWpYxmFjm9g contains 48 lyric lines; normalized comparison with the canonical source file is exact 48/48. This is a verified pilot source, not a guessed title match.
+
+### E. Actual end-to-end gap and next implementation
+
+The next implementation is not to invent another Semantic Core repository. It is to complete the existing USE path on the real track64 source:
+1. Bind the track64 source bytes, source SHA256, song ID and provenance into a StartRun/source-evidence contract.
+2. Wire the existing browser translation bridge and result transport into the actual Singulyar user flow (page32 or an explicitly chosen review surface); app.js currently does not do this.
+3. Use the existing authenticated capability flow and USE translation-result ingress; retain processor/model/version, language pair, output hash and uncertainty.
+4. Return a ReviewPackage to the live Singulyar session, capture one authenticated HumanChoice, and send the decision/evidence back to USE.
+5. Verify the full round trip on track64, including source preservation, processor results, semantic audit, review decision, outbox/readback/replay and Nemoy witness.
+6. Only after that, decide whether the SINGULYAR-LINK extraction is an independent repo release or remains a separately versioned package inside the Singulyar monorepo.
+
+### F. Repository creation boundary
+
+No new repository has been created. The available GitHub connection can update existing repositories and create branches/PRs, but it does not expose a repository-creation operation. The extraction candidate and history-preserving migration contract are now documented; do not pretend a new repository exists.
