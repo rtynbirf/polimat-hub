@@ -29,11 +29,11 @@
 | H-PE11-PHOENIX | docs/account-initiative-discovery-20261207 · [PR #14](https://github.com/rtynbirf/H-PE11-PHOENIX/pull/14) | AGENTS.md + append-only worklog Task ID 22 | OPEN, not merged; protocol/страж/CodeQL success |
 
 ## Проверки PR (точные HEAD на момент обхода)
-- rtynbirf#17, head 530304854072f5b21c50397cf3ac6784414c5994: четыре workflow завершились `action_required`; API run details показывают 0 jobs. Причина action_required не раскрыта доступным read-only интерфейсом; не считать success.
-- cell-swarm#31, head 18a5b8aa33b594946781be1b33909b62ecd38d29: новые runs queued/pending; предыдущий HEAD `cb804ee1…` имел success.
-- repo-doctrine#72, head b0ca0d69300a5e567788cea9b0c00eec678e0745: новые runs queued; предыдущий HEAD `03f1ced6…` имел success.
+- rtynbirf#17: текущий head `f576279fd3b9d72b4c5bd231a63cc0483f367a8b` — PR-runs не обнаружены; непосредственно перед последним изменением registry head `01e9ea5b…` четыре workflow завершились `action_required`, API показал 0 jobs. Для нового HEAD статус неизвестен до нового запуска.
+- cell-swarm#31, head `94a29759f33608fd10b2a70e573b39f6f6946233`: пять workflow завершились `action_required`, API показал 0 jobs; предыдущий HEAD `cb804ee1…` имел success.
+- repo-doctrine#72, head `b0ca0d69300a5e567788cea9b0c00eec678e0745`: runs queued; предыдущий HEAD `03f1ced6…` имел success.
 - singulyar#124, head a2066368257ba72b0de879f4bf4863639aa05523: conformance, protocol, страж, zizmor и Pages — success; CodeQL in_progress; sovereign/oracle cancelled. На предыдущем HEAD sovereign check был failure; текущий прогон cancelled, не success. Pages workflow run сам по себе не доказывает ручную PWA/accessibility-приёмку.
--  .github#30, head 082d42b4a0e7225b7154f1877bece7f104197602: четыре workflow завершились `action_required`; API run details показывают 0 jobs. Причина action_required не раскрыта.
+-  .github#30, head `082d42b4a0e7225b7154f1877bece7f104197602`: четыре workflow завершились `action_required`, API показал 0 jobs. Причина action_required не раскрыта.
 - polimat-hub#113, head 9982f6b28dd390a7a23e02c17062d3f4d29f4583: PR-runs не обнаружены на момент среза.
 - H-PE11-PHOENIX#14, head 273d61493dc5aad5189764642944a63afda9fde0: protocol-verify, страж и CodeQL success.
 
