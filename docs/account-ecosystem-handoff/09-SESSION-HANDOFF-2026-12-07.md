@@ -23,14 +23,17 @@
 | rtynbirf/rtynbirf | docs/initiative-continuity · [#17](https://github.com/rtynbirf/rtynbirf/pull/17) | INITIATIVES.md, ссылка в AGENTS.md; INIT-ORG-001 | OPEN, not merged |
 | cell-swarm | docs/initiative-continuity · [#31](https://github.com/rtynbirf/cell-swarm/pull/31) | Указатель из локального AGENTS.md | OPEN, not merged |
 | repo-doctrine | docs/initiative-continuity · [#72](https://github.com/rtynbirf/repo-doctrine/pull/72) | Указатель из локального AGENTS.md | OPEN, not merged |
-| singulyar | docs/spatial-project-v2 · [#124](https://github.com/rtynbirf/singulyar/pull/124) | Пакет пространственного проекта v2; указатель инициативы ещё требуется добавить | OPEN, not merged |
+| singulyar | docs/spatial-project-v2 · [#124](https://github.com/rtynbirf/singulyar/pull/124) | Пакет пространственного проекта v2; указатель инициативы добавлен в этот PR; проверки на новом HEAD наблюдаются | OPEN, not merged |
 | .github | docs/account-initiative-discovery-20261207 · [PR #30](https://github.com/rtynbirf/.github/pull/30) | Канонический платформенный AGENTS.md указывает на реестр инициатив и существующие SSOT | OPEN, not merged |
 
 ## Проверки PR (точные HEAD на момент обхода)
-- rtynbirf#17, head 8a2f67190858956d43e5987f06fa74ae53f5e225: летопись-страж, protocol-verify, CodeQL, zizmor завершились `action_required`; не считать success.
+- rtynbirf#17, head 55f9cb90f6ef9ef3779d69f6b02cf4707da8a443: свежие PR-runs не вернулись; ранее на предыдущем HEAD четыре workflow завершились `action_required`. Не считать success.
 - cell-swarm#31, head cb804ee10f2e95c4fa6c78539062bbf51b53d4a0: перечисленные workflow runs завершились `success`.
 - repo-doctrine#72, head 03f1ced6aefe6fb1eae4c3818550c7f7672ee369: CodeQL, protocol-verify, летопись-страж завершились `success`.
-- singulyar#124, head 7b3e8a56551a55e45ba61c3236a5dec233d4eb83: conformance, страж, protocol, zizmor, Pages, CodeQL — success; sovereign/oracle check — failure. Pages workflow run сам по себе не доказывает ручную PWA/accessibility-приёмку.
+- singulyar#124, head a2066368257ba72b0de879f4bf4863639aa05523: conformance, protocol, страж, zizmor — success; CodeQL, Pages и sovereign/oracle — in_progress. На предыдущем HEAD sovereign check был failure; новый прогон ещё не завершён. Pages workflow run сам по себе не доказывает ручную PWA/accessibility-приёмку.
+- .github#30, head 082d42b4a0e7225b7154f1877bece7f104197602: четыре workflow завершились `action_required`; причины и job details connector не вернул.
+- polimat-hub#113, head 9982f6b28dd390a7a23e02c17062d3f4d29f4583: PR-runs не обнаружены на момент среза.
+- H-PE11-PHOENIX#14, head 273d61493dc5aad5189764642944a63afda9fde0: protocol-verify и страж success; CodeQL in_progress.
 
 ## Ограничения и UNKNOWN
 - Не все 91 локальных AGENTS.md прочитаны построчно; выполнен выборочный анализ и проверка наличия. Роли и целевые положения берутся из существующей матрицы, не из догадок.
