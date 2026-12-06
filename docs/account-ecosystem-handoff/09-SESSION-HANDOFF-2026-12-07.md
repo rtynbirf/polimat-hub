@@ -16,6 +16,7 @@
 - [x] Корневой AGENTS.md успешно получен во всех 91 репозиториях. Это факт наличия файла, не доказательство полного аудита его содержания.
 - [x] Существующие SSOT уже покрывают инвентарь и роли: index/projects.json содержит 90 активных записей; polimat-hub/REPOSITORY-ROLE-MATRIX-2026-12-05.md содержит 91 уникальный репозиторий. Отдельная параллельная карта не нужна.
 - [x] Существующий account handoff package содержит правила продолжения, 00–08 и шаблон сессии; §4 operating protocol требует пилот 3–7 репозиториев до расширения.
+- [x] Подтверждён stale pin: cell-swarm/swarm.json singulyar pin `ea4126fe…`, `pin_ref=rumu`; live singulyar/rumu HEAD `a844276f…`. Создан [cell-swarm#32](https://github.com/rtynbirf/cell-swarm/issues/32); штатный workflow `genome-drift` активен и поддерживает `workflow_dispatch mode=fix`.
 
 ### Изменено / подготовлено
 | Репозиторий | Ветка / PR | Изменение | Статус |
@@ -46,14 +47,15 @@
 - universal-agent архивирован; не менять.
 - Открытые PR и локальные автоматические журналы не трогать без проверки их diff и правил.
 - Не все workflow/branch protection/runtime проверки аккаунта выполнены.
+- Доступный GitHub connector не предоставляет действие `workflow_dispatch`; pin нельзя безопасно исправить через этот канал. Не редактировать swarm.json вручную — нужен штатный запуск Actions → genome-drift → mode=fix с правами записи.
 
 ## Продолжить отсюда
 
-**Следующее конкретное действие:** завершить оставшиеся 5 PR пилота: разобраться с action_required (root/.github/cell-swarm), дождаться checks repo-doctrine successor/PR, проверить ledger blocker в polimat-hub и отменённый Oracle в singulyar; только затем расширять следующей волной.
+**Следующее конкретное действие:** запустить [cell-swarm#32](https://github.com/rtynbirf/cell-swarm/issues/32) через существующий workflow `genome-drift` с `mode=fix`, затем подтвердить финальный `--check`; параллельно завершить оставшиеся PR пилота и устранить action_required/ledger blockers.
 
 **Почему оно следующее:** account handoff §4 запрещает массовое распространение до доказательства idempotency, rollback и сохранения локальных отличий.
 
-**Критерий готовности:** все 7 пилотных PR reviewed; ссылки разрешаются; локальные контракты не ослаблены; checks на точных HEAD завершены и имеют объяснённые результаты (success либо документированный blocker).
+**Критерий готовности:** все 7 пилотных PR reviewed; ссылки разрешаются; локальные контракты не ослаблены; checks на точных HEAD объяснены; cell-swarm genome-drift финально зелёный и pin совпадает с live rumu HEAD.
 
 **Что не повторять:** инвентаризацию 91 репозитория с нуля; создание отдельной карты вместо polimat-hub role matrix и index/projects.json; утверждение, что INIT-S-001 относится ко всем репозиториям.
 
