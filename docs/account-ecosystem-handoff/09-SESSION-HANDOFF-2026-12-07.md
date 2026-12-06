@@ -1,0 +1,55 @@
+# 09 — Срез сессии 2026-12-07 · общий реестр инициатив и агентская навигация
+
+> Append-only по шаблону [05](05-SESSION-HANDOFF-TEMPLATE.md). Не заменяет предыдущие срезы; следующий агент создаёт новый номер.
+
+## Сессия
+- Дата/время UTC: 2026-12-07
+- Исполнитель: ChatGPT / GitHub connector
+- Scope / orbit: сквозная навигация инициатив; root registry, роль-матрица, локальные указатели; без слияния PR и без изменений runtime-кода.
+- Базовый handoff: пакет polimat-hub 00–08 на main.
+- Источники: GitHub repository listing owner=rtynbirf; fetch AGENTS.md; PR metadata, patches и workflow runs; проверка 2026-12-07.
+
+## Результаты
+
+### Подтверждено
+- [x] Список аккаунта: 91 репозиторий; 90 active + 1 archived (universal-agent).
+- [x] Корневой AGENTS.md успешно получен во всех 91 репозиториях. Это факт наличия файла, не доказательство полного аудита его содержания.
+- [x] Существующие SSOT уже покрывают инвентарь и роли: index/projects.json содержит 90 активных записей; polimat-hub/REPOSITORY-ROLE-MATRIX-2026-12-05.md содержит 91 уникальный репозиторий. Отдельная параллельная карта не нужна.
+- [x] Существующий account handoff package содержит правила продолжения, 00–08 и шаблон сессии; §4 operating protocol требует пилот 3–7 репозиториев до расширения.
+
+### Изменено / подготовлено
+| Репозиторий | Ветка / PR | Изменение | Статус |
+|---|---|---|---|
+| rtynbirf/rtynbirf | docs/initiative-continuity · [#17](https://github.com/rtynbirf/rtynbirf/pull/17) | INITIATIVES.md, ссылка в AGENTS.md; INIT-ORG-001 | OPEN, not merged |
+| cell-swarm | docs/initiative-continuity · [#31](https://github.com/rtynbirf/cell-swarm/pull/31) | Указатель из локального AGENTS.md | OPEN, not merged |
+| repo-doctrine | docs/initiative-continuity · [#72](https://github.com/rtynbirf/repo-doctrine/pull/72) | Указатель из локального AGENTS.md | OPEN, not merged |
+| singulyar | docs/spatial-project-v2 · [#124](https://github.com/rtynbirf/singulyar/pull/124) | Пакет пространственного проекта v2; указатель инициативы ещё требуется добавить | OPEN, not merged |
+| .github | docs/account-initiative-discovery-20261207 · PR создаётся/проверяется в этой волне | Канонический платформенный AGENTS.md указывает на реестр инициатив и существующие SSOT | см. PR после открытия |
+
+## Проверки PR (точные HEAD на момент обхода)
+- rtynbirf#17, head 8a2f67190858956d43e5987f06fa74ae53f5e225: летопись-страж, protocol-verify, CodeQL, zizmor завершились `action_required`; не считать success.
+- cell-swarm#31, head cb804ee10f2e95c4fa6c78539062bbf51b53d4a0: перечисленные workflow runs завершились `success`.
+- repo-doctrine#72, head 03f1ced6aefe6fb1eae4c3818550c7f7672ee369: CodeQL, protocol-verify, летопись-страж завершились `success`.
+- singulyar#124, head 7b3e8a56551a55e45ba61c3236a5dec233d4eb83: conformance, страж, protocol, zizmor, Pages, CodeQL — success; sovereign/oracle check — failure. Pages workflow run сам по себе не доказывает ручную PWA/accessibility-приёмку.
+
+## Ограничения и UNKNOWN
+- Не все 91 локальных AGENTS.md прочитаны построчно; выполнен выборочный анализ и проверка наличия. Роли и целевые положения берутся из существующей матрицы, не из догадок.
+- Локальные указатели ещё не распространены по всем репозиториям.
+- Для nous локальный контракт требует тикет из tasks/open и ожидание подтверждения; без соответствующего тикета правки не вносить.
+- commons требует issue-шаблон для добавления органов; любые изменения должны сохранять provenance/license барьеры.
+- universal-agent архивирован; не менять.
+- Открытые PR и локальные автоматические журналы не трогать без проверки их diff и правил.
+- Не все workflow/branch protection/runtime проверки аккаунта выполнены.
+
+## Продолжить отсюда
+
+**Следующее конкретное действие:** завершить 3–7 репозиторный пилот: добавить указатель на INITIATIVES.md в singulyar#124 (или отдельный PR, если ветка/дифф конфликтует), H-PE11-PHOENIX и polimat-hub; затем проверить все PR и только после review расширять волнами по локальным правилам.
+
+**Почему оно следующее:** account handoff §4 запрещает массовое распространение до доказательства idempotency, rollback и сохранения локальных отличий.
+
+**Критерий готовности:** у 5–7 пилотных репозиториев есть локальный путь к единому реестру; ссылки разрешаются; локальные контракты не ослаблены; PR checks на точных HEAD имеют подтверждённые статусы.
+
+**Что не повторять:** инвентаризацию 91 репозитория с нуля; создание отдельной карты вместо polimat-hub role matrix и index/projects.json; утверждение, что INIT-S-001 относится ко всем репозиториям.
+
+---
+REVE=РЕВО
