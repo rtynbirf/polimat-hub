@@ -22,7 +22,7 @@
 |---|---|---|---|
 | rtynbirf/rtynbirf | docs/initiative-continuity · [#17](https://github.com/rtynbirf/rtynbirf/pull/17) | INITIATIVES.md, ссылка в AGENTS.md; INIT-ORG-001 | OPEN, not merged |
 | cell-swarm | docs/initiative-continuity · [#31](https://github.com/rtynbirf/cell-swarm/pull/31) | Указатель из локального AGENTS.md | OPEN, not merged |
-| repo-doctrine | docs/initiative-continuity · [#72](https://github.com/rtynbirf/repo-doctrine/pull/72) | Указатель из локального AGENTS.md | OPEN, not merged |
+| repo-doctrine | docs/initiative-continuity · [#72](https://github.com/rtynbirf/repo-doctrine/pull/72) | Указатель из локального AGENTS.md | MERGED squash `ebeeec1892df4bb34b67dffaf7bf996fc5e91335`; checks success |
 | singulyar | docs/spatial-project-v2 · [#124](https://github.com/rtynbirf/singulyar/pull/124) | Пакет пространственного проекта v2; указатель инициативы добавлен в этот PR; проверки на новом HEAD наблюдаются | OPEN, not merged |
 | .github | docs/account-initiative-discovery-20261207 · [PR #30](https://github.com/rtynbirf/.github/pull/30) | Канонический платформенный AGENTS.md указывает на реестр инициатив и существующие SSOT | OPEN, not merged; workflow action_required |
 | polimat-hub | docs/account-initiative-discovery-20261207 · [PR #113](https://github.com/rtynbirf/polimat-hub/pull/113) | AGENTS.md, handoff README, audit register, срез 09 | OPEN, not merged; PR-runs не обнаружены |
@@ -48,7 +48,7 @@
 
 ## Продолжить отсюда
 
-**Следующее конкретное действие:** завершить оставшиеся 6 PR пилота: дождаться/разобрать checks на точных HEAD, выяснить action_required в root/.github/cell-swarm, затем расширять следующей волной только после подтверждения безопасного шаблона.
+**Следующее конкретное действие:** завершить оставшиеся 5 PR пилота: дождаться/разобрать checks на точных HEAD, выяснить action_required в root/.github/cell-swarm, затем расширять следующей волной только после подтверждения безопасного шаблона.
 
 **Почему оно следующее:** account handoff §4 запрещает массовое распространение до доказательства idempotency, rollback и сохранения локальных отличий.
 
