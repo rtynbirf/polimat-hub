@@ -26,16 +26,16 @@
 | singulyar | docs/spatial-project-v2 · [#124](https://github.com/rtynbirf/singulyar/pull/124) | Пакет пространственного проекта v2; указатель инициативы добавлен в этот PR; проверки на новом HEAD наблюдаются | OPEN, not merged |
 | .github | docs/account-initiative-discovery-20261207 · [PR #30](https://github.com/rtynbirf/.github/pull/30) | Канонический платформенный AGENTS.md указывает на реестр инициатив и существующие SSOT | OPEN, not merged; workflow action_required |
 | polimat-hub | docs/account-initiative-discovery-20261207 · [PR #113](https://github.com/rtynbirf/polimat-hub/pull/113) | AGENTS.md, handoff README, audit register, срез 09 | OPEN, not merged; PR-runs не обнаружены |
-| H-PE11-PHOENIX | docs/account-initiative-discovery-20261207 · [PR #14](https://github.com/rtynbirf/H-PE11-PHOENIX/pull/14) | AGENTS.md + append-only worklog Task ID 22 | OPEN, not merged; protocol/страж success, CodeQL in_progress |
+| H-PE11-PHOENIX | docs/account-initiative-discovery-20261207 · [PR #14](https://github.com/rtynbirf/H-PE11-PHOENIX/pull/14) | AGENTS.md + append-only worklog Task ID 22 | OPEN, not merged; protocol/страж/CodeQL success |
 
 ## Проверки PR (точные HEAD на момент обхода)
-- rtynbirf#17, head 55f9cb90f6ef9ef3779d69f6b02cf4707da8a443: свежие PR-runs не вернулись; ранее на предыдущем HEAD четыре workflow завершились `action_required`. Не считать success.
-- cell-swarm#31, head cb804ee10f2e95c4fa6c78539062bbf51b53d4a0: перечисленные workflow runs завершились `success`.
-- repo-doctrine#72, head 03f1ced6aefe6fb1eae4c3818550c7f7672ee369: CodeQL, protocol-verify, летопись-страж завершились `success`.
-- singulyar#124, head a2066368257ba72b0de879f4bf4863639aa05523: conformance, protocol, страж, zizmor — success; CodeQL, Pages и sovereign/oracle — in_progress. На предыдущем HEAD sovereign check был failure; новый прогон ещё не завершён. Pages workflow run сам по себе не доказывает ручную PWA/accessibility-приёмку.
-- .github#30, head 082d42b4a0e7225b7154f1877bece7f104197602: четыре workflow завершились `action_required`; причины и job details connector не вернул.
+- rtynbirf#17, head 530304854072f5b21c50397cf3ac6784414c5994: четыре workflow завершились `action_required`; API run details показывают 0 jobs. Причина action_required не раскрыта доступным read-only интерфейсом; не считать success.
+- cell-swarm#31, head 18a5b8aa33b594946781be1b33909b62ecd38d29: новые runs queued/pending; предыдущий HEAD `cb804ee1…` имел success.
+- repo-doctrine#72, head b0ca0d69300a5e567788cea9b0c00eec678e0745: новые runs queued; предыдущий HEAD `03f1ced6…` имел success.
+- singulyar#124, head a2066368257ba72b0de879f4bf4863639aa05523: conformance, protocol, страж, zizmor и Pages — success; CodeQL in_progress; sovereign/oracle cancelled. На предыдущем HEAD sovereign check был failure; текущий прогон cancelled, не success. Pages workflow run сам по себе не доказывает ручную PWA/accessibility-приёмку.
+-  .github#30, head 082d42b4a0e7225b7154f1877bece7f104197602: четыре workflow завершились `action_required`; API run details показывают 0 jobs. Причина action_required не раскрыта.
 - polimat-hub#113, head 9982f6b28dd390a7a23e02c17062d3f4d29f4583: PR-runs не обнаружены на момент среза.
-- H-PE11-PHOENIX#14, head 273d61493dc5aad5189764642944a63afda9fde0: protocol-verify и страж success; CodeQL in_progress.
+- H-PE11-PHOENIX#14, head 273d61493dc5aad5189764642944a63afda9fde0: protocol-verify, страж и CodeQL success.
 
 ## Ограничения и UNKNOWN
 - Не все 91 локальных AGENTS.md прочитаны построчно; выполнен выборочный анализ и проверка наличия. Роли и целевые положения берутся из существующей матрицы, не из догадок.
