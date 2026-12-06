@@ -24,7 +24,9 @@
 | cell-swarm | docs/initiative-continuity · [#31](https://github.com/rtynbirf/cell-swarm/pull/31) | Указатель из локального AGENTS.md | OPEN, not merged |
 | repo-doctrine | docs/initiative-continuity · [#72](https://github.com/rtynbirf/repo-doctrine/pull/72) | Указатель из локального AGENTS.md | OPEN, not merged |
 | singulyar | docs/spatial-project-v2 · [#124](https://github.com/rtynbirf/singulyar/pull/124) | Пакет пространственного проекта v2; указатель инициативы добавлен в этот PR; проверки на новом HEAD наблюдаются | OPEN, not merged |
-| .github | docs/account-initiative-discovery-20261207 · [PR #30](https://github.com/rtynbirf/.github/pull/30) | Канонический платформенный AGENTS.md указывает на реестр инициатив и существующие SSOT | OPEN, not merged |
+| .github | docs/account-initiative-discovery-20261207 · [PR #30](https://github.com/rtynbirf/.github/pull/30) | Канонический платформенный AGENTS.md указывает на реестр инициатив и существующие SSOT | OPEN, not merged; workflow action_required |
+| polimat-hub | docs/account-initiative-discovery-20261207 · [PR #113](https://github.com/rtynbirf/polimat-hub/pull/113) | AGENTS.md, handoff README, audit register, срез 09 | OPEN, not merged; PR-runs не обнаружены |
+| H-PE11-PHOENIX | docs/account-initiative-discovery-20261207 · [PR #14](https://github.com/rtynbirf/H-PE11-PHOENIX/pull/14) | AGENTS.md + append-only worklog Task ID 22 | OPEN, not merged; protocol/страж success, CodeQL in_progress |
 
 ## Проверки PR (точные HEAD на момент обхода)
 - rtynbirf#17, head 55f9cb90f6ef9ef3779d69f6b02cf4707da8a443: свежие PR-runs не вернулись; ранее на предыдущем HEAD четыре workflow завершились `action_required`. Не считать success.
@@ -46,11 +48,11 @@
 
 ## Продолжить отсюда
 
-**Следующее конкретное действие:** завершить 3–7 репозиторный пилот: добавить указатель на INITIATIVES.md в singulyar#124 (или отдельный PR, если ветка/дифф конфликтует), H-PE11-PHOENIX и polimat-hub; затем проверить все PR и только после review расширять волнами по локальным правилам.
+**Следующее конкретное действие:** завершить review семирепозиторного пилота: дождаться checks на точных HEAD, выяснить action_required в root/.github, затем расширять следующей волной только после подтверждения безопасного шаблона.
 
 **Почему оно следующее:** account handoff §4 запрещает массовое распространение до доказательства idempotency, rollback и сохранения локальных отличий.
 
-**Критерий готовности:** у 5–7 пилотных репозиториев есть локальный путь к единому реестру; ссылки разрешаются; локальные контракты не ослаблены; PR checks на точных HEAD имеют подтверждённые статусы.
+**Критерий готовности:** все 7 пилотных PR reviewed; ссылки разрешаются; локальные контракты не ослаблены; checks на точных HEAD завершены и имеют объяснённые результаты (success либо документированный blocker).
 
 **Что не повторять:** инвентаризацию 91 репозитория с нуля; создание отдельной карты вместо polimat-hub role matrix и index/projects.json; утверждение, что INIT-S-001 относится ко всем репозиториям.
 
