@@ -1,0 +1,78 @@
+{
+  "observed_date": "2026-12-07",
+  "source": "GitHub App owner-affiliation listing + default-branch latest commit API",
+  "offset": 84,
+  "limit": 14,
+  "rows": [
+    {
+      "name": "uace-pml",
+      "full_name": "rtynbirf/uace-pml",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "11a8fc8a812078aaad51447b083d979d5830d959",
+      "head_date": "2026-12-04T19:08:34Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "uace-polymat",
+      "full_name": "rtynbirf/uace-polymat",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "99ad239be7e4e7cdf5d977424a81257dcfdaab62",
+      "head_date": "2026-12-04T19:12:16Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "universal-agent",
+      "full_name": "rtynbirf/universal-agent",
+      "visibility": "public",
+      "archived": true,
+      "default_branch": "main",
+      "head_sha": "94da29cb045f20a98903b28dcf1b34a194f4ed93",
+      "head_date": "2026-11-30T17:39:53Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "voice-atlas-llm",
+      "full_name": "rtynbirf/voice-atlas-llm",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "8f63be8a1cf0614a2da77601c473264a9aebf25a",
+      "head_date": "2026-12-06T14:42:11Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "web-evolution-1991-2026",
+      "full_name": "rtynbirf/web-evolution-1991-2026",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "65263103f6b6330a85f8cac2217835501b00e3c3",
+      "head_date": "2026-12-04T19:07:27Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "windows-chronicle",
+      "full_name": "rtynbirf/windows-chronicle",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "46158904727cfa67f9ff7427d151f5a0369674d4",
+      "head_date": "2026-12-04T19:12:47Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "yazyk-skvoz-epohi",
+      "full_name": "rtynbirf/yazyk-skvoz-epohi",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "a9c1c38a18913f6670912356642083549a661172",
+      "head_date": "2026-12-04T19:19:28Z",
+      "head_status": "CAPTURED"
+    }
+  ]
+}
