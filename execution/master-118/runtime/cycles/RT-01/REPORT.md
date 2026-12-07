@@ -77,7 +77,7 @@ Exact commands and summaries: attempt2/test-results.txt
 
 | attempt | claim.json added in commit | commit time (UTC) | claim time | submit time | state at commit |
 |---|---|---|---|---|---|
-| attempt 1 | a20c1f1 | 15:26:12 | 15:07:42 | 15:14:00 | token nullified by submit at commit time |
+| attempt 1 | 2b50b37 | 15:13:52 | 15:07:42 | 15:14:00 | token LIVE at commit (pre-submit publication) |
 | attempt 2 | a20c1f1 | 15:26:12 | 15:23:59 | 15:25:04 | token nullified by submit at commit time |
 | attempt 3 | 6923ac1 | 15:39:25 | 15:28:01 | 15:28:19 | token nullified by submit at commit time |
 | attempt 4 | 6923ac1 | 15:39:25 | 15:28:49 | 15:29:05 | token nullified by submit at commit time |
@@ -90,7 +90,7 @@ Exact commands and summaries: attempt2/test-results.txt
 Claim tokens are ephemeral credentials of the dispatcher state machine, valid only
 while a lease is live. The timing table above is the authoritative publication
 history, computed at build time: pre-submit (token-live) publications of claim.json:
-attempt 5, attempt 6; post-nullification commits: attempt 1, attempt 2, attempt 3, attempt 4; never committed
+attempt 1, attempt 5, attempt 6; post-nullification commits: attempt 2, attempt 3, attempt 4; never committed
 before submit: attempt 7, attempt 8 (published by the mirror commit only, per the
 N5/N7 process). All tokens published so far are dead (auditor-verified replay
 rejection: "no live lease owned by this worker"). The dispatcher journal shows no
