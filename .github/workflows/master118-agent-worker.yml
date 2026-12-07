@@ -77,12 +77,18 @@ jobs:
           set -euo pipefail
           git status --short
           test -n "$(git status --porcelain)" || { echo "Agent produced no changes"; exit 1; }
+          # Enforce the protected-path policy in code; prompt instructions are not a security boundary.
+          if git status --porcelain | grep -E '(^| )(.github/workflows/|CODEOWNERS$|\.github/CODEOWNERS$|.*branch-protection.*|.*security-policy.*)'; then
+            echo "Agent modified a protected path; refusing publication" >&2
+            exit 1
+          fi
           git diff --check
           git add -A -- . ':!.agent-evidence'
           git diff --cached --binary > /tmp/agent.patch
+          test -s /tmp/agent.patch || { echo "Agent patch is empty"; exit 1; }
           sha256sum /tmp/agent.patch > .agent-evidence/patch.sha256
           git rev-parse HEAD > .agent-evidence/base-sha.txt
-          git diff --stat > .agent-evidence/diff-stat.txt
+          git diff --cached --stat > .agent-evidence/diff-stat.txt
           {
             echo "## Agent evidence"
             echo "- Task: ${TASK_ID}"
