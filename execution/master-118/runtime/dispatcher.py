@@ -67,12 +67,15 @@ class Dispatcher:
    c.commit()
   return changed
 
- def claim(self,worker,lease):
+ def claim(self,worker,lease,task_id=None):
   if not worker.strip() or lease<10 or lease>3600: raise RuntimeErrorBase("worker required; lease must be 10..3600 seconds")
   self.recover(); now=time.time()
   with self.connect() as c:
    c.execute("BEGIN IMMEDIATE")
-   rows=c.execute("SELECT * FROM tasks WHERE status IN ('READY','DISCOVERED') ORDER BY id").fetchall()
+   if task_id:
+    rows=c.execute("SELECT * FROM tasks WHERE id=? AND status IN ('READY','DISCOVERED') ORDER BY id",(task_id,)).fetchall()
+   else:
+    rows=c.execute("SELECT * FROM tasks WHERE status IN ('READY','DISCOVERED') ORDER BY id").fetchall()
    for t in rows:
     deps=json.loads(t["depends_on"])
     if deps:
@@ -132,14 +135,14 @@ def main(argv=None):
  p=argparse.ArgumentParser(description=__doc__); p.add_argument("--db",default=".state/master118.sqlite3")
  p.add_argument("--tasks",default="execution/master-118/tasks.json")
  sub=p.add_subparsers(dest="cmd",required=True)
- q=sub.add_parser("claim"); q.add_argument("--worker",required=True); q.add_argument("--lease",type=int,default=300)
+ q=sub.add_parser("claim"); q.add_argument("--worker",required=True); q.add_argument("--lease",type=int,default=300); q.add_argument("--task-id")
  q=sub.add_parser("heartbeat"); q.add_argument("task"); q.add_argument("--worker",required=True); q.add_argument("--token",required=True); q.add_argument("--lease",type=int,default=300)
  q=sub.add_parser("submit"); q.add_argument("task"); q.add_argument("--worker",required=True); q.add_argument("--token",required=True); q.add_argument("--evidence",required=True)
  q=sub.add_parser("verify"); q.add_argument("task"); q.add_argument("--auditor",required=True); q.add_argument("--verdict",required=True); q.add_argument("--notes",default="")
  sub.add_parser("recover"); sub.add_parser("status")
  a=p.parse_args(argv); d=Dispatcher(Path(a.db),Path(a.tasks))
  try:
-  if a.cmd=="claim": out=d.claim(a.worker,a.lease)
+  if a.cmd=="claim": out=d.claim(a.worker,a.lease,a.task_id)
   elif a.cmd=="heartbeat": out=d.heartbeat(a.task,a.worker,a.token,a.lease)
   elif a.cmd=="submit": out=d.submit(a.task,a.worker,a.token,json.loads(Path(a.evidence).read_text()))
   elif a.cmd=="verify": out=d.verify(a.task,a.auditor,a.verdict,a.notes)
