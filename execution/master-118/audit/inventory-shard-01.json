@@ -1,0 +1,148 @@
+{
+  "observed_date": "2026-12-07",
+  "source": "GitHub App owner-affiliation listing + default-branch latest commit API",
+  "offset": 0,
+  "limit": 14,
+  "rows": [
+    {
+      "name": ".github",
+      "full_name": "rtynbirf/.github",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "85957a7fa93f267cf904d4fa7a5187a107969e1d",
+      "head_date": "2026-12-07T08:52:57Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "agryp",
+      "full_name": "rtynbirf/agryp",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "ae463428d5d4b8b66677a2987472e1bb23b6ae35",
+      "head_date": "2026-12-06T14:42:25Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "assembly-protocol",
+      "full_name": "rtynbirf/assembly-protocol",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "bd15f70dec372aab50e10f928fd12a3beee3811e",
+      "head_date": "2026-12-06T14:37:00Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "cell-rs",
+      "full_name": "rtynbirf/cell-rs",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "ac0bcb689bac0d96ef7acdbe689662eb2f485b9b",
+      "head_date": "2026-12-06T14:41:09Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "cell-swarm",
+      "full_name": "rtynbirf/cell-swarm",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "4e569802f789f043719f861e9c31e347b7053d1c",
+      "head_date": "2026-12-07T10:31:46Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "cell65-host",
+      "full_name": "rtynbirf/cell65-host",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "cbb6ebf31d34122d44a8f5cdf479598db2a09f95",
+      "head_date": "2026-12-06T14:43:32Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "code",
+      "full_name": "rtynbirf/code",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "811d25e86378ce2cdf0d7b374bb160a397a371c1",
+      "head_date": "2026-12-06T14:43:28Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "combain-v2",
+      "full_name": "rtynbirf/combain-v2",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "c0dccc25c04128c03ec162e5f9b5b645eae0ea48",
+      "head_date": "2026-12-06T14:42:12Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "commons",
+      "full_name": "rtynbirf/commons",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "668e20f3df71aac0b0f41ecb3d7c28528b662b75",
+      "head_date": "2026-12-04T19:10:59Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "disciplina-myshleniya",
+      "full_name": "rtynbirf/disciplina-myshleniya",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "28f353e9c98ea493529e25e3af18902d39c0e299",
+      "head_date": "2026-12-07T09:13:12Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "dogovor",
+      "full_name": "rtynbirf/dogovor",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "d3a2571f3779243c3875d35f341b66116b5dab8f",
+      "head_date": "2026-12-06T15:10:56Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "domovenok",
+      "full_name": "rtynbirf/domovenok",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "2ceeb1c365d24b38eae647a58eca500f63101dc9",
+      "head_date": "2026-12-04T19:10:30Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "domovoy",
+      "full_name": "rtynbirf/domovoy",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "720c90ba81b96a10caa8035c5b9bd104a92e5f3b",
+      "head_date": "2026-12-06T14:37:20Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "domovoy-ritual",
+      "full_name": "rtynbirf/domovoy-ritual",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "b3dbbb2009f381ac60c75848ab67d77c215667e9",
+      "head_date": "2026-12-04T19:06:30Z",
+      "head_status": "CAPTURED"
+    }
+  ]
+}

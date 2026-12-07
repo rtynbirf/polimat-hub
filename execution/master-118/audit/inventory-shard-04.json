@@ -1,0 +1,148 @@
+{
+  "observed_date": "2026-12-07",
+  "source": "GitHub App owner-affiliation listing + default-branch latest commit API",
+  "offset": 42,
+  "limit": 14,
+  "rows": [
+    {
+      "name": "markitdown",
+      "full_name": "rtynbirf/markitdown",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "a43d37051d24f0f6000a46d3a464d8571899d714",
+      "head_date": "2026-12-04T19:06:08Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "meta",
+      "full_name": "rtynbirf/meta",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "a4641d51560bdee7607e496090101b19646a28b6",
+      "head_date": "2026-12-07T09:11:54Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "meta-layer-kit",
+      "full_name": "rtynbirf/meta-layer-kit",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "808afa8f16170fd7f740809fcf5f3021503d71d2",
+      "head_date": "2026-12-06T14:40:03Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "mirror-vault",
+      "full_name": "rtynbirf/mirror-vault",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "62028b81ece2fda909cbbe6fc1a7b74b57eb1c2f",
+      "head_date": "2026-12-04T19:06:09Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "nemoy-svidetel",
+      "full_name": "rtynbirf/nemoy-svidetel",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "bb8ca03f5730ef8474cbf1e5eb9dbde1234bf3f9",
+      "head_date": "2026-12-07T09:11:57Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "neutral-browser",
+      "full_name": "rtynbirf/neutral-browser",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "b37951a391183d2e36ea7aabaa3036da6fac0ba8",
+      "head_date": "2026-12-06T14:43:06Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "noosetka",
+      "full_name": "rtynbirf/noosetka",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "cbf277d20044495139b05885c422ab6fbd92cb67",
+      "head_date": "2026-12-07T09:14:13Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "nous",
+      "full_name": "rtynbirf/nous",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "a2bc9f76f7f76eb1c2ca262a7ebb86af793abe48",
+      "head_date": "2026-12-04T19:03:08Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "os-forge",
+      "full_name": "rtynbirf/os-forge",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "462eb0c25371e4cc3181c8cac28c653004b1db09",
+      "head_date": "2026-12-04T19:13:48Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "phoenix-engine",
+      "full_name": "rtynbirf/phoenix-engine",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "00e0d3088849ee9b3df37e71179551b416eb2622",
+      "head_date": "2026-12-04T19:06:30Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "polimat-hub",
+      "full_name": "rtynbirf/polimat-hub",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "f33af4551a3c71d4bf0a4aa0710d1c8f62c78ed4",
+      "head_date": "2026-12-06T21:51:29Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "polimat-task174",
+      "full_name": "rtynbirf/polimat-task174",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "8046a2e75c2b13bd0418521215855ff8f63252ea",
+      "head_date": "2026-12-04T19:08:24Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "polymat-hive",
+      "full_name": "rtynbirf/polymat-hive",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "991a18cb5c2f776c55a029ca0717ff7e9f5b3144",
+      "head_date": "2026-12-07T10:18:51Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "polymath-atlas",
+      "full_name": "rtynbirf/polymath-atlas",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "3d810e403870edd2c0c2e6303389e7d5e0328309",
+      "head_date": "2026-12-04T19:06:19Z",
+      "head_status": "CAPTURED"
+    }
+  ]
+}

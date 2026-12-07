@@ -1,0 +1,38 @@
+{
+  "observed_date": "2026-12-07",
+  "source": "GitHub App owner-affiliation repository listing, page_size=100, page_offset=0; latest commit API on each default branch",
+  "counts": {
+    "discovered": 91,
+    "active": 90,
+    "archived": 1,
+    "public": 91,
+    "private": 0,
+    "head_sha_captured": 91,
+    "head_sha_unknown": 0,
+    "forks": 1
+  },
+  "exceptions": {
+    "archived": [
+      "universal-agent"
+    ],
+    "verified_forks": [
+      "markitdown"
+    ],
+    "fork_verification": "markitdown checked through repository metadata endpoint; remaining fork classification not separately captured in the listing payload"
+  },
+  "shards": [
+    "inventory-shard-01.json",
+    "inventory-shard-02.json",
+    "inventory-shard-03.json",
+    "inventory-shard-04.json",
+    "inventory-shard-05.json",
+    "inventory-shard-06.json",
+    "inventory-shard-07.json"
+  ],
+  "limitations": [
+    "The listing represents repositories visible to the connected GitHub App under owner affiliation at observation time.",
+    "Security/dependency alerts, open PR/issue states, branch protection, AGENTS files and CI are not covered by this inventory capture; those belong to AUD-01.",
+    "Repository visibility was public for all 91 records returned by this connection; inaccessible repositories outside the connection scope cannot be ruled out."
+  ],
+  "status": "INVENTORY_CAPTURED_PENDING_INDEPENDENT_AUDIT"
+}
