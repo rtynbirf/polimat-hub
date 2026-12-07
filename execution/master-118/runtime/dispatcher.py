@@ -14,7 +14,7 @@ CLAIMABLE = {"READY", "DISCOVERED"}
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS tasks (
  id TEXT PRIMARY KEY, title TEXT NOT NULL, status TEXT NOT NULL,
- depends_on TEXT NOT NULL, worker TEXT, lease_until REAL, attempt INTEGER NOT NULL DEFAULT 0,
+ depends_on TEXT NOT NULL, worker TEXT, claim_token TEXT, lease_until REAL, attempt INTEGER NOT NULL DEFAULT 0,
  evidence TEXT, verdict TEXT, updated REAL NOT NULL
 );
 CREATE TABLE IF NOT EXISTS events (
@@ -61,7 +61,7 @@ class Dispatcher:
    c.execute("BEGIN IMMEDIATE")
    rows=c.execute("SELECT id,worker FROM tasks WHERE status='CLAIMED' AND lease_until<?",(now,)).fetchall()
    for r in rows:
-    c.execute("UPDATE tasks SET status='READY',worker=NULL,lease_until=NULL,updated=? WHERE id=?",(now,r["id"]))
+    c.execute("UPDATE tasks SET status='READY',worker=NULL,claim_token=NULL,lease_until=NULL,updated=? WHERE id=?",(now,r["id"]))
     self.event(c,r["id"],"runtime","LEASE_EXPIRED",{"previous_worker":r["worker"]})
     changed.append(r["id"])
    c.commit()
@@ -80,33 +80,33 @@ class Dispatcher:
      done={r["id"] for r in c.execute(f"SELECT id FROM tasks WHERE id IN ({marks}) AND status='DONE'",deps)}
      if len(done)!=len(deps): continue
     token=uuid.uuid4().hex
-    c.execute("UPDATE tasks SET status='CLAIMED',worker=?,lease_until=?,attempt=attempt+1,updated=? WHERE id=?",
-      (worker,now+lease,now,t["id"]))
+    c.execute("UPDATE tasks SET status='CLAIMED',worker=?,claim_token=?,lease_until=?,attempt=attempt+1,updated=? WHERE id=?",
+      (worker,token,now+lease,now,t["id"]))
     self.event(c,t["id"],worker,"CLAIMED",{"lease_until":now+lease,"attempt":t["attempt"]+1,"token":token})
     c.commit()
     return {"task_id":t["id"],"worker":worker,"lease_until":now+lease,"attempt":t["attempt"]+1,"claim_token":token}
    c.rollback()
   return None
 
- def heartbeat(self,task,worker,lease):
+ def heartbeat(self,task,worker,token,lease):
   if lease<10 or lease>3600: raise RuntimeErrorBase("lease must be 10..3600 seconds")
   now=time.time()
   with self.connect() as c:
    c.execute("BEGIN IMMEDIATE")
-   cur=c.execute("UPDATE tasks SET lease_until=?,updated=? WHERE id=? AND status='CLAIMED' AND worker=? AND lease_until>=?",
-    (now+lease,now,task,worker,now))
+   cur=c.execute("UPDATE tasks SET lease_until=?,updated=? WHERE id=? AND status='CLAIMED' AND worker=? AND claim_token=? AND lease_until>=?",
+    (now+lease,now,task,worker,token,now))
    if cur.rowcount!=1: c.rollback(); raise RuntimeErrorBase("no live lease owned by this worker")
    self.event(c,task,worker,"HEARTBEAT",{"lease_until":now+lease}); c.commit()
   return {"task_id":task,"lease_until":now+lease}
 
- def submit(self,task,worker,evidence):
+ def submit(self,task,worker,token,evidence):
   if not isinstance(evidence,dict) or not evidence.get("base_sha") or not evidence.get("test_results"):
    raise RuntimeErrorBase("evidence must include base_sha and test_results")
   now=time.time()
   with self.connect() as c:
    c.execute("BEGIN IMMEDIATE")
-   cur=c.execute("UPDATE tasks SET status='SUBMITTED',evidence=?,lease_until=NULL,updated=? WHERE id=? AND status='CLAIMED' AND worker=? AND lease_until>=?",
-    (json.dumps(evidence,sort_keys=True),now,task,worker,now))
+   cur=c.execute("UPDATE tasks SET status='SUBMITTED',evidence=?,claim_token=NULL,lease_until=NULL,updated=? WHERE id=? AND status='CLAIMED' AND worker=? AND claim_token=? AND lease_until>=?",
+    (json.dumps(evidence,sort_keys=True),now,task,worker,token,now))
    if cur.rowcount!=1: c.rollback(); raise RuntimeErrorBase("no live lease owned by this worker")
    self.event(c,task,worker,"SUBMITTED",evidence); c.commit()
   return {"task_id":task,"status":"SUBMITTED"}
@@ -133,15 +133,15 @@ def main(argv=None):
  p.add_argument("--tasks",default="execution/master-118/tasks.json")
  sub=p.add_subparsers(dest="cmd",required=True)
  q=sub.add_parser("claim"); q.add_argument("--worker",required=True); q.add_argument("--lease",type=int,default=300)
- q=sub.add_parser("heartbeat"); q.add_argument("task"); q.add_argument("--worker",required=True); q.add_argument("--lease",type=int,default=300)
- q=sub.add_parser("submit"); q.add_argument("task"); q.add_argument("--worker",required=True); q.add_argument("--evidence",required=True)
+ q=sub.add_parser("heartbeat"); q.add_argument("task"); q.add_argument("--worker",required=True); q.add_argument("--token",required=True); q.add_argument("--lease",type=int,default=300)
+ q=sub.add_parser("submit"); q.add_argument("task"); q.add_argument("--worker",required=True); q.add_argument("--token",required=True); q.add_argument("--evidence",required=True)
  q=sub.add_parser("verify"); q.add_argument("task"); q.add_argument("--auditor",required=True); q.add_argument("--verdict",required=True); q.add_argument("--notes",default="")
  sub.add_parser("recover"); sub.add_parser("status")
  a=p.parse_args(argv); d=Dispatcher(Path(a.db),Path(a.tasks))
  try:
   if a.cmd=="claim": out=d.claim(a.worker,a.lease)
-  elif a.cmd=="heartbeat": out=d.heartbeat(a.task,a.worker,a.lease)
-  elif a.cmd=="submit": out=d.submit(a.task,a.worker,json.loads(Path(a.evidence).read_text()))
+  elif a.cmd=="heartbeat": out=d.heartbeat(a.task,a.worker,a.token,a.lease)
+  elif a.cmd=="submit": out=d.submit(a.task,a.worker,a.token,json.loads(Path(a.evidence).read_text()))
   elif a.cmd=="verify": out=d.verify(a.task,a.auditor,a.verdict,a.notes)
   elif a.cmd=="recover": out={"recovered":d.recover()}
   else: out=d.status()
