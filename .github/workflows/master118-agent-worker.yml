@@ -1,5 +1,7 @@
 name: master118-agent-worker
 on:
+  issues:
+    types: [labeled]
   workflow_dispatch:
     inputs:
       task_id:
@@ -24,6 +26,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   execute:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'issues' && github.event.issue.number == 118 && github.event.label.name == 'agent-run')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -40,9 +43,9 @@ jobs:
         run: npm install --global @github/copilot
       - name: Validate task manifest and inputs
         env:
-          TASK_ID: ${{ inputs.task_id }}
-          TASK_DESCRIPTION: ${{ inputs.task_description }}
-          TARGET_BRANCH: ${{ inputs.target_branch }}
+          TASK_ID: ${{ github.event.inputs.task_id || 'AUD-01' }}
+          TASK_DESCRIPTION: ${{ github.event.inputs.task_description || 'Perform the bounded repository inventory audit for the repositories and evidence already enumerated in execution/master-118. Verify inventory completeness, report concrete gaps with file/path references, run relevant read-only checks, and produce an evidence report. Do not modify application code.' }}
+          TARGET_BRANCH: ${{ github.event.inputs.target_branch || 'main' }}
         run: |
           set -euo pipefail
           [[ "$TASK_ID" =~ ^[A-Z][A-Z0-9-]{1,31}$ ]] || { echo "Invalid task ID"; exit 1; }
@@ -66,9 +69,9 @@ jobs:
           PY
       - name: Prepare isolated workspace and task brief
         env:
-          TASK_ID: ${{ inputs.task_id }}
-          TASK_DESCRIPTION: ${{ inputs.task_description }}
-          TARGET_BRANCH: ${{ inputs.target_branch }}
+          TASK_ID: ${{ github.event.inputs.task_id || 'AUD-01' }}
+          TASK_DESCRIPTION: ${{ github.event.inputs.task_description || 'Perform the bounded repository inventory audit for the repositories and evidence already enumerated in execution/master-118. Verify inventory completeness, report concrete gaps with file/path references, run relevant read-only checks, and produce an evidence report. Do not modify application code.' }}
+          TARGET_BRANCH: ${{ github.event.inputs.target_branch || 'main' }}
         run: |
           set -euo pipefail
           mkdir -p .agent-evidence
@@ -78,9 +81,10 @@ jobs:
           echo "TASK_BRANCH=agent/${TASK_ID}-${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
       - name: Execute bounded task with Copilot
         env:
-          TASK_ID: ${{ inputs.task_id }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          TASK_ID: ${{ github.event.inputs.task_id || 'AUD-01' }}
           TASK_DESCRIPTION: ${{ inputs.task_description }}
-          TARGET_BRANCH: ${{ inputs.target_branch }}
+          TARGET_BRANCH: ${{ github.event.inputs.target_branch || 'main' }}
         run: |
           set -euo pipefail
           PROMPT="$(printf '%s\n' \
@@ -97,7 +101,7 @@ jobs:
       - name: Validate diff and create evidence
         env:
           GH_TOKEN: ${{ github.token }}
-          TASK_ID: ${{ inputs.task_id }}
+          TASK_ID: ${{ github.event.inputs.task_id || 'AUD-01' }}
           TARGET_BRANCH: ${{ inputs.target_branch }}
         run: |
           set -euo pipefail
