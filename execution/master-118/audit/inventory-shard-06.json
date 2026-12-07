@@ -1,0 +1,148 @@
+{
+  "observed_date": "2026-12-07",
+  "source": "GitHub App owner-affiliation listing + default-branch latest commit API",
+  "offset": 70,
+  "limit": 14,
+  "rows": [
+    {
+      "name": "revo",
+      "full_name": "rtynbirf/revo",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "8dfd90f2453409af14218c22524b2049ce1e1939",
+      "head_date": "2026-12-06T15:59:17Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "rtynbirf",
+      "full_name": "rtynbirf/rtynbirf",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "75018741858aeba7db512f698160357a176ab65a",
+      "head_date": "2026-12-07T06:48:13Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "rtynbirf.github.io",
+      "full_name": "rtynbirf/rtynbirf.github.io",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "f03507698c6d4542ed0f0183eaeb013c376fe457",
+      "head_date": "2026-12-06T19:42:23Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "rumu",
+      "full_name": "rtynbirf/rumu",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "da849db591d68011d7cb27d824c0c7372f71e4f9",
+      "head_date": "2026-12-04T19:14:18Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "runtime-protocol",
+      "full_name": "rtynbirf/runtime-protocol",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "aa6fadfbdd6ca24188e27bc96157d514e1a42032",
+      "head_date": "2026-12-06T14:51:17Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "ruvson",
+      "full_name": "rtynbirf/ruvson",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "d848e304890b01998585da0a293c9041bb4d0ea7",
+      "head_date": "2026-12-06T14:45:39Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "ruvson-lyrics",
+      "full_name": "rtynbirf/ruvson-lyrics",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "33cb519b12c3eda226cc9ebf14f86f2e378201b0",
+      "head_date": "2026-12-06T14:40:13Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "ruvson-rse2",
+      "full_name": "rtynbirf/ruvson-rse2",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "de8306343c5452d29d2969a6cf6ffd5a161f34df",
+      "head_date": "2026-12-04T19:20:48Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "singulyar",
+      "full_name": "rtynbirf/singulyar",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "rumu",
+      "head_sha": "a404600e9ee4a150d1c09561ccb5b765a18a410d",
+      "head_date": "2026-12-07T10:31:09Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "singulyar-a0-audit",
+      "full_name": "rtynbirf/singulyar-a0-audit",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "87c9cbb2f3f8fdc9bc0e640b100a8464f0bb59c3",
+      "head_date": "2026-12-06T14:54:45Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "singulyar-llm",
+      "full_name": "rtynbirf/singulyar-llm",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "abc9d3fb7e2bac8a2e176af32d9ebbce13b51742",
+      "head_date": "2026-12-04T19:28:17Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "svobodny-dom",
+      "full_name": "rtynbirf/svobodny-dom",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "47ce85fdb8e5cc82d19e66ff459fffed4fff055b",
+      "head_date": "2026-12-04T19:06:26Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "task-graph-propagator",
+      "full_name": "rtynbirf/task-graph-propagator",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "ed411c28aff7013c51613890441047c7b1377d6f",
+      "head_date": "2026-12-04T19:10:25Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "uace",
+      "full_name": "rtynbirf/uace",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "fc5e0a431ed24490c6fcc2227b56a0af5492f55b",
+      "head_date": "2026-12-06T14:37:51Z",
+      "head_status": "CAPTURED"
+    }
+  ]
+}
