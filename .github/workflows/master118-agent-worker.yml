@@ -52,7 +52,6 @@ jobs:
           echo "TASK_BRANCH=agent/${TASK_ID}-${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
       - name: Execute bounded task with Copilot
         env:
-          GH_TOKEN: ${{ github.token }}
           TASK_ID: ${{ inputs.task_id }}
           TASK_DESCRIPTION: ${{ inputs.task_description }}
           TARGET_BRANCH: ${{ inputs.target_branch }}
@@ -79,7 +78,8 @@ jobs:
           git status --short
           test -n "$(git status --porcelain)" || { echo "Agent produced no changes"; exit 1; }
           git diff --check
-          git diff --binary > /tmp/agent.patch
+          git add -A -- . ':!.agent-evidence'
+          git diff --cached --binary > /tmp/agent.patch
           sha256sum /tmp/agent.patch > .agent-evidence/patch.sha256
           git rev-parse HEAD > .agent-evidence/base-sha.txt
           git diff --stat > .agent-evidence/diff-stat.txt
@@ -94,8 +94,16 @@ jobs:
           } > .agent-evidence/REPORT.md
           BRANCH="agent/${TASK_ID}-${GITHUB_RUN_ID}"
           git switch -c "$BRANCH"
-          git add -A
+          git add -A -- .agent-evidence
           git commit -m "agent(${TASK_ID}): implement bounded task"
+      - name: Publish task branch and open PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TASK_ID: ${{ inputs.task_id }}
+          TARGET_BRANCH: ${{ inputs.target_branch }}
+        run: |
+          set -euo pipefail
+          BRANCH="agent/${TASK_ID}-${GITHUB_RUN_ID}"
           git push origin "$BRANCH"
           gh pr create --base "${TARGET_BRANCH}" --head "$BRANCH" \
             --title "agent(${TASK_ID}): implementation proposal" \
