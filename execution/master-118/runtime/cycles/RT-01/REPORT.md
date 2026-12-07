@@ -19,7 +19,8 @@ The dispatcher counts claims; the patch had two content versions. Mapping:
 | attempt 5 | (no new source) | bfb42e7841556540ba812e20ef55195dde19fff0 | round-3 audit report verdict: FAIL (N4) by independent-verifier:agent-50f0f5fa; dispatcher event: withdrawn BLOCKED by operator:sandbox-z-20261207 for N4 remediation — no VERIFIED FAIL event exists for attempt 5 | independent-verifier:agent-50f0f5fa (report) + operator:sandbox-z-20261207 (withdrawal) |
 | attempt 6 | (no new source) | df8f95457b9fe2ac09c8695dd4b126469107f58e | round-4 audit report verdict: FAIL (N7) by independent-verifier:agent-50f0f5fa; dispatcher event: withdrawn BLOCKED by operator:sandbox-z-20261207 for N7 remediation — no VERIFIED FAIL event exists for attempt 6 | independent-verifier:agent-50f0f5fa (report) + operator:sandbox-z-20261207 (withdrawal) |
 | attempt 7 | (no new source) | 1ad98196a458a0287e4ad22820011e4dc6b523a5 | round-5 audit report verdict: FAIL (N10) by independent-verifier:agent-50f0f5fa; dispatcher event: withdrawn BLOCKED by operator:sandbox-z-20261207 for N10 remediation — no VERIFIED FAIL event exists for attempt 7 | independent-verifier:agent-50f0f5fa (report) + operator:sandbox-z-20261207 (withdrawal) |
-| attempt 8 (this submission) | (no new source) | recorded in submission.json after commit | pending independent verification | — |
+| attempt 8 | (no new source) | a430789546febf2a1819326a0aa5a966cadce528 | round-6 audit report verdict: FAIL (N13) by independent-verifier:agent-50f0f5fa; dispatcher event: withdrawn BLOCKED by operator:sandbox-z-20261207 for N13 remediation — no VERIFIED FAIL event exists for attempt 8 | independent-verifier:agent-50f0f5fa (report) + operator:sandbox-z-20261207 (withdrawal) |
+| attempt 9 (this submission) | (no new source) | recorded in submission.json after commit | pending independent verification | — |
 
 Every transition above is an event in the dispatcher journal (claim.json, sqlite
 snapshots and the event log together reproduce the full chain).
@@ -84,14 +85,15 @@ Exact commands and summaries: attempt2/test-results.txt
 | attempt 5 | 6923ac1 | 15:39:25 | 15:38:49 | 15:44:13 | token LIVE at commit (pre-submit publication) |
 | attempt 6 | df8f954 | 15:52:31 | 15:52:30 | 15:54:26 | token LIVE at commit (pre-submit publication); removed in 1ad9819 |
 | attempt 7 | (never committed; mirror-commit-pending) | — | 15:59:37 | 16:01:42 | n/a |
-| attempt 8 | (never committed; mirror-commit-pending) | — | 16:08:45 | (pending — this submission) | n/a |
+| attempt 8 | (never committed; mirror-commit-pending) | — | 16:08:45 | 16:15:33 | n/a |
+| attempt 9 | (never committed; mirror-commit-pending) | — | 16:21:33 | (pending — this submission) | n/a |
 
 ## Claim token disclosure (truthful statement)
 Claim tokens are ephemeral credentials of the dispatcher state machine, valid only
 while a lease is live. The timing table above is the authoritative publication
 history, computed at build time: pre-submit (token-live) publications of claim.json:
 attempt 1, attempt 5, attempt 6; post-nullification commits: attempt 2, attempt 3, attempt 4; never committed
-before submit: attempt 7, attempt 8 (published by the mirror commit only, per the
+before submit: attempt 7, attempt 8, attempt 9 (published by the mirror commit only, per the
 N5/N7 process). All tokens published so far are dead (auditor-verified replay
 rejection: "no live lease owned by this worker"). The dispatcher journal shows no
 submit of this task other than the executor's own attempts.
@@ -109,7 +111,7 @@ submit of this task other than the executor's own attempts.
 - attempt4/: claim.json (withdrawn submission; no content change)
 - attempt5/: claim.json (withdrawn submission; no content change)
 - mirror-commit-pending files (the ONLY tree paths referenced by this REPORT that
-  do not exist in the verified head): submission.json (cycle root), dispatcher-submitted.sqlite3 (cycle root), attempt7/claim.json, attempt8/claim.json
+  do not exist in the verified head): submission.json (cycle root), dispatcher-submitted.sqlite3 (cycle root), attempt6/claim.json, attempt7/claim.json, attempt8/claim.json, attempt9/claim.json
   (removed from tree / never committed, per the N5/N7 process: published only
   after submit)
 - REPORT.md (this file)
