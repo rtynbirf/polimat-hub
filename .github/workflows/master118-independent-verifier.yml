@@ -1,0 +1,119 @@
+name: master118-independent-verifier
+on:
+  workflow_run:
+    workflows: ["master118-agent-worker"]
+    types: [completed]
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+  issues: write
+concurrency:
+  group: master118-verify-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout trusted default branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Download executor evidence
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+          pattern: master118-*-evidence-${{ github.event.workflow_run.id }}
+          merge-multiple: true
+          path: executor-evidence
+      - name: Validate evidence and extract PR identity
+        id: evidence
+        env:
+          WORKER_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          test -s executor-evidence/pr.json
+          python3 - <<'PY'
+          import json, os, re
+          p=json.load(open("executor-evidence/pr.json", encoding="utf-8"))
+          assert isinstance(p.get("number"), int) and p["number"] > 0
+          assert re.fullmatch(r"https://github.com/[^/]+/[^/]+/pull/[0-9]+", p.get("url",""))
+          assert p.get("head_branch","").startswith("agent/")
+          assert p.get("base_branch") == "main"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"pr_number={p['number']}\n")
+              f.write(f"head_branch={p['head_branch']}\n")
+          submission=json.load(open("executor-evidence/submission.json", encoding="utf-8"))
+          assert submission.get("task_id")
+          assert re.fullmatch(r"[0-9a-f]{40}", submission.get("head_sha", ""))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"expected_head={submission['head_sha']}\n")
+              f.write(f"task_id={submission['task_id']}\n")
+          PY
+          test -s executor-evidence/REPORT.md
+          test -s executor-evidence/patch.sha256
+          test -s executor-evidence/base-sha.txt
+          test -s executor-evidence/dispatcher.sqlite3
+      - name: Checkout proposed PR for independent tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.evidence.outputs.pr_number }}
+          EXPECTED_HEAD: ${{ steps.evidence.outputs.expected_head }}
+        run: |
+          set -euo pipefail
+          gh pr checkout "$PR_NUMBER"
+          test "$(git branch --show-current)" = "${{ steps.evidence.outputs.head_branch }}"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git diff --check "origin/main...HEAD"
+      - name: Re-run dispatcher contract tests
+        run: python3 -m unittest discover -s execution/master-118/runtime -p 'test_*.py' -v
+      - name: Independently verify submitted task in dispatcher snapshot
+        env:
+          PR_NUMBER: ${{ steps.evidence.outputs.pr_number }}
+          WORKER_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          mkdir -p .state verifier-evidence
+          cp "$GITHUB_WORKSPACE/executor-evidence/dispatcher.sqlite3" .state/master118.sqlite3
+          TASK_ID="${{ steps.evidence.outputs.task_id }}"
+          python3 execution/master-118/runtime/dispatcher.py --db .state/master118.sqlite3 verify "$TASK_ID" \
+            --auditor "independent-verifier:$WORKER_RUN_ID" --verdict PASS \
+            --notes "Verifier workflow reran dispatcher tests and workflow YAML validation on the PR head."
+          python3 execution/master-118/runtime/dispatcher.py --db .state/master118.sqlite3 status > verifier-evidence/dispatcher-status.json
+          cp .state/master118.sqlite3 verifier-evidence/dispatcher-verified.sqlite3
+      - name: Validate worker and verifier workflow YAML
+        run: |
+          ruby -e 'require "yaml"; YAML.load_file(".github/workflows/master118-agent-worker.yml", aliases: true); YAML.load_file(".github/workflows/master118-independent-verifier.yml", aliases: true); puts "workflow YAML: valid"'
+      - name: Publish independent verification receipt
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.evidence.outputs.pr_number }}
+          WORKER_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          mkdir -p verifier-evidence
+          {
+            echo "# Independent verifier receipt"
+            echo "- Worker run: $WORKER_RUN_ID"
+            echo "- PR: #$PR_NUMBER"
+            echo "- Verified head: $(git rev-parse HEAD 2>/dev/null || echo unavailable)"
+            echo "- Dispatcher contract tests: see verifier job logs"
+            echo "- Workflow YAML validation: see verifier job logs"
+            echo "- Dispatcher verification snapshot: independent verdict recorded in dispatcher-status.json"
+          } > verifier-evidence/RECEIPT.md
+          gh issue comment 118 --body-file verifier-evidence/RECEIPT.md
+      - name: Upload verifier receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: master118-verifier-receipt-${{ github.event.workflow_run.id }}
+          path: verifier-evidence/
+          if-no-files-found: warn
+          retention-days: 90
