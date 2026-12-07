@@ -172,7 +172,7 @@
       "depends_on": [
         "INV-01"
       ],
-      "status": "READY",
+      "status": "SUBMITTED",
       "deliverable": "Task-specific evidence bundle and PR/issue",
       "acceptance": [
         "Scope and dependencies verified",
@@ -186,7 +186,11 @@
         "artifact references",
         "independent auditor verdict"
       ],
-      "human_gate": false
+      "human_gate": false,
+      "evidence_refs": [
+        "execution/master-118/audit/agent-runtime-polymat-hive-2026-12-07.md"
+      ],
+      "notes": "Static runtime/safety map submitted; independent verification and exact-SHA test review remain required. Does not claim autonomous coding execution."
     },
     {
       "id": "AGT-02",
