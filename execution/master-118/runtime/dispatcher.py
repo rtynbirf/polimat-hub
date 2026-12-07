@@ -97,6 +97,29 @@ class Dispatcher:
    c.commit()
   return changed
 
+ def reopen(self,task,actor):
+  """Return a FAILED or BLOCKED task to READY so a new attempt can claim it.
+
+  Retry gap closure: without this transition a FAIL verdict (or BLOCKED) is a
+  dead end — the task cannot be re-claimed and the FSM has no path out.
+  Attempt count is preserved (it is the history, not a property of one try).
+  Reopen is forbidden from DONE/CANCELLED/SUPERSEDED: terminal states stay
+  terminal, and from CLAIMED/SUBMITTED: live claims and pending submissions
+  must finish their own lifecycle (recover/verify), not be discarded silently.
+  """
+  if not actor.strip(): raise RuntimeErrorBase("actor required")
+  now=time.time()
+  with self.connect() as c:
+   c.execute("BEGIN IMMEDIATE")
+   row=c.execute("SELECT status,attempt FROM tasks WHERE id=?",(task,)).fetchone()
+   if not row: c.rollback(); raise RuntimeErrorBase("unknown task")
+   if row["status"] not in {"FAILED","BLOCKED"}:
+    c.rollback(); raise RuntimeErrorBase(f"reopen allowed only from FAILED/BLOCKED, not {row['status']}")
+   c.execute("UPDATE tasks SET status='READY',verdict=NULL,worker=NULL,claim_token=NULL,lease_until=NULL,evidence=NULL,updated=? WHERE id=?",(now,task))
+   self.event(c,task,actor,"REOPENED",{"previous_status":"FAILED" if row["status"]=="FAILED" else "BLOCKED","attempt":row["attempt"]})
+   c.commit()
+  return {"task_id":task,"status":"READY","attempt":row["attempt"]}
+
  def claim(self,worker,lease,task_id=None):
   if not worker.strip() or lease<10 or lease>3600: raise RuntimeErrorBase("worker required; lease must be 10..3600 seconds")
   self.recover(); now=time.time()
@@ -174,6 +197,7 @@ def main(argv=None):
  q=sub.add_parser("heartbeat"); q.add_argument("task"); q.add_argument("--worker",required=True); q.add_argument("--token",required=True); q.add_argument("--lease",type=int,default=300)
  q=sub.add_parser("submit"); q.add_argument("task"); q.add_argument("--worker",required=True); q.add_argument("--token",required=True); q.add_argument("--evidence",required=True)
  q=sub.add_parser("verify"); q.add_argument("task"); q.add_argument("--auditor",required=True); q.add_argument("--verdict",required=True); q.add_argument("--notes",default="")
+ q=sub.add_parser("reopen"); q.add_argument("task"); q.add_argument("--actor",required=True)
  sub.add_parser("recover"); sub.add_parser("status")
  a=p.parse_args(argv); d=Dispatcher(Path(a.db),Path(a.tasks))
  try:
@@ -181,6 +205,7 @@ def main(argv=None):
   elif a.cmd=="heartbeat": out=d.heartbeat(a.task,a.worker,a.token,a.lease)
   elif a.cmd=="submit": out=d.submit(a.task,a.worker,a.token,json.loads(Path(a.evidence).read_text()))
   elif a.cmd=="verify": out=d.verify(a.task,a.auditor,a.verdict,a.notes)
+  elif a.cmd=="reopen": out=d.reopen(a.task,a.actor)
   elif a.cmd=="recover": out={"recovered":d.recover()}
   else: out=d.status()
   print(json.dumps(out,ensure_ascii=False,indent=2)); return 0

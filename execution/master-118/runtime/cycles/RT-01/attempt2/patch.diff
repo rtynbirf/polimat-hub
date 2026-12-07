@@ -1,0 +1,200 @@
+diff --git a/execution/master-118/runtime/dispatcher.py b/execution/master-118/runtime/dispatcher.py
+index e1d617e..aa42140 100644
+--- a/execution/master-118/runtime/dispatcher.py
++++ b/execution/master-118/runtime/dispatcher.py
+@@ -6,9 +6,39 @@ untrusted repository code or claim that a task is complete merely because it was
+ Python 3.10+, standard library only.
+ """
+ from __future__ import annotations
+-import argparse, json, os, sqlite3, sys, time, uuid
++import argparse, json, os, re, sqlite3, sys, time, uuid
+ from pathlib import Path
+ 
++SHA40 = re.compile(r"^[0-9a-f]{40}$")
++SHA64 = re.compile(r"^[0-9a-f]{64}$")
++
++
++def check_evidence(evidence, require_full):
++ """Validate submission evidence as data.
++
++ Always required: base_sha (40-hex) and a non-empty test_results list of strings.
++ head_sha (40-hex) and patch_sha256 (64-hex) are format-checked whenever present.
++ With require_full=True (PASS verdict gate) head_sha and patch_sha256 become
++ mandatory, so a task cannot reach DONE on evidence without the exact commit
++ it was verified on and the digest of the patch that was verified.
++ """
++ if not isinstance(evidence, dict):
++  raise RuntimeErrorBase("evidence must be an object")
++ if not isinstance(evidence.get("base_sha"), str) or not SHA40.fullmatch(evidence["base_sha"]):
++  raise RuntimeErrorBase("evidence.base_sha must be a 40-hex commit SHA")
++ tr = evidence.get("test_results")
++ if not isinstance(tr, list) or not tr or not all(isinstance(x, str) and x.strip() for x in tr):
++  raise RuntimeErrorBase("evidence.test_results must be a non-empty list of strings")
++ if "head_sha" in evidence and (not isinstance(evidence["head_sha"], str) or not SHA40.fullmatch(evidence["head_sha"])):
++  raise RuntimeErrorBase("evidence.head_sha must be a 40-hex commit SHA")
++ if "patch_sha256" in evidence and (not isinstance(evidence["patch_sha256"], str) or not SHA64.fullmatch(evidence["patch_sha256"])):
++  raise RuntimeErrorBase("evidence.patch_sha256 must be a 64-hex digest")
++ if require_full:
++  if "head_sha" not in evidence:
++   raise RuntimeErrorBase("PASS requires evidence.head_sha (exact verified commit)")
++  if "patch_sha256" not in evidence:
++   raise RuntimeErrorBase("PASS requires evidence.patch_sha256 (verified patch digest)")
++
+ TERMINAL = {"DONE", "CANCELLED", "SUPERSEDED"}
+ CLAIMABLE = {"READY", "DISCOVERED"}
+ SCHEMA = """
+@@ -67,6 +97,29 @@ class Dispatcher:
+    c.commit()
+   return changed
+ 
++ def reopen(self,task,actor):
++  """Return a FAILED or BLOCKED task to READY so a new attempt can claim it.
++
++  Retry gap closure: without this transition a FAIL verdict (or BLOCKED) is a
++  dead end — the task cannot be re-claimed and the FSM has no path out.
++  Attempt count is preserved (it is the history, not a property of one try).
++  Reopen is forbidden from DONE/CANCELLED/SUPERSEDED: terminal states stay
++  terminal, and from CLAIMED/SUBMITTED: live claims and pending submissions
++  must finish their own lifecycle (recover/verify), not be discarded silently.
++  """
++  if not actor.strip(): raise RuntimeErrorBase("actor required")
++  now=time.time()
++  with self.connect() as c:
++   c.execute("BEGIN IMMEDIATE")
++   row=c.execute("SELECT status,attempt FROM tasks WHERE id=?",(task,)).fetchone()
++   if not row: c.rollback(); raise RuntimeErrorBase("unknown task")
++   if row["status"] not in {"FAILED","BLOCKED"}:
++    c.rollback(); raise RuntimeErrorBase(f"reopen allowed only from FAILED/BLOCKED, not {row['status']}")
++   c.execute("UPDATE tasks SET status='READY',verdict=NULL,worker=NULL,claim_token=NULL,lease_until=NULL,evidence=NULL,updated=? WHERE id=?",(now,task))
++   self.event(c,task,actor,"REOPENED",{"previous_status":"FAILED" if row["status"]=="FAILED" else "BLOCKED","attempt":row["attempt"]})
++   c.commit()
++  return {"task_id":task,"status":"READY","attempt":row["attempt"]}
++
+  def claim(self,worker,lease,task_id=None):
+   if not worker.strip() or lease<10 or lease>3600: raise RuntimeErrorBase("worker required; lease must be 10..3600 seconds")
+   self.recover(); now=time.time()
+@@ -103,8 +156,7 @@ class Dispatcher:
+   return {"task_id":task,"lease_until":now+lease}
+ 
+  def submit(self,task,worker,token,evidence):
+-  if not isinstance(evidence,dict) or not evidence.get("base_sha") or not evidence.get("test_results"):
+-   raise RuntimeErrorBase("evidence must include base_sha and test_results")
++  check_evidence(evidence, require_full=False)
+   now=time.time()
+   with self.connect() as c:
+    c.execute("BEGIN IMMEDIATE")
+@@ -118,9 +170,15 @@ class Dispatcher:
+   if verdict not in {"PASS","FAIL","BLOCKED"}: raise RuntimeErrorBase("verdict must be PASS, FAIL, or BLOCKED")
+   with self.connect() as c:
+    c.execute("BEGIN IMMEDIATE")
+-   row=c.execute("SELECT worker,status FROM tasks WHERE id=?",(task,)).fetchone()
++   row=c.execute("SELECT worker,status,evidence FROM tasks WHERE id=?",(task,)).fetchone()
+    if not row or row["status"]!="SUBMITTED": c.rollback(); raise RuntimeErrorBase("task is not SUBMITTED")
+    if auditor==row["worker"]: c.rollback(); raise RuntimeErrorBase("independent auditor must differ from executor")
++   if verdict=="PASS":
++    try:
++     stored=json.loads(row["evidence"] or "")
++    except json.JSONDecodeError:
++     raise RuntimeErrorBase("PASS requires valid stored evidence JSON")
++    check_evidence(stored, require_full=True)
+    status={"PASS":"DONE","FAIL":"FAILED","BLOCKED":"BLOCKED"}[verdict]
+    c.execute("UPDATE tasks SET status=?,verdict=?,updated=? WHERE id=?",(status,verdict,time.time(),task))
+    self.event(c,task,auditor,"VERIFIED",{"verdict":verdict,"notes":notes}); c.commit()
+@@ -139,6 +197,7 @@ def main(argv=None):
+  q=sub.add_parser("heartbeat"); q.add_argument("task"); q.add_argument("--worker",required=True); q.add_argument("--token",required=True); q.add_argument("--lease",type=int,default=300)
+  q=sub.add_parser("submit"); q.add_argument("task"); q.add_argument("--worker",required=True); q.add_argument("--token",required=True); q.add_argument("--evidence",required=True)
+  q=sub.add_parser("verify"); q.add_argument("task"); q.add_argument("--auditor",required=True); q.add_argument("--verdict",required=True); q.add_argument("--notes",default="")
++ q=sub.add_parser("reopen"); q.add_argument("task"); q.add_argument("--actor",required=True)
+  sub.add_parser("recover"); sub.add_parser("status")
+  a=p.parse_args(argv); d=Dispatcher(Path(a.db),Path(a.tasks))
+  try:
+@@ -146,6 +205,7 @@ def main(argv=None):
+   elif a.cmd=="heartbeat": out=d.heartbeat(a.task,a.worker,a.token,a.lease)
+   elif a.cmd=="submit": out=d.submit(a.task,a.worker,a.token,json.loads(Path(a.evidence).read_text()))
+   elif a.cmd=="verify": out=d.verify(a.task,a.auditor,a.verdict,a.notes)
++  elif a.cmd=="reopen": out=d.reopen(a.task,a.actor)
+   elif a.cmd=="recover": out={"recovered":d.recover()}
+   else: out=d.status()
+   print(json.dumps(out,ensure_ascii=False,indent=2)); return 0
+diff --git a/execution/master-118/runtime/test_dispatcher.py b/execution/master-118/runtime/test_dispatcher.py
+index bdd238c..b5b0ef2 100644
+--- a/execution/master-118/runtime/test_dispatcher.py
++++ b/execution/master-118/runtime/test_dispatcher.py
+@@ -2,6 +2,13 @@ import json, tempfile, time, unittest
+ from pathlib import Path
+ from dispatcher import Dispatcher, RuntimeErrorBase
+ 
++FULL_EVIDENCE = {
++ "base_sha": "a" * 40,
++ "head_sha": "b" * 40,
++ "test_results": ["unit:pass"],
++ "patch_sha256": "c" * 64,
++}
++
+ class RuntimeTests(unittest.TestCase):
+  def setUp(self):
+   self.tmp=tempfile.TemporaryDirectory(); self.root=Path(self.tmp.name)
+@@ -15,24 +22,59 @@ class RuntimeTests(unittest.TestCase):
+  def test_claim_is_exclusive_and_dependency_gated(self):
+   a=self.d.claim("agent-a",30); self.assertEqual(a["task_id"],"A")
+   self.assertIsNone(self.d.claim("agent-b",30))
+-  with self.assertRaises(RuntimeErrorBase): self.d.submit("A","agent-b","wrong",{"base_sha":"x","test_results":["pass"]})
++  with self.assertRaises(RuntimeErrorBase): self.d.submit("A","agent-b","wrong",dict(FULL_EVIDENCE))
+  def test_claim_specific_task_and_dependency_gate(self):
+   self.assertIsNone(self.d.claim("agent-a",30,"B"))
+   claim=self.d.claim("agent-a",30,"A")
+   self.assertEqual(claim["task_id"],"A")
+-  self.d.submit("A","agent-a",claim["claim_token"],{"base_sha":"abc","test_results":["unit:pass"]})
++  self.d.submit("A","agent-a",claim["claim_token"],dict(FULL_EVIDENCE))
+   self.d.verify("A","auditor","PASS","verified")
+   next_claim=self.d.claim("agent-b",30,"B")
+   self.assertEqual(next_claim["task_id"],"B")
+ 
+  def test_submit_requires_evidence_and_independent_verification(self):
+   claim=self.d.claim("agent-a",30)
+-  with self.assertRaises(RuntimeErrorBase): self.d.submit("A","agent-a","wrong",{"base_sha":"abc","test_results":["unit:pass"]})
++  with self.assertRaises(RuntimeErrorBase): self.d.submit("A","agent-a","wrong",dict(FULL_EVIDENCE))
+   with self.assertRaises(RuntimeErrorBase): self.d.submit("A","agent-a",claim["claim_token"],{})
+-  self.d.submit("A","agent-a",claim["claim_token"],{"base_sha":"abc","test_results":["unit:pass"]})
++  self.d.submit("A","agent-a",claim["claim_token"],dict(FULL_EVIDENCE))
+   with self.assertRaises(RuntimeErrorBase): self.d.verify("A","agent-a","PASS","")
+   self.assertEqual(self.d.verify("A","auditor","PASS","checked")["status"],"DONE")
+   self.assertEqual(self.d.claim("agent-b",30)["task_id"],"B")
++ def test_verify_pass_requires_complete_evidence(self):
++  claim=self.d.claim("agent-a",30)
++  partial={"base_sha":"a"*40,"test_results":["unit:pass"]}
++  self.d.submit("A","agent-a",claim["claim_token"],partial)
++  with self.assertRaises(RuntimeErrorBase): self.d.verify("A","auditor","PASS","incomplete evidence")
++  self.assertEqual(self.d.verify("A","auditor","FAIL","incomplete evidence")["status"],"FAILED")
++ def test_submit_rejects_malformed_hash_fields(self):
++  claim=self.d.claim("agent-a",30)
++  bad=dict(FULL_EVIDENCE); bad["base_sha"]="nothex"
++  with self.assertRaises(RuntimeErrorBase): self.d.submit("A","agent-a",claim["claim_token"],bad)
++  bad2=dict(FULL_EVIDENCE); bad2["patch_sha256"]="deadbeef"
++  with self.assertRaises(RuntimeErrorBase): self.d.submit("A","agent-a",claim["claim_token"],bad2)
++  self.d.submit("A","agent-a",claim["claim_token"],dict(FULL_EVIDENCE))
++  self.assertEqual(self.d.verify("A","auditor","PASS","complete and well-formed")["status"],"DONE")
++ def test_reopen_failed_task_for_new_attempt(self):
++  claim=self.d.claim("agent-a",30)
++  self.d.submit("A","agent-a",claim["claim_token"],dict(FULL_EVIDENCE))
++  self.d.verify("A","auditor","FAIL","attempt 1 rejected")
++  with self.assertRaises(RuntimeErrorBase): self.d.reopen("A","")
++  self.assertEqual(self.d.reopen("A","operator")["status"],"READY")
++  with self.assertRaises(RuntimeErrorBase): self.d.reopen("A","operator")
++  again=self.d.claim("agent-a",30,"A")
++  self.assertEqual(again["task_id"],"A")
++  self.assertEqual(again["attempt"],2)
++ def test_reopen_rejected_from_live_and_terminal_states(self):
++  claim=self.d.claim("agent-a",30,"A")
++  with self.assertRaises(RuntimeErrorBase): self.d.reopen("A","operator")
++  self.d.submit("A","agent-a",claim["claim_token"],dict(FULL_EVIDENCE))
++  with self.assertRaises(RuntimeErrorBase): self.d.reopen("A","operator")
++  self.d.verify("A","auditor","PASS","done")
++  with self.assertRaises(RuntimeErrorBase): self.d.reopen("A","operator")
++  b=self.d.claim("agent-b",30,"B")
++  self.d.submit("B","agent-b",b["claim_token"],dict(FULL_EVIDENCE))
++  self.d.verify("B","auditor","BLOCKED","external block")
++  self.assertEqual(self.d.reopen("B","operator")["status"],"READY")
+  def test_expired_lease_recovers(self):
+   self.d.claim("agent-a",10)
+   with self.d.connect() as c: c.execute("UPDATE tasks SET lease_until=? WHERE id='A'",(time.time()-1,))

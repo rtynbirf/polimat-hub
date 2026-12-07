@@ -1,0 +1,10 @@
+$ python3 -m unittest discover -s execution/master-118/runtime -p test_*.py -v
+  Ran 9 tests, OK; exit=0
+$ python3 tests/test_smoke.py
+  Ran 3 tests, OK; exit=0
+$ python3 tests/test_master118_fsm.py
+  Ran 6 tests, OK; exit=0
+$ python3 tests/test_account_organism_gate.py
+  Ran 7 tests, OK; exit=0
+$ python3 tools/master118_fsm.py --manifest execution/master-118/tasks.json
+  VALID: 25 tasks; exit=0
