@@ -1,0 +1,148 @@
+{
+  "observed_date": "2026-12-07",
+  "source": "GitHub App owner-affiliation listing + default-branch latest commit API",
+  "offset": 56,
+  "limit": 14,
+  "rows": [
+    {
+      "name": "POLYMATH-ATLAS-GESTALT-CANON",
+      "full_name": "rtynbirf/POLYMATH-ATLAS-GESTALT-CANON",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "bb85fc2f69100048a275e60426d9b4d2d769520f",
+      "head_date": "2026-12-06T18:30:53Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "polymath-atlas-v107",
+      "full_name": "rtynbirf/polymath-atlas-v107",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "497ac9c02d11913580265eebd77c07c840dfaf1d",
+      "head_date": "2026-12-04T19:10:52Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "polymath-core",
+      "full_name": "rtynbirf/polymath-core",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "17f5a55e147dbbb5ffe538813e89698bdd65e386",
+      "head_date": "2026-12-06T14:43:22Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "polymath-gen",
+      "full_name": "rtynbirf/polymath-gen",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "1a01906ff062b19186581fe53a32db506ade8e5c",
+      "head_date": "2026-12-04T19:06:46Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "polymath-multiagent",
+      "full_name": "rtynbirf/polymath-multiagent",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "1e3d9607788c6ccf52f94afc43f0327795e1af9b",
+      "head_date": "2026-12-06T19:11:06Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "polymath-os",
+      "full_name": "rtynbirf/polymath-os",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "96b686bc86d570bcec6d193d6cbfde5f327516d2",
+      "head_date": "2026-12-06T14:41:50Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "polymath-stckg-core",
+      "full_name": "rtynbirf/polymath-stckg-core",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "b09e50f9e7b23ddc795eae226157a766d9d61a0f",
+      "head_date": "2026-12-04T19:28:34Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "polymath-tools-atlas",
+      "full_name": "rtynbirf/polymath-tools-atlas",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "67ddbd23de5955e11287bcc8657a5de391e1374f",
+      "head_date": "2026-12-04T19:11:32Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "red-thread-debt-audit",
+      "full_name": "rtynbirf/red-thread-debt-audit",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "80325fb7d06706f1fa3832b229b87382d9758fbc",
+      "head_date": "2026-12-04T19:06:18Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "release-vault",
+      "full_name": "rtynbirf/release-vault",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "532df69d7f262fe9821d70937512d7c675166a74",
+      "head_date": "2026-12-06T14:40:04Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "relomat",
+      "full_name": "rtynbirf/relomat",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "a8d1b0f6dfc82859f5e83c6d5d5bf1ae740756d4",
+      "head_date": "2026-12-06T14:43:21Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "rent-mechanism-q43",
+      "full_name": "rtynbirf/rent-mechanism-q43",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "165c16a0b7489a2bc79d72e0d188d07aeb96250a",
+      "head_date": "2026-12-04T19:06:18Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "repo-doctrine",
+      "full_name": "rtynbirf/repo-doctrine",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "ad85b82e94a076eb03eadd1681e6efa584afb817",
+      "head_date": "2026-12-06T21:27:56Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "repo-seed",
+      "full_name": "rtynbirf/repo-seed",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "4c3c12aab43cd2850cd9c6046c1c8eb1cc744a84",
+      "head_date": "2026-12-06T14:43:03Z",
+      "head_status": "CAPTURED"
+    }
+  ]
+}
