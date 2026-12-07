@@ -46,7 +46,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .agent-evidence
-          printf '# Agent task\\nID: %s\\nBase branch: %s\\n\\n%s\\n' "$TASK_ID" "$TARGET_BRANCH" "$TASK_DESCRIPTION" > .agent-evidence/task.md
+          printf '# Agent task\nID: %s\nBase branch: %s\n\n%s\n' "$TASK_ID" "$TARGET_BRANCH" "$TASK_DESCRIPTION" > .agent-evidence/task.md
           git config user.name "polymat-agent-worker"
           git config user.email "polymat-agent-worker@users.noreply.github.com"
           echo "TASK_BRANCH=agent/${TASK_ID}-${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
@@ -58,7 +58,7 @@ jobs:
           TARGET_BRANCH: ${{ inputs.target_branch }}
         run: |
           set -euo pipefail
-          PROMPT="$(printf '%s\\n' \
+          PROMPT="$(printf '%s\n' \
             'You are an implementation agent working in an ephemeral GitHub-hosted runner.' \
             'Implement ONLY the bounded task below in this checked-out repository.' \
             'Do not access other repositories, secrets, cloud metadata, or external credentials.' \
