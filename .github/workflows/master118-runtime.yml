@@ -1,0 +1,31 @@
+name: master118-runtime
+on:
+  pull_request:
+    paths:
+      - 'execution/master-118/runtime/**'
+      - '.github/workflows/master118-runtime.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'execution/master-118/runtime/**'
+      - '.github/workflows/master118-runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run dispatcher contract tests
+        run: python -m unittest discover -s execution/master-118/runtime -p 'test_*.py' -v
+      - name: Validate task manifest and CLI
+        run: |
+          python -m json.tool execution/master-118/tasks.json >/dev/null
+          python execution/master-118/runtime/dispatcher.py status
