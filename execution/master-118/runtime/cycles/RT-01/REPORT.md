@@ -17,7 +17,8 @@ The dispatcher counts claims; the patch had two content versions. Mapping:
 | attempt 3 | (no new content) | 95d80d93eb2a718d07f2379ae441d94e66fc5144 | withdrawn BLOCKED — operator error: stale submission.json used after script assertion crash | operator:sandbox-z-20261207 |
 | attempt 4 | patch v2 (rebase of patch v2 onto tick) | a20c1f15f8215f2b66ba2340303377114d36def9 | round-2 audit report verdict: FAIL (N1-N3) by independent-verifier:agent-50f0f5fa; dispatcher event: withdrawn BLOCKED by operator:sandbox-z-20261207 for remediation — no VERIFIED FAIL event exists for attempt 4 | independent-verifier:agent-50f0f5fa (report) + operator:sandbox-z-20261207 (withdrawal) |
 | attempt 5 | (no new source) | bfb42e7841556540ba812e20ef55195dde19fff0 | round-3 audit report verdict: FAIL (N4) by independent-verifier:agent-50f0f5fa; dispatcher event: withdrawn BLOCKED by operator:sandbox-z-20261207 for N4 remediation — no VERIFIED FAIL event exists for attempt 5 | independent-verifier:agent-50f0f5fa (report) + operator:sandbox-z-20261207 (withdrawal) |
-| attempt 6 (this submission) | (no new source) | recorded in submission.json after commit | pending independent verification | — |
+| attempt 6 | (no new source) | df8f95457b9fe2ac09c8695dd4b126469107f58e | round-4 audit report verdict: FAIL (N7) by independent-verifier:agent-50f0f5fa; dispatcher event: withdrawn BLOCKED by operator:sandbox-z-20261207 for N7 remediation — no VERIFIED FAIL event exists for attempt 6 | independent-verifier:agent-50f0f5fa (report) + operator:sandbox-z-20261207 (withdrawal) |
+| attempt 7 (this submission) | (no new source) | recorded in submission.json after commit | pending independent verification | — |
 
 Every transition above is an event in the dispatcher journal (claim.json, sqlite
 snapshots and the event log together reproduce the full chain).
@@ -59,14 +60,16 @@ Exact commands and summaries: attempt2/test-results.txt
 
 ## Claim token disclosure (truthful statement)
 Claim tokens are ephemeral credentials of the dispatcher state machine, valid only
-while a lease is live. Published in this evidence bundle, attempt by attempt
-attempt1, attempt2, attempt3, attempt4, attempt5:
-each attemptN/claim.json file carries that attempt's token; the attempt-1 token also
-appears inside attempt1/dispatcher-claimed.sqlite3 and attempt1/dispatcher-submitted.sqlite3
-event blobs. All of them are dead: a token is nullified at submit (submitted
-snapshot shows claim_token=NULL) and lease replay is rejected with "no live lease
-owned by this worker" (auditor-verified). No live token is published anywhere in
-this repository.
+while a lease is live. Status per attempt attempt1, attempt2, attempt3, attempt4, attempt5 in-tree:
+each attemptN/claim.json file carries that attempt's token and is committed AFTER
+that lease was already dead — with one documented exception: attempt5/claim.json
+was committed in 6923ac1 while its lease was still live (disclosed in the round-3
+remediation; dead since submit). attempt6/claim.json was committed live in df8f954
+(N7 violation) and is REMOVED from the tree in this commit; the attempt-6 and
+current-attempt tokens are published by the mirror commit after submit. All
+tokens published so far are dead (auditor-verified replay rejection: "no live
+lease owned by this worker"). The dispatcher journal shows no submit of this
+task other than the executor's own attempts.
 
 ## Evidence files (actual paths in this PR)
 - attempt1/: claim.json, patch.diff, patch.sha256, diff-stat.txt,
@@ -79,14 +82,12 @@ this repository.
   NOT the current submission)
 - attempt3/: claim.json (withdrawn submission; no content change)
 - attempt4/: claim.json (withdrawn submission; no content change)
-- attempt6/: claim.json is added by the mirror commit after
-  submit/verification (process change N5: claim.json is committed only after the
-  lease is dead; at evidence build time the current token is live and is NOT
-  committed)
+- attempt5/: claim.json (withdrawn submission; no content change)
 - mirror-commit-pending files (the ONLY tree paths referenced by this REPORT that
   do not exist in the verified head): submission.json, dispatcher-submitted.sqlite3
   (both at the cycle root; fresh, with the current attempt events), and
-  attempt6/claim.json
+  attempt6/claim.json plus attempt7/claim.json (removed from
+  tree / never committed, per the N5/N7 process: published only after submit)
 - REPORT.md (this file)
 
 ## Verification round 3 findings (independent auditor, agent-50f0f5fa) — remediated here
@@ -101,6 +102,22 @@ this repository.
    committed only after submit. For this cycle the token is dead at merge time.
 3. N6 (observation): no HEARTBEAT event for attempt 5 (1800s lease made it
    unnecessary); this REPORT makes no claim about a heartbeat for attempt 5.
+
+## Verification round 4 findings (independent auditor, agent-50f0f5fa) — remediated here
+1. N7 (blocking, remediated by removal): commit df8f954 committed
+   attempt6/claim.json with the attempt-6 token while its lease was still live
+   (claim 15:52:30, commit 15:52:31, submit 15:54:26 — ~2 minutes of public
+   live-token exposure), while this REPORT simultaneously claimed the file was
+   mirror-commit-pending. The declared N5 process was violated by the same
+   commit that declared it, and the report denied the violation. Remediation:
+   attempt6/claim.json is REMOVED from the tree in this commit; it is published
+   by the mirror commit after submit/verification, exactly as the round-3
+   process declaration promised. The token is dead since submit (auditor-verified
+   replay rejection); the dispatcher journal shows no submit of this task other
+   than the executor's own attempts.
+2. N8/N9 (observations): the executor's briefing repeated the false mirror-pending
+   claim (N8) — this REPORT supersedes the briefing; the live-token exposure
+   window was ~2 minutes with no exploitation evidence in the journal (N9).
 
 ## Snapshot integrity note
 All committed sqlite snapshots are checkpointed into self-contained files
