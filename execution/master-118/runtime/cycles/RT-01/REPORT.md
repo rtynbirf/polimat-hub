@@ -15,8 +15,9 @@ The dispatcher counts claims; the patch had two content versions. Mapping:
 | attempt 1 | patch v1 (gate only) | 2b50b371dd35a9809d91be7d1c135415c3ab5410 | VERIFIED FAIL — report honesty (4 findings) | independent-verifier:agent-50f0f5fa |
 | attempt 2 | patch v2 (gate + reopen) | 95d80d93eb2a718d07f2379ae441d94e66fc5144 | withdrawn BLOCKED — head orphaned by pentad tick 57296ed after submit | operator:sandbox-z-20261207 |
 | attempt 3 | (no new content) | 95d80d93eb2a718d07f2379ae441d94e66fc5144 | withdrawn BLOCKED — operator error: stale submission.json used after script assertion crash | operator:sandbox-z-20261207 |
-| attempt 4 | patch v2 (rebase of patch v2 onto tick) | a20c1f15f8215f2b66ba2340303377114d36def9 | VERIFIED FAIL (round 2) — report honesty: false attribution of dispatcher-submitted.sqlite3 content (attempt-1 snapshot, not attempt-2 token), contradictory mirror-commit reference, unclear claim/content numbering | independent-verifier:agent-50f0f5fa |
-| attempt 5 (this submission) | patch v2 (unchanged source) | recorded in submission.json after commit | pending independent verification | — |
+| attempt 4 | patch v2 (rebase of patch v2 onto tick) | a20c1f15f8215f2b66ba2340303377114d36def9 | round-2 audit report verdict: FAIL (N1-N3) by independent-verifier:agent-50f0f5fa; dispatcher event: withdrawn BLOCKED by operator:sandbox-z-20261207 for remediation — no VERIFIED FAIL event exists for attempt 4 | independent-verifier:agent-50f0f5fa (report) + operator:sandbox-z-20261207 (withdrawal) |
+| attempt 5 | (no new source) | bfb42e7841556540ba812e20ef55195dde19fff0 | round-3 audit report verdict: FAIL (N4) by independent-verifier:agent-50f0f5fa; dispatcher event: withdrawn BLOCKED by operator:sandbox-z-20261207 for N4 remediation — no VERIFIED FAIL event exists for attempt 5 | independent-verifier:agent-50f0f5fa (report) + operator:sandbox-z-20261207 (withdrawal) |
+| attempt 6 (this submission) | (no new source) | recorded in submission.json after commit | pending independent verification | — |
 
 Every transition above is an event in the dispatcher journal (claim.json, sqlite
 snapshots and the event log together reproduce the full chain).
@@ -78,11 +79,28 @@ this repository.
   NOT the current submission)
 - attempt3/: claim.json (withdrawn submission; no content change)
 - attempt4/: claim.json (withdrawn submission; no content change)
-- attempt5/: claim.json (current claim, live at evidence build time, dead after submit)
-- submission.json and dispatcher-submitted.sqlite3 (fresh, with the current
-  attempt events) are added by the mirror commit after independent verification —
-  their content can only exist after the verified commit does
+- attempt6/: claim.json is added by the mirror commit after
+  submit/verification (process change N5: claim.json is committed only after the
+  lease is dead; at evidence build time the current token is live and is NOT
+  committed)
+- mirror-commit-pending files (the ONLY tree paths referenced by this REPORT that
+  do not exist in the verified head): submission.json, dispatcher-submitted.sqlite3
+  (both at the cycle root; fresh, with the current attempt events), and
+  attempt6/claim.json
 - REPORT.md (this file)
+
+## Verification round 3 findings (independent auditor, agent-50f0f5fa) — remediated here
+1. N4 (blocking): the attempt-ledger row for attempt 4 claimed "VERIFIED FAIL" by
+   the auditor — but the dispatcher journal holds "VERIFIED BLOCKED" by the
+   operator (voluntary withdrawal for remediation); the auditor's report verdict
+   and the dispatcher event are different things. Remediation: ledger rows now
+   state both explicitly, and rows 4-5 carry no VERIFIED FAIL attribution.
+2. N5 (practice weakness, adopted): the attempt-5 claim token was committed to
+   attempt5/claim.json while its lease was still live (dead now, auditor-verified
+   replay rejection). Process change adopted for future cycles: claim.json is
+   committed only after submit. For this cycle the token is dead at merge time.
+3. N6 (observation): no HEARTBEAT event for attempt 5 (1800s lease made it
+   unnecessary); this REPORT makes no claim about a heartbeat for attempt 5.
 
 ## Snapshot integrity note
 All committed sqlite snapshots are checkpointed into self-contained files
