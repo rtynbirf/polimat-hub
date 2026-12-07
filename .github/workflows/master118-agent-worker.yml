@@ -148,9 +148,14 @@ jobs:
           set -euo pipefail
           BRANCH="agent/${TASK_ID}-${GITHUB_RUN_ID}"
           git push origin "$BRANCH"
-          gh pr create --base "${TARGET_BRANCH}" --head "$BRANCH" \
+          PR_URL="$(gh pr create --base "${TARGET_BRANCH}" --head "$BRANCH" \
             --title "agent(${TASK_ID}): implementation proposal" \
-            --body-file .agent-evidence/REPORT.md
+            --body-file .agent-evidence/REPORT.md)"
+          printf '%s\n' "$PR_URL" > .agent-evidence/pr-url.txt
+          PR_NUMBER="${PR_URL##*/}"
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]] || { echo "Could not parse created PR number" >&2; exit 1; }
+          printf '{"number":%s,"url":"%s","head_branch":"%s","base_branch":"%s"}\n' \
+            "$PR_NUMBER" "$PR_URL" "$BRANCH" "$TARGET_BRANCH" > .agent-evidence/pr.json
       - name: Upload reproducible evidence
         if: always()
         uses: actions/upload-artifact@v4
