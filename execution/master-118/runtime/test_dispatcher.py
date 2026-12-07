@@ -1,0 +1,35 @@
+import json, tempfile, time, unittest
+from pathlib import Path
+from dispatcher import Dispatcher, RuntimeErrorBase
+
+class RuntimeTests(unittest.TestCase):
+ def setUp(self):
+  self.tmp=tempfile.TemporaryDirectory(); self.root=Path(self.tmp.name)
+  self.tasks=self.root/"tasks.json"; self.db=self.root/"state.sqlite"
+  self.tasks.write_text(json.dumps({"tasks":[
+   {"id":"A","title":"first","status":"READY","depends_on":[]},
+   {"id":"B","title":"second","status":"READY","depends_on":["A"]}
+  ]}))
+  self.d=Dispatcher(self.db,self.tasks)
+ def tearDown(self): self.tmp.cleanup()
+ def test_claim_is_exclusive_and_dependency_gated(self):
+  a=self.d.claim("agent-a",30); self.assertEqual(a["task_id"],"A")
+  self.assertIsNone(self.d.claim("agent-b",30))
+  with self.assertRaises(RuntimeErrorBase): self.d.submit("A","agent-b",{"base_sha":"x","test_results":[]})
+ def test_submit_requires_evidence_and_independent_verification(self):
+  self.d.claim("agent-a",30)
+  with self.assertRaises(RuntimeErrorBase): self.d.submit("A","agent-a",{})
+  self.d.submit("A","agent-a",{"base_sha":"abc","test_results":["unit:pass"]})
+  with self.assertRaises(RuntimeErrorBase): self.d.verify("A","agent-a","PASS","")
+  self.assertEqual(self.d.verify("A","auditor","PASS","checked")["status"],"DONE")
+  self.assertEqual(self.d.claim("agent-b",30)["task_id"],"B")
+ def test_expired_lease_recovers(self):
+  self.d.claim("agent-a",10)
+  with self.d.connect() as c: c.execute("UPDATE tasks SET lease_until=? WHERE id='A'",(time.time()-1,))
+  self.assertEqual(self.d.recover(),["A"])
+  self.assertEqual(self.d.status()[0]["status"],"READY")
+ def test_heartbeat_requires_owner(self):
+  self.d.claim("agent-a",30)
+  with self.assertRaises(RuntimeErrorBase): self.d.heartbeat("A","agent-b",30)
+  self.assertIn("lease_until",self.d.heartbeat("A","agent-a",30))
+if __name__=="__main__": unittest.main()
