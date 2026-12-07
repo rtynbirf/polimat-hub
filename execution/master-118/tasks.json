@@ -72,7 +72,7 @@
       "depends_on": [
         "INV-01"
       ],
-      "status": "READY",
+      "status": "BLOCKED",
       "deliverable": "Task-specific evidence bundle and PR/issue",
       "acceptance": [
         "Scope and dependencies verified",
@@ -86,7 +86,8 @@
         "artifact references",
         "independent auditor verdict"
       ],
-      "human_gate": false
+      "human_gate": false,
+      "notes": "Blocked until INV-01 receives independent verification and transitions to DONE; manifest dependency gate is authoritative."
     },
     {
       "id": "AUD-02",
