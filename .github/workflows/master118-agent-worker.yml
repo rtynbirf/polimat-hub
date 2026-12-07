@@ -38,6 +38,32 @@ jobs:
           node-version: '22'
       - name: Install GitHub Copilot CLI
         run: npm install --global @github/copilot
+      - name: Validate task manifest and inputs
+        env:
+          TASK_ID: ${{ inputs.task_id }}
+          TASK_DESCRIPTION: ${{ inputs.task_description }}
+          TARGET_BRANCH: ${{ inputs.target_branch }}
+        run: |
+          set -euo pipefail
+          [[ "$TASK_ID" =~ ^[A-Z][A-Z0-9-]{1,31}$ ]] || { echo "Invalid task ID"; exit 1; }
+          [[ ${#TASK_DESCRIPTION} -ge 20 && ${#TASK_DESCRIPTION} -le 4000 ]] || { echo "Task description must be 20..4000 characters"; exit 1; }
+          git check-ref-format --branch "$TARGET_BRANCH"
+          python3 - "$TASK_ID" <<'PY'
+          import json, sys
+          task_id = sys.argv[1]
+          tasks = json.load(open("execution/master-118/tasks.json", encoding="utf-8"))["tasks"]
+          matches = [t for t in tasks if t.get("id") == task_id]
+          if len(matches) != 1:
+              raise SystemExit(f"Task {task_id} is absent or duplicated in tasks.json")
+          task = matches[0]
+          if task.get("repo") != "polimat-hub":
+              raise SystemExit(f"Task {task_id} targets {task.get('repo')!r}, not this repository")
+          if task.get("status") != "READY":
+              raise SystemExit(f"Task {task_id} is not READY (status={task.get('status')})")
+          if task.get("human_gate", False):
+              raise SystemExit(f"Task {task_id} requires a human gate")
+          print(f"Accepted manifest task {task_id}: {task['title']}")
+          PY
       - name: Prepare isolated workspace and task brief
         env:
           TASK_ID: ${{ inputs.task_id }}
