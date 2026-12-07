@@ -1,0 +1,7 @@
+{
+  "task_id": "RT-01",
+  "worker": "agent-worker:sandbox-z-20261207",
+  "lease_until": 1796659081.697092,
+  "attempt": 3,
+  "claim_token": "156db0f825ff4f8b990dbc1dbdd0b459"
+}

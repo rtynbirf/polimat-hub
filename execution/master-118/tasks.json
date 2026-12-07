@@ -11,7 +11,7 @@
       "title": "Prove dispatcher-backed worker evidence lifecycle",
       "repo": "polimat-hub",
       "depends_on": [],
-      "status": "READY",
+      "status": "DONE",
       "deliverable": "Worker-generated PR plus dispatcher submission and independent verifier receipt",
       "acceptance": [
         "Worker claims this task through dispatcher with a live lease",
@@ -28,7 +28,16 @@
         "verifier receipt"
       ],
       "human_gate": false,
-      "notes": "Bootstrap integration task. It does not declare the runtime operational; it exists to exercise the real worker-to-dispatcher lifecycle."
+      "notes": "DONE by dispatcher attempt 9, verified PASS by independent auditor (independent-verifier:agent-50f0f5fa) after 7 audit rounds and 15 findings, all remediated and re-audited; verified head a5742af7281b30f8639cf064d76e174de2ece191; see VERIFIER-ROUNDS.md for the round ledger.",
+      "evidence_refs": [
+        "execution/master-118/runtime/cycles/RT-01/REPORT.md",
+        "execution/master-118/runtime/cycles/RT-01/VERIFIER-ROUNDS.md",
+        "execution/master-118/runtime/cycles/RT-01/submission.json",
+        "execution/master-118/runtime/cycles/RT-01/dispatcher-submitted.sqlite3",
+        "execution/master-118/runtime/cycles/RT-01/attempt2/patch.diff",
+        "execution/master-118/runtime/cycles/RT-01/attempt2/patch.sha256",
+        "execution/master-118/runtime/cycles/RT-01/attempt2/test-results.txt"
+      ]
     },
     {
       "id": "INV-01",

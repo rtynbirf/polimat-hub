@@ -1,0 +1,8 @@
+{
+  "task_id": "RT-01",
+  "worker": "agent-worker:sandbox-z-20261207",
+  "lease_until": 1796659129.469953,
+  "attempt": 4,
+  "claim_token": "750e57497d764750a73759643d4adb8d",
+  "source": "reconstructed from dispatcher events journal (CLAIMED payload)"
+}

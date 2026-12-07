@@ -6,8 +6,38 @@ untrusted repository code or claim that a task is complete merely because it was
 Python 3.10+, standard library only.
 """
 from __future__ import annotations
-import argparse, json, os, sqlite3, sys, time, uuid
+import argparse, json, os, re, sqlite3, sys, time, uuid
 from pathlib import Path
+
+SHA40 = re.compile(r"^[0-9a-f]{40}$")
+SHA64 = re.compile(r"^[0-9a-f]{64}$")
+
+
+def check_evidence(evidence, require_full):
+ """Validate submission evidence as data.
+
+ Always required: base_sha (40-hex) and a non-empty test_results list of strings.
+ head_sha (40-hex) and patch_sha256 (64-hex) are format-checked whenever present.
+ With require_full=True (PASS verdict gate) head_sha and patch_sha256 become
+ mandatory, so a task cannot reach DONE on evidence without the exact commit
+ it was verified on and the digest of the patch that was verified.
+ """
+ if not isinstance(evidence, dict):
+  raise RuntimeErrorBase("evidence must be an object")
+ if not isinstance(evidence.get("base_sha"), str) or not SHA40.fullmatch(evidence["base_sha"]):
+  raise RuntimeErrorBase("evidence.base_sha must be a 40-hex commit SHA")
+ tr = evidence.get("test_results")
+ if not isinstance(tr, list) or not tr or not all(isinstance(x, str) and x.strip() for x in tr):
+  raise RuntimeErrorBase("evidence.test_results must be a non-empty list of strings")
+ if "head_sha" in evidence and (not isinstance(evidence["head_sha"], str) or not SHA40.fullmatch(evidence["head_sha"])):
+  raise RuntimeErrorBase("evidence.head_sha must be a 40-hex commit SHA")
+ if "patch_sha256" in evidence and (not isinstance(evidence["patch_sha256"], str) or not SHA64.fullmatch(evidence["patch_sha256"])):
+  raise RuntimeErrorBase("evidence.patch_sha256 must be a 64-hex digest")
+ if require_full:
+  if "head_sha" not in evidence:
+   raise RuntimeErrorBase("PASS requires evidence.head_sha (exact verified commit)")
+  if "patch_sha256" not in evidence:
+   raise RuntimeErrorBase("PASS requires evidence.patch_sha256 (verified patch digest)")
 
 TERMINAL = {"DONE", "CANCELLED", "SUPERSEDED"}
 CLAIMABLE = {"READY", "DISCOVERED"}
@@ -67,6 +97,29 @@ class Dispatcher:
    c.commit()
   return changed
 
+ def reopen(self,task,actor):
+  """Return a FAILED or BLOCKED task to READY so a new attempt can claim it.
+
+  Retry gap closure: without this transition a FAIL verdict (or BLOCKED) is a
+  dead end — the task cannot be re-claimed and the FSM has no path out.
+  Attempt count is preserved (it is the history, not a property of one try).
+  Reopen is forbidden from DONE/CANCELLED/SUPERSEDED: terminal states stay
+  terminal, and from CLAIMED/SUBMITTED: live claims and pending submissions
+  must finish their own lifecycle (recover/verify), not be discarded silently.
+  """
+  if not actor.strip(): raise RuntimeErrorBase("actor required")
+  now=time.time()
+  with self.connect() as c:
+   c.execute("BEGIN IMMEDIATE")
+   row=c.execute("SELECT status,attempt FROM tasks WHERE id=?",(task,)).fetchone()
+   if not row: c.rollback(); raise RuntimeErrorBase("unknown task")
+   if row["status"] not in {"FAILED","BLOCKED"}:
+    c.rollback(); raise RuntimeErrorBase(f"reopen allowed only from FAILED/BLOCKED, not {row['status']}")
+   c.execute("UPDATE tasks SET status='READY',verdict=NULL,worker=NULL,claim_token=NULL,lease_until=NULL,evidence=NULL,updated=? WHERE id=?",(now,task))
+   self.event(c,task,actor,"REOPENED",{"previous_status":"FAILED" if row["status"]=="FAILED" else "BLOCKED","attempt":row["attempt"]})
+   c.commit()
+  return {"task_id":task,"status":"READY","attempt":row["attempt"]}
+
  def claim(self,worker,lease,task_id=None):
   if not worker.strip() or lease<10 or lease>3600: raise RuntimeErrorBase("worker required; lease must be 10..3600 seconds")
   self.recover(); now=time.time()
@@ -103,8 +156,7 @@ class Dispatcher:
   return {"task_id":task,"lease_until":now+lease}
 
  def submit(self,task,worker,token,evidence):
-  if not isinstance(evidence,dict) or not evidence.get("base_sha") or not evidence.get("test_results"):
-   raise RuntimeErrorBase("evidence must include base_sha and test_results")
+  check_evidence(evidence, require_full=False)
   now=time.time()
   with self.connect() as c:
    c.execute("BEGIN IMMEDIATE")
@@ -118,9 +170,15 @@ class Dispatcher:
   if verdict not in {"PASS","FAIL","BLOCKED"}: raise RuntimeErrorBase("verdict must be PASS, FAIL, or BLOCKED")
   with self.connect() as c:
    c.execute("BEGIN IMMEDIATE")
-   row=c.execute("SELECT worker,status FROM tasks WHERE id=?",(task,)).fetchone()
+   row=c.execute("SELECT worker,status,evidence FROM tasks WHERE id=?",(task,)).fetchone()
    if not row or row["status"]!="SUBMITTED": c.rollback(); raise RuntimeErrorBase("task is not SUBMITTED")
    if auditor==row["worker"]: c.rollback(); raise RuntimeErrorBase("independent auditor must differ from executor")
+   if verdict=="PASS":
+    try:
+     stored=json.loads(row["evidence"] or "")
+    except json.JSONDecodeError:
+     raise RuntimeErrorBase("PASS requires valid stored evidence JSON")
+    check_evidence(stored, require_full=True)
    status={"PASS":"DONE","FAIL":"FAILED","BLOCKED":"BLOCKED"}[verdict]
    c.execute("UPDATE tasks SET status=?,verdict=?,updated=? WHERE id=?",(status,verdict,time.time(),task))
    self.event(c,task,auditor,"VERIFIED",{"verdict":verdict,"notes":notes}); c.commit()
@@ -139,6 +197,7 @@ def main(argv=None):
  q=sub.add_parser("heartbeat"); q.add_argument("task"); q.add_argument("--worker",required=True); q.add_argument("--token",required=True); q.add_argument("--lease",type=int,default=300)
  q=sub.add_parser("submit"); q.add_argument("task"); q.add_argument("--worker",required=True); q.add_argument("--token",required=True); q.add_argument("--evidence",required=True)
  q=sub.add_parser("verify"); q.add_argument("task"); q.add_argument("--auditor",required=True); q.add_argument("--verdict",required=True); q.add_argument("--notes",default="")
+ q=sub.add_parser("reopen"); q.add_argument("task"); q.add_argument("--actor",required=True)
  sub.add_parser("recover"); sub.add_parser("status")
  a=p.parse_args(argv); d=Dispatcher(Path(a.db),Path(a.tasks))
  try:
@@ -146,6 +205,7 @@ def main(argv=None):
   elif a.cmd=="heartbeat": out=d.heartbeat(a.task,a.worker,a.token,a.lease)
   elif a.cmd=="submit": out=d.submit(a.task,a.worker,a.token,json.loads(Path(a.evidence).read_text()))
   elif a.cmd=="verify": out=d.verify(a.task,a.auditor,a.verdict,a.notes)
+  elif a.cmd=="reopen": out=d.reopen(a.task,a.actor)
   elif a.cmd=="recover": out={"recovered":d.recover()}
   else: out=d.status()
   print(json.dumps(out,ensure_ascii=False,indent=2)); return 0
