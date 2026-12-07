@@ -16,3 +16,7 @@ jobs:
       - run: python3 tests/test_account_organism_gate.py
       - run: python3 tests/test_master118_fsm.py
       - run: python3 tools/master118_fsm.py
+      - name: Master118 runtime dispatcher tests
+        run: python3 -m unittest discover -s execution/master-118/runtime -p 'test_*.py' -v
+      - name: Validate agent worker workflow YAML
+        run: ruby -e 'require "yaml"; YAML.load_file(".github/workflows/master118-agent-worker.yml", aliases: true); puts "agent worker workflow YAML: valid"'
