@@ -1,0 +1,13 @@
+--- /dev/null
++++ b/execution/master-118/runtime/llm_agent.py
+@@ -148,6 +148,10 @@
+             protected = diff_protected(diff)
+             if protected:
+                 state["error"] = "Protected paths hit: " + ", ".join(protected)
+                 return finish(state, out_dir)
++            # Normalize: LLM diffs often miss the trailing newline; git apply needs it
++            if not diff.endswith("\n"):
++                diff += "\n"
+             
+             # Write diff
+             with open(out_dir / f"round-{round_num}.diff", "w") as f:

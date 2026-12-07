@@ -1,0 +1,4 @@
+{
+  "content": "```diff\ndiff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 1234567..89abcdef 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -19,7 +19,7 @@ jobs:\n       - name: Set up Go\n         uses: actions/setup-go@v4\n         with:\n-          go-version: '~1.21'\n+          go-version: '1.21.5'\n           cache: true\n       - name: Install dependencies\n         run: go mod download\n```",
+  "content_sha256": "88b91af94c271db15bf699835c63d7586fd6ae3005adb4949612c6a193a742d6"
+}

@@ -1,0 +1,4 @@
+{
+  "content": "```diff\ndiff --git a/src/components/ProductCard.js b/src/components/ProductCard.js\nindex 1234567..89abcde 100644\n--- a/src/components/ProductCard.js\n+++ b/src/components/ProductCard.js\n@@ -10,7 +10,7 @@ const ProductCard = ({ product }) => {\n   const [isExpanded, setIsExpanded] = useState(false);\n \n   const toggleExpand = () => {\n-    setIsExpanded(!isExpanded);\n+    setIsExpanded(prev => !prev);\n   };\n \n   return (\n@@ -25,7 +25,7 @@ const ProductCard = ({ product }) => {\n           <h3>{product.name}</h3>\n           <p>${product.price.toFixed(2)}</p>\n           <button onClick={toggleExpand}>\n-            {isExpanded ? 'Show Less' : 'Show More'}\n+            {isExpanded ? 'Show Less' : 'Show Details'}\n           </button>\n         </div>\n         {isExpanded && (\n```",
+  "content_sha256": "bdf975acff8bd32ebfcaf82e1a9ce7ba26b5ee9a311cffecfbd723d37a7e3014"
+}

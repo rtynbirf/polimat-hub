@@ -1,0 +1,22 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```diff\ndiff --git a/src/components/ProductCard.js b/src/components/ProductCard.js\nindex 1234567..89abcde 100644\n--- a/src/components/ProductCard.js\n+++ b/src/components/ProductCard.js\n@@ -10,7 +10,7 @@ const ProductCard = ({ product }) => {\n   const [isExpanded, setIsExpanded] = useState(false);\n \n   const toggleExpand = () => {\n-    setIsExpanded(!isExpanded);\n+    setIsExpanded(prev => !prev);\n   };\n \n   return (\n@@ -25,7 +25,7 @@ const ProductCard = ({ product }) => {\n           <h3>{product.name}</h3>\n           <p>${product.price.toFixed(2)}</p>\n           <button onClick={toggleExpand}>\n-            {isExpanded ? 'Show Less' : 'Show More'}\n+            {isExpanded ? 'Show Less' : 'Show Details'}\n           </button>\n         </div>\n         {isExpanded && (\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796663211,
+  "id": "20261208010648fd06d9dd7c5246c7",
+  "model": "glm-4-plus",
+  "object": "chat.completion",
+  "request_id": "20261208010648fd06d9dd7c5246c7",
+  "usage": {
+    "completion_tokens": 210,
+    "prompt_tokens": 117,
+    "total_tokens": 327
+  }
+}

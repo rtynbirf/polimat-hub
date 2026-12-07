@@ -33,11 +33,6 @@ jobs:
           ref: ${{ inputs.target_branch }}
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install GitHub Copilot CLI
-        run: npm install --global @github/copilot
       - name: Validate task manifest and inputs
         env:
           TASK_ID: ${{ inputs.task_id }}
@@ -89,31 +84,17 @@ jobs:
           git config user.name "polymat-agent-worker"
           git config user.email "polymat-agent-worker@users.noreply.github.com"
           echo "TASK_BRANCH=agent/${TASK_ID}-${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
-      - name: Execute bounded task with Copilot
+      - name: Execute bounded task with account LLM executor
         env:
-          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          LLM_API_KEY: ${{ secrets.GH_PAT }}
+          LLM_BASE_URL: https://models.github.ai/inference
+          LLM_MODEL: openai/gpt-4o-mini
           TASK_ID: ${{ inputs.task_id }}
           TASK_DESCRIPTION: ${{ inputs.task_description }}
           TARGET_BRANCH: ${{ inputs.target_branch }}
         run: |
           set -euo pipefail
-          test -n "${COPILOT_GITHUB_TOKEN:-}" || { echo "COPILOT_GITHUB_TOKEN repository secret is not configured"; exit 1; }
-          PROMPT="$(printf '%s\n' \
-            'You are an implementation agent working in an ephemeral GitHub-hosted runner.' \
-            'Implement ONLY the bounded task below in this checked-out repository.' \
-            'Do not access other repositories, secrets, cloud metadata, or external credentials.' \
-            'Do not modify CI permissions, workflows, branch protection, CODEOWNERS, or security policy.' \
-            'Do not weaken, delete, or skip tests. Do not claim tests passed unless you ran them.' \
-            'Keep changes minimal. Run relevant tests and record exact commands/results.' \
-            'If requirements are ambiguous, unsafe, or impossible, make no speculative changes and explain the blocker.' \
-            "Task ID: $TASK_ID" "Base: $TARGET_BRANCH" 'Task:' "$TASK_DESCRIPTION" \
-            'At completion, leave intended source changes in the working tree; do not push or create a PR.')"
-          # Non-interactive assisted approval plus a restricted tool set; no blanket allow-all.
-          COPILOT_AUTO_UPDATE=false copilot -p "$PROMPT" \
-            --available-tools='bash,edit,view,grep,glob' \
-            --allow-tool='shell(python -m unittest),shell(git:*)' \
-            --deny-tool='shell(git push)' \
-            --assisted-approval --no-auto-update
+          python3 execution/master-118/runtime/llm_agent.py --task-file .agent-evidence/task.md --out-dir .agent-evidence/llm --rounds 3
       - name: Validate diff and create evidence
         env:
           GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,23 @@
+{
+  "task_id": "WRK-02",
+  "base_sha": "262759d3460898c7e2c617d1a68d50b2c83386f7",
+  "head_sha": "7b3de403227fa483793269c3e03d05c957f65e87",
+  "patch_sha256": "346e2dd10609c7cd99d410bb45ced0a8e2602f5db544d9760a39bbca15d0aaea",
+  "test_results": [
+    "$ python3 -m unittest discover -s execution/master-118/runtime -p test_*.py -v",
+    "  Ran 18 tests, OK (9 dispatcher contract + 9 new llm_agent); exit=0",
+    "$ python3 tests/test_smoke.py",
+    "  Ran 3 tests, OK; exit=0",
+    "$ python3 tests/test_master118_fsm.py",
+    "  Ran 6 tests, OK; exit=0",
+    "$ python3 tests/test_account_organism_gate.py",
+    "  Ran 7 tests, OK; exit=0",
+    "$ python3 tools/master118_fsm.py --manifest execution/master-118/tasks.json",
+    "  VALID: 26 tasks; exit=0"
+  ],
+  "worker": "agent-worker:llm-cycle-002-20261208",
+  "worker_run": "sandbox-z-20261208 LLM-authored cycle (glm-4-plus chat completions, 16 authoring/review rounds + live run_rounds loop with protected-path gate hit)",
+  "patch_path": "execution/master-118/runtime/cycles/WRK-02/patch.diff",
+  "evidence_dir": "execution/master-118/runtime/cycles/WRK-02/",
+  "note": "source-only diff vs base = patch digest; evidence commits may sit on top; hosted-Copilot executor removed, account-LLM executor shipped"
+}

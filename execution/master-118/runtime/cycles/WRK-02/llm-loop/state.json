@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "rounds_used": 3,
+  "model": "glm-4-plus",
+  "base_url": "zai-cli://sandbox",
+  "test_cmd": "python3 -m unittest discover -s execution/master-118/runtime -p test_*.py -q",
+  "patch_sha256": null,
+  "error": "Protected paths hit: .github/workflows/ci.yml"
+}
