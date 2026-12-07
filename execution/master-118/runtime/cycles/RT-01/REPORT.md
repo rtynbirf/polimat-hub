@@ -84,6 +84,13 @@ this repository.
   their content can only exist after the verified commit does
 - REPORT.md (this file)
 
+## Snapshot integrity note
+All committed sqlite snapshots are checkpointed into self-contained files
+(WAL sidecars removed; each verified readable standalone in a clean directory:
+attempt1/claimed = 2 events, attempt1/submitted = 3 events,
+attempt2/submitted = 7 events). The journal-mode of snapshots is switched to
+DELETE so no -wal/-shm sidecar is required to read them.
+
 ## Honest residuals
 - Hosted Copilot worker path requires COPILOT_GITHUB_TOKEN repository secret,
   which is not configured; this cycle exercised the identical dispatcher protocol
