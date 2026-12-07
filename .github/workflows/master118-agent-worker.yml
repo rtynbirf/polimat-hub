@@ -108,9 +108,12 @@ jobs:
             'If requirements are ambiguous, unsafe, or impossible, make no speculative changes and explain the blocker.' \
             "Task ID: $TASK_ID" "Base: $TARGET_BRANCH" 'Task:' "$TASK_DESCRIPTION" \
             'At completion, leave intended source changes in the working tree; do not push or create a PR.')"
-          # Do not grant blanket tool approval. The CLI must stop for any tool
-          # permission it cannot obtain under its configured non-interactive policy.
-          copilot -p "$PROMPT"
+          # Non-interactive assisted approval plus a restricted tool set; no blanket allow-all.
+          COPILOT_AUTO_UPDATE=false copilot -p "$PROMPT" \
+            --available-tools='bash,edit,view,grep,glob' \
+            --allow-tool='shell(python -m unittest),shell(git:*)' \
+            --deny-tool='shell(git push)' \
+            --assisted-approval --no-auto-update
       - name: Validate diff and create evidence
         env:
           GH_TOKEN: ${{ github.token }}
