@@ -49,6 +49,12 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"pr_number={p['number']}\n")
               f.write(f"head_branch={p['head_branch']}\n")
+          submission=json.load(open("executor-evidence/submission.json", encoding="utf-8"))
+          assert submission.get("task_id")
+          assert re.fullmatch(r"[0-9a-f]{40}", submission.get("head_sha", ""))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"expected_head={submission['head_sha']}\n")
+              f.write(f"task_id={submission['task_id']}\n")
           PY
           test -s executor-evidence/REPORT.md
           test -s executor-evidence/patch.sha256
@@ -58,10 +64,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ steps.evidence.outputs.pr_number }}
+          EXPECTED_HEAD: ${{ steps.evidence.outputs.expected_head }}
         run: |
           set -euo pipefail
           gh pr checkout "$PR_NUMBER"
           test "$(git branch --show-current)" = "${{ steps.evidence.outputs.head_branch }}"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
           git diff --check "origin/main...HEAD"
       - name: Re-run dispatcher contract tests
         run: python3 -m unittest discover -s execution/master-118/runtime -p 'test_*.py' -v
@@ -73,7 +81,7 @@ jobs:
           set -euo pipefail
           mkdir -p .state verifier-evidence
           cp "$GITHUB_WORKSPACE/executor-evidence/dispatcher.sqlite3" .state/master118.sqlite3
-          TASK_ID="$(python3 -c 'import json; print(json.load(open("executor-evidence/submission.json"))["task_id"])')"
+          TASK_ID="${{ steps.evidence.outputs.task_id }}"
           python3 execution/master-118/runtime/dispatcher.py --db .state/master118.sqlite3 verify "$TASK_ID" \
             --auditor "independent-verifier:$WORKER_RUN_ID" --verdict PASS \
             --notes "Verifier workflow reran dispatcher tests and workflow YAML validation on the PR head."
