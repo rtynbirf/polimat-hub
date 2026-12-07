@@ -145,10 +145,10 @@ jobs:
           git add -A -- .agent-evidence
           git commit -m "agent(${TASK_ID}): implement bounded task"
           python3 - <<'PY'
-          import json, subprocess
+          import json, os, subprocess
           base=open(".agent-evidence/base-sha.txt").read().strip()
           head=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
-          json.dump({"base_sha":base,"head_sha":head,"test_results":["agent-reported results; independent verifier rerun required"],"patch_sha256":open(".agent-evidence/patch.sha256").read().split()[0]},open(".agent-evidence/submission.json","w"),indent=2)
+          json.dump({"task_id":os.environ["TASK_ID"],"base_sha":base,"head_sha":head,"test_results":["agent-reported results; independent verifier rerun required"],"patch_sha256":open(".agent-evidence/patch.sha256").read().split()[0]},open(".agent-evidence/submission.json","w"),indent=2)
           PY
           CLAIM_TOKEN="$(python3 -c 'import json; print(json.load(open(".agent-evidence/claim.json"))["claim_token"])')"
           python3 execution/master-118/runtime/dispatcher.py --db .state/master118.sqlite3 submit "$TASK_ID" \
