@@ -48,7 +48,7 @@
       "depends_on": [
         "RT-01"
       ],
-      "status": "READY",
+      "status": "DONE",
       "deliverable": "Bounded patch: runtime/llm_agent.py (OpenAI-compatible account-LLM executor) + unit tests + master118-agent-worker.yml rewired off the Copilot CLI",
       "acceptance": [
         "COPILOT_GITHUB_TOKEN dependency and Copilot CLI install are removed from master118-agent-worker.yml",
@@ -64,7 +64,15 @@
         "independent auditor verdict"
       ],
       "human_gate": false,
-      "notes": "Owner decision 2026-12-08: no hosted Copilot. The account already provides the LLM; in Actions it is reached through the OpenAI-compatible models endpoint with the existing GH_PAT, locally through the z-ai SDK. COPILOT_GITHUB_TOKEN never existed in this repository, so the Copilot path was declared but never runnable."
+      "notes": "DONE in cycle 002: hosted-Copilot executor removed (COPILOT_GITHUB_TOKEN never existed; the Copilot path was declared but never runnable), account-LLM executor shipped (llm_agent.py, stdlib, GH_PAT via OpenAI-compatible endpoint). Executor = glm-4-plus chat completions (16 authoring rounds logged); live run_rounds loop blocked a real .github/workflows injection attempt. Independent auditor llm-auditor-002: PASS (7 non-blocking findings, N1 major recorded). Verified head 57c773e/9cf992b, digest 346e2dd1, PR #127 squash-merged as 657ace1.",
+      "evidence_refs": [
+        "execution/master-118/runtime/cycles/WRK-02/REPORT.md",
+        "execution/master-118/runtime/cycles/WRK-02/patch.sha256",
+        "execution/master-118/runtime/cycles/WRK-02/test-results.txt",
+        "execution/master-118/runtime/cycles/WRK-02/verifier/RECEIPT.md",
+        "execution/master-118/runtime/cycles/WRK-02/verifier/round-1.json",
+        "execution/master-118/runtime/cycles/WRK-02/llm-loop/state.json"
+      ]
     },
     {
       "id": "INV-01",
