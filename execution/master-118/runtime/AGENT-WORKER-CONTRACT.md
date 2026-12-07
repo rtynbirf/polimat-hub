@@ -24,3 +24,8 @@ The GitHub Copilot CLI must be available to the repository's authorized Actions 
 
 ## Acceptance
 A task is not DONE when the worker opens a PR. It remains SUBMITTED until an independent reviewer verifies the exact base SHA, patch digest, test results, and PR head SHA, then records PASS/FAIL/BLOCKED.
+
+
+## Credential isolation invariant
+
+The Copilot process MUST NOT receive `GH_TOKEN`, `GITHUB_TOKEN`, PATs, cloud credentials, or deployment secrets. The worker's source-editing step runs with checkout credentials disabled and no publishing token in its environment. A later, separate publication step receives only the short-lived workflow token to push the already-produced patch and open the PR. Never use a personal access token to work around missing Copilot CLI authentication. The agent output is untrusted until independent review.
