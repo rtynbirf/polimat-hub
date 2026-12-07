@@ -7,7 +7,7 @@ on:
       - '.github/workflows/master118-agent-worker.yml'
       - 'execution/master-118/runtime/AGENT-WORKER-CONTRACT.md'
   push:
-    branches: [main]
+    branches: ['**']
     paths:
       - 'execution/master-118/runtime/**'
       - '.github/workflows/master118-runtime.yml'
