@@ -88,7 +88,6 @@ jobs:
         run: |
           set -euo pipefail
           test -n "${COPILOT_GITHUB_TOKEN:-}" || { echo "COPILOT_GITHUB_TOKEN repository secret is not configured"; exit 1; }
-          test -n "${COPILOT_GITHUB_TOKEN:-}" || { echo "COPILOT_GITHUB_TOKEN repository secret is not configured"; exit 1; }
           PROMPT="$(printf '%s\n' \
             'You are an implementation agent working in an ephemeral GitHub-hosted runner.' \
             'Implement ONLY the bounded task below in this checked-out repository.' \
