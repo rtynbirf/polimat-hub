@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Local-first, lease-based task dispatcher for master issue #118.
+
+This MVP coordinates task ownership and evidence; it deliberately does not execute
+untrusted repository code or claim that a task is complete merely because it was submitted.
+Python 3.10+, standard library only.
+"""
+from __future__ import annotations
+import argparse, json, os, sqlite3, sys, time, uuid
+from pathlib import Path
+
+TERMINAL = {"DONE", "CANCELLED", "SUPERSEDED"}
+CLAIMABLE = {"READY", "DISCOVERED"}
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS tasks (
+ id TEXT PRIMARY KEY, title TEXT NOT NULL, status TEXT NOT NULL,
+ depends_on TEXT NOT NULL, worker TEXT, lease_until REAL, attempt INTEGER NOT NULL DEFAULT 0,
+ evidence TEXT, verdict TEXT, updated REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS events (
+ seq INTEGER PRIMARY KEY AUTOINCREMENT, task_id TEXT NOT NULL, at REAL NOT NULL,
+ actor TEXT NOT NULL, event TEXT NOT NULL, payload TEXT NOT NULL
+);
+"""
+
+class RuntimeErrorBase(Exception): pass
+
+class Dispatcher:
+ def __init__(self, db: Path, tasks_file: Path):
+  self.db=db; self.tasks_file=tasks_file
+  self.db.parent.mkdir(parents=True, exist_ok=True)
+  with self.connect() as c: c.executescript(SCHEMA)
+  self.sync_tasks()
+
+ def connect(self):
+  c=sqlite3.connect(self.db, timeout=15, isolation_level=None)
+  c.row_factory=sqlite3.Row
+  c.execute("PRAGMA journal_mode=WAL")
+  c.execute("PRAGMA foreign_keys=ON")
+  return c
+
+ def sync_tasks(self):
+  data=json.loads(self.tasks_file.read_text(encoding="utf-8"))
+  now=time.time()
+  with self.connect() as c:
+   c.execute("BEGIN IMMEDIATE")
+   for t in data["tasks"]:
+    c.execute("""INSERT INTO tasks(id,title,status,depends_on,updated)
+      VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET title=excluded.title,
+      depends_on=excluded.depends_on, updated=excluded.updated""",
+      (t["id"],t["title"],t["status"],json.dumps(t.get("depends_on",[])),now))
+   c.commit()
+
+ def event(self,c,task,actor,event,payload):
+  c.execute("INSERT INTO events(task_id,at,actor,event,payload) VALUES(?,?,?,?,?)",
+   (task,time.time(),actor,event,json.dumps(payload,sort_keys=True)))
+
+ def recover(self):
+  now=time.time(); changed=[]
+  with self.connect() as c:
+   c.execute("BEGIN IMMEDIATE")
+   rows=c.execute("SELECT id,worker FROM tasks WHERE status='CLAIMED' AND lease_until<?",(now,)).fetchall()
+   for r in rows:
+    c.execute("UPDATE tasks SET status='READY',worker=NULL,lease_until=NULL,updated=? WHERE id=?",(now,r["id"]))
+    self.event(c,r["id"],"runtime","LEASE_EXPIRED",{"previous_worker":r["worker"]})
+    changed.append(r["id"])
+   c.commit()
+  return changed
+
+ def claim(self,worker,lease):
+  if not worker.strip() or lease<10 or lease>3600: raise RuntimeErrorBase("worker required; lease must be 10..3600 seconds")
+  self.recover(); now=time.time()
+  with self.connect() as c:
+   c.execute("BEGIN IMMEDIATE")
+   rows=c.execute("SELECT * FROM tasks WHERE status IN ('READY','DISCOVERED') ORDER BY id").fetchall()
+   for t in rows:
+    deps=json.loads(t["depends_on"])
+    if deps:
+     marks=",".join("?" for _ in deps)
+     done={r["id"] for r in c.execute(f"SELECT id FROM tasks WHERE id IN ({marks}) AND status='DONE'",deps)}
+     if len(done)!=len(deps): continue
+    token=uuid.uuid4().hex
+    c.execute("UPDATE tasks SET status='CLAIMED',worker=?,lease_until=?,attempt=attempt+1,updated=? WHERE id=?",
+      (worker,now+lease,now,t["id"]))
+    self.event(c,t["id"],worker,"CLAIMED",{"lease_until":now+lease,"attempt":t["attempt"]+1,"token":token})
+    c.commit()
+    return {"task_id":t["id"],"worker":worker,"lease_until":now+lease,"attempt":t["attempt"]+1,"claim_token":token}
+   c.rollback()
+  return None
+
+ def heartbeat(self,task,worker,lease):
+  if lease<10 or lease>3600: raise RuntimeErrorBase("lease must be 10..3600 seconds")
+  now=time.time()
+  with self.connect() as c:
+   c.execute("BEGIN IMMEDIATE")
+   cur=c.execute("UPDATE tasks SET lease_until=?,updated=? WHERE id=? AND status='CLAIMED' AND worker=? AND lease_until>=?",
+    (now+lease,now,task,worker,now))
+   if cur.rowcount!=1: c.rollback(); raise RuntimeErrorBase("no live lease owned by this worker")
+   self.event(c,task,worker,"HEARTBEAT",{"lease_until":now+lease}); c.commit()
+  return {"task_id":task,"lease_until":now+lease}
+
+ def submit(self,task,worker,evidence):
+  if not isinstance(evidence,dict) or not evidence.get("base_sha") or not evidence.get("test_results"):
+   raise RuntimeErrorBase("evidence must include base_sha and test_results")
+  now=time.time()
+  with self.connect() as c:
+   c.execute("BEGIN IMMEDIATE")
+   cur=c.execute("UPDATE tasks SET status='SUBMITTED',evidence=?,lease_until=NULL,updated=? WHERE id=? AND status='CLAIMED' AND worker=? AND lease_until>=?",
+    (json.dumps(evidence,sort_keys=True),now,task,worker,now))
+   if cur.rowcount!=1: c.rollback(); raise RuntimeErrorBase("no live lease owned by this worker")
+   self.event(c,task,worker,"SUBMITTED",evidence); c.commit()
+  return {"task_id":task,"status":"SUBMITTED"}
+
+ def verify(self,task,auditor,verdict,notes):
+  if verdict not in {"PASS","FAIL","BLOCKED"}: raise RuntimeErrorBase("verdict must be PASS, FAIL, or BLOCKED")
+  with self.connect() as c:
+   c.execute("BEGIN IMMEDIATE")
+   row=c.execute("SELECT worker,status FROM tasks WHERE id=?",(task,)).fetchone()
+   if not row or row["status"]!="SUBMITTED": c.rollback(); raise RuntimeErrorBase("task is not SUBMITTED")
+   if auditor==row["worker"]: c.rollback(); raise RuntimeErrorBase("independent auditor must differ from executor")
+   status={"PASS":"DONE","FAIL":"FAILED","BLOCKED":"BLOCKED"}[verdict]
+   c.execute("UPDATE tasks SET status=?,verdict=?,updated=? WHERE id=?",(status,verdict,time.time(),task))
+   self.event(c,task,auditor,"VERIFIED",{"verdict":verdict,"notes":notes}); c.commit()
+  return {"task_id":task,"status":status,"verdict":verdict}
+
+ def status(self):
+  with self.connect() as c:
+   rows=c.execute("SELECT id,title,status,worker,lease_until,attempt,verdict FROM tasks ORDER BY id").fetchall()
+   return [dict(r) for r in rows]
+
+def main(argv=None):
+ p=argparse.ArgumentParser(description=__doc__); p.add_argument("--db",default=".state/master118.sqlite3")
+ p.add_argument("--tasks",default="execution/master-118/tasks.json")
+ sub=p.add_subparsers(dest="cmd",required=True)
+ q=sub.add_parser("claim"); q.add_argument("--worker",required=True); q.add_argument("--lease",type=int,default=300)
+ q=sub.add_parser("heartbeat"); q.add_argument("task"); q.add_argument("--worker",required=True); q.add_argument("--lease",type=int,default=300)
+ q=sub.add_parser("submit"); q.add_argument("task"); q.add_argument("--worker",required=True); q.add_argument("--evidence",required=True)
+ q=sub.add_parser("verify"); q.add_argument("task"); q.add_argument("--auditor",required=True); q.add_argument("--verdict",required=True); q.add_argument("--notes",default="")
+ sub.add_parser("recover"); sub.add_parser("status")
+ a=p.parse_args(argv); d=Dispatcher(Path(a.db),Path(a.tasks))
+ try:
+  if a.cmd=="claim": out=d.claim(a.worker,a.lease)
+  elif a.cmd=="heartbeat": out=d.heartbeat(a.task,a.worker,a.lease)
+  elif a.cmd=="submit": out=d.submit(a.task,a.worker,json.loads(Path(a.evidence).read_text()))
+  elif a.cmd=="verify": out=d.verify(a.task,a.auditor,a.verdict,a.notes)
+  elif a.cmd=="recover": out={"recovered":d.recover()}
+  else: out=d.status()
+  print(json.dumps(out,ensure_ascii=False,indent=2)); return 0
+ except (RuntimeErrorBase,ValueError,KeyError,json.JSONDecodeError) as e:
+  print(json.dumps({"error":str(e)}),file=sys.stderr); return 2
+
+if __name__=="__main__": raise SystemExit(main())
