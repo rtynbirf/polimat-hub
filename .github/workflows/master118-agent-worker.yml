@@ -22,7 +22,7 @@ permissions:
   pull-requests: write
   issues: read
 concurrency:
-  group: master118-agent-${{ inputs.task_id }}
+  group: master118-agent-${{ github.event.inputs.task_id || 'AUD-01' }}
   cancel-in-progress: false
 jobs:
   execute:
@@ -33,7 +33,7 @@ jobs:
       - name: Checkout trusted base
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.target_branch }}
+          ref: ${{ github.event.inputs.target_branch || 'main' }}
           persist-credentials: false
           fetch-depth: 0
       - uses: actions/setup-node@v4
@@ -83,10 +83,11 @@ jobs:
         env:
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
           TASK_ID: ${{ github.event.inputs.task_id || 'AUD-01' }}
-          TASK_DESCRIPTION: ${{ inputs.task_description }}
+          TASK_DESCRIPTION: ${{ github.event.inputs.task_description || 'Perform the bounded repository inventory audit for the repositories and evidence already enumerated in execution/master-118. Verify inventory completeness, report concrete gaps with file/path references, run relevant read-only checks, and produce an evidence report. Do not modify application code.' }}
           TARGET_BRANCH: ${{ github.event.inputs.target_branch || 'main' }}
         run: |
           set -euo pipefail
+          test -n "${COPILOT_GITHUB_TOKEN:-}" || { echo "COPILOT_GITHUB_TOKEN repository secret is not configured"; exit 1; }
           PROMPT="$(printf '%s\n' \
             'You are an implementation agent working in an ephemeral GitHub-hosted runner.' \
             'Implement ONLY the bounded task below in this checked-out repository.' \
@@ -102,7 +103,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TASK_ID: ${{ github.event.inputs.task_id || 'AUD-01' }}
-          TARGET_BRANCH: ${{ inputs.target_branch }}
+          TARGET_BRANCH: ${{ github.event.inputs.target_branch || 'main' }}
         run: |
           set -euo pipefail
           git status --short
@@ -135,8 +136,8 @@ jobs:
       - name: Publish task branch and open PR
         env:
           GH_TOKEN: ${{ github.token }}
-          TASK_ID: ${{ inputs.task_id }}
-          TARGET_BRANCH: ${{ inputs.target_branch }}
+          TASK_ID: ${{ github.event.inputs.task_id || 'AUD-01' }}
+          TARGET_BRANCH: ${{ github.event.inputs.target_branch || 'main' }}
         run: |
           set -euo pipefail
           BRANCH="agent/${TASK_ID}-${GITHUB_RUN_ID}"
@@ -148,7 +149,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: master118-${{ inputs.task_id }}-evidence-${{ github.run_id }}
+          name: master118-${{ github.event.inputs.task_id || 'AUD-01' }}-evidence-${{ github.run_id }}
           path: .agent-evidence/
           if-no-files-found: warn
           retention-days: 30
