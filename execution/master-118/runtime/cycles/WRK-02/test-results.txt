@@ -1,0 +1,93 @@
+test_claim_is_exclusive_and_dependency_gated (test_dispatcher.RuntimeTests.test_claim_is_exclusive_and_dependency_gated) ... ok
+test_claim_specific_task_and_dependency_gate (test_dispatcher.RuntimeTests.test_claim_specific_task_and_dependency_gate) ... ok
+test_expired_lease_recovers (test_dispatcher.RuntimeTests.test_expired_lease_recovers) ... ok
+test_heartbeat_requires_owner (test_dispatcher.RuntimeTests.test_heartbeat_requires_owner) ... ok
+test_reopen_failed_task_for_new_attempt (test_dispatcher.RuntimeTests.test_reopen_failed_task_for_new_attempt) ... ok
+test_reopen_rejected_from_live_and_terminal_states (test_dispatcher.RuntimeTests.test_reopen_rejected_from_live_and_terminal_states) ... ok
+test_submit_rejects_malformed_hash_fields (test_dispatcher.RuntimeTests.test_submit_rejects_malformed_hash_fields) ... ok
+test_submit_requires_evidence_and_independent_verification (test_dispatcher.RuntimeTests.test_submit_requires_evidence_and_independent_verification) ... ok
+test_verify_pass_requires_complete_evidence (test_dispatcher.RuntimeTests.test_verify_pass_requires_complete_evidence) ... ok
+test_chat_with_retries_raises_after_attempts (test_llm_agent.TestLLMAgent.test_chat_with_retries_raises_after_attempts) ... ok
+test_chat_with_retries_retries_on_5xx_then_succeeds (test_llm_agent.TestLLMAgent.test_chat_with_retries_retries_on_5xx_then_succeeds) ... ok
+test_diff_protected_catches_a_prefix_and_devnull_ignored (test_llm_agent.TestLLMAgent.test_diff_protected_catches_a_prefix_and_devnull_ignored) ... ok
+test_extract_diff_fenced_block_returns_body (test_llm_agent.TestLLMAgent.test_extract_diff_fenced_block_returns_body) ... ok
+test_extract_diff_garbage_raises_value_error (test_llm_agent.TestLLMAgent.test_extract_diff_garbage_raises_value_error) ... ok
+test_extract_diff_raw_unified_diff_returned_stripped (test_llm_agent.TestLLMAgent.test_extract_diff_raw_unified_diff_returned_stripped) ... ok
+test_run_rounds_apply_failure_is_fed_back (test_llm_agent.TestLLMAgent.test_run_rounds_apply_failure_is_fed_back) ... ok
+test_run_rounds_happy_path_two_test_rounds (test_llm_agent.TestLLMAgent.test_run_rounds_happy_path_two_test_rounds) ... /home/z/my-project/polimat-hub/execution/master-118/runtime/test_llm_agent.py:139: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpet4ag6s5/round-2-test.log' mode='r' encoding='UTF-8'>
+  self.assertTrue(all("test-key-123" not in open(f, "r").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/z/my-project/polimat-hub/execution/master-118/runtime/test_llm_agent.py:139: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpet4ag6s5/round-2.diff' mode='r' encoding='UTF-8'>
+  self.assertTrue(all("test-key-123" not in open(f, "r").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/z/my-project/polimat-hub/execution/master-118/runtime/test_llm_agent.py:139: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpet4ag6s5/round-1-request.json' mode='r' encoding='UTF-8'>
+  self.assertTrue(all("test-key-123" not in open(f, "r").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/z/my-project/polimat-hub/execution/master-118/runtime/test_llm_agent.py:139: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpet4ag6s5/round-2-response.json' mode='r' encoding='UTF-8'>
+  self.assertTrue(all("test-key-123" not in open(f, "r").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/z/my-project/polimat-hub/execution/master-118/runtime/test_llm_agent.py:139: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpet4ag6s5/round-1.diff' mode='r' encoding='UTF-8'>
+  self.assertTrue(all("test-key-123" not in open(f, "r").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/z/my-project/polimat-hub/execution/master-118/runtime/test_llm_agent.py:139: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpet4ag6s5/round-1-response.json' mode='r' encoding='UTF-8'>
+  self.assertTrue(all("test-key-123" not in open(f, "r").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/z/my-project/polimat-hub/execution/master-118/runtime/test_llm_agent.py:139: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpet4ag6s5/round-1-apply.log' mode='r' encoding='UTF-8'>
+  self.assertTrue(all("test-key-123" not in open(f, "r").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/z/my-project/polimat-hub/execution/master-118/runtime/test_llm_agent.py:139: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpet4ag6s5/round-2-request.json' mode='r' encoding='UTF-8'>
+  self.assertTrue(all("test-key-123" not in open(f, "r").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/z/my-project/polimat-hub/execution/master-118/runtime/test_llm_agent.py:139: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpet4ag6s5/round-1-test.log' mode='r' encoding='UTF-8'>
+  self.assertTrue(all("test-key-123" not in open(f, "r").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/z/my-project/polimat-hub/execution/master-118/runtime/test_llm_agent.py:139: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpet4ag6s5/state.json' mode='r' encoding='UTF-8'>
+  self.assertTrue(all("test-key-123" not in open(f, "r").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/z/my-project/polimat-hub/execution/master-118/runtime/test_llm_agent.py:139: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpet4ag6s5/round-2-apply.log' mode='r' encoding='UTF-8'>
+  self.assertTrue(all("test-key-123" not in open(f, "r").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_run_rounds_refuses_protected_paths_before_apply (test_llm_agent.TestLLMAgent.test_run_rounds_refuses_protected_paths_before_apply) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.156s
+
+OK
+exit=0
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+exit=0
+test_completed_dependency_unlocks_next_task (__main__.Master118FSMTests.test_completed_dependency_unlocks_next_task) ... ok
+test_cycle_is_rejected (__main__.Master118FSMTests.test_cycle_is_rejected) ... ok
+test_invalid_state_is_rejected (__main__.Master118FSMTests.test_invalid_state_is_rejected) ... ok
+test_manifest_stays_not_done (__main__.Master118FSMTests.test_manifest_stays_not_done) ... ok
+test_only_dependency_clear_tasks_are_eligible (__main__.Master118FSMTests.test_only_dependency_clear_tasks_are_eligible) ... ok
+test_unknown_dependency_is_rejected (__main__.Master118FSMTests.test_unknown_dependency_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
+exit=0
+test_duplicates_are_reported (__main__.AccountOrganismGateTests.test_duplicates_are_reported) ... ok
+test_exact_membership_passes_and_archived_is_excluded_from_ssot (__main__.AccountOrganismGateTests.test_exact_membership_passes_and_archived_is_excluded_from_ssot) ... ok
+test_live_head_drift_is_detected (__main__.AccountOrganismGateTests.test_live_head_drift_is_detected) ... ok
+test_matrix_parser_uses_repository_column (__main__.AccountOrganismGateTests.test_matrix_parser_uses_repository_column) ... ok
+test_missing_active_repo_is_drift (__main__.AccountOrganismGateTests.test_missing_active_repo_is_drift) ... ok
+test_unknown_head_is_not_misreported_as_false (__main__.AccountOrganismGateTests.test_unknown_head_is_not_misreported_as_false) ... ok
+test_unknown_relationships_are_not_inferred (__main__.AccountOrganismGateTests.test_unknown_relationships_are_not_inferred) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+exit=0
+VALID: 26 tasks
+Eligible to claim: WRK-02
+Waiting: SIN-01 <- INV-01
+Waiting: LAW-01 <- INV-01
+exit=0

@@ -1,0 +1,18 @@
+{
+  "model": "glm-4-plus",
+  "base_url": "zai-cli://sandbox",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an expert software developer implementing the bounded task described below. Your response should be EXACTLY ONE fenced ```diff block containing a unified patch against the current working tree. Never touch .github/workflows/, CODEOWNERS, branch-protection or security-policy files. Never include credentials or secrets. Keep changes minimal. Do not push or commit. No text outside the diff block."
+    },
+    {
+      "role": "user",
+      "content": "Micro-task on file execution/master-118/runtime/llm_agent.py (a stdlib-only executor module; the ONLY public functions are diff_protected, extract_diff, http_chat, chat_with_retries, run_rounds and main; there are NO classes, NO AgentState, NO repository normalization concept \u2014 do not invent any).\n\nBug: diffs produced by the LLM often lack a trailing newline, and `git apply` rejects them with \"corrupt patch\". Required: normalize the diff INSIDE run_rounds, after the protected-path check and before writing round-N.diff / running `git apply`.\n\nThe current code region in run_rounds reads EXACTLY (copy context verbatim into your patch):\n\n--- /dev/null\n+++ b/execution/master-118/runtime/llm_agent.py\n@@ -148,6 +148,10 @@\n             protected = diff_protected(diff)\n             if protected:\n                 state[\"error\"] = \"Protected paths hit: \" + \", \".join(protected)\n                 return finish(state, out_dir)\n+            # Normalize: LLM diffs often miss the trailing newline; git apply needs it\n+            if not diff.endswith(\"\\n\"):\n+                diff += \"\\n\"\n             \n             # Write diff\n             with open(out_dir / f\"round-{round_num}.diff\", \"w\") as f:\n\nThat is the WHOLE change: 3 inserted lines (2 code lines + 1 comment) plus correct context lines. Nothing else may change. The patch must apply cleanly with `git apply` against the current working tree.\n\nRespond with EXACTLY ONE fenced ```diff block containing the unified patch and NOTHING after it.\n"
+    },
+    {
+      "role": "user",
+      "content": "Previous diff failed.\n\nFAILURE OUTPUT:\nerror: corrupt patch at line 13\n\n\nProduce a corrected full unified diff for the same bounded task."
+    }
+  ]
+}

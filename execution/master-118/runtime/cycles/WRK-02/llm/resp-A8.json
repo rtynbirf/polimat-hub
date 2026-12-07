@@ -1,0 +1,22 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "```diff\n--- a/execution/master-118/runtime/llm_agent.py\n+++ b/execution/master-118/runtime/llm_agent.py\n@@ -149,6 +149,9 @@\n             if protected:\n                 state[\"error\"] = \"Protected paths hit: \" + \", \".join(protected)\n                 return finish(state, out_dir)\n            \n+            # Normalize: LLM diffs often miss the trailing newline; git apply needs it\n+            if not diff.endswith(\"\\n\"):\n+                diff += \"\\n\"\n            \n             # Write diff\n             with open(out_dir / f\"round-{round_num}.diff\", \"w\") as f:\n```",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796663145,
+  "id": "20261208010544a97db725dd4347fc",
+  "model": "glm-4-plus",
+  "object": "chat.completion",
+  "request_id": "20261208010544a97db725dd4347fc",
+  "usage": {
+    "completion_tokens": 137,
+    "prompt_tokens": 591,
+    "total_tokens": 728
+  }
+}
