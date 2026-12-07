@@ -29,3 +29,6 @@ Automatable: inventory, diff, task routing, lease, CI, tests, schema validation,
 
 ## Implementation boundary
 Use existing polymat-hive, polymath-multiagent, domovoy-ritual, factum, lex-naturae and khozyain after source audit. This FSM is target specification, not proof all transitions already exist. Gaps become scoped implementation tasks.
+
+## Реализованный локальный механизм
+В этом PR добавлен tools/master118_fsm.py: он валидирует статусы, зависимости и циклы, вычисляет dependency-clear READY queue и выводит JSON snapshot. Он read-only: не меняет task state, не claim-ит задачу и не запускает удалённого агента. Тесты: tests/test_master118_fsm.py; smoke workflow запускает их. Remote dispatch/lease persistence/agent execution остаются отдельным незакрытым объёмом AGT-02/AGT-03.
