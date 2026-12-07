@@ -40,6 +40,33 @@
       ]
     },
     {
+      "id": "WRK-02",
+      "priority": "P0",
+      "stream": "B",
+      "title": "Replace hosted-Copilot executor with account-LLM executor",
+      "repo": "polimat-hub",
+      "depends_on": [
+        "RT-01"
+      ],
+      "status": "READY",
+      "deliverable": "Bounded patch: runtime/llm_agent.py (OpenAI-compatible account-LLM executor) + unit tests + master118-agent-worker.yml rewired off the Copilot CLI",
+      "acceptance": [
+        "COPILOT_GITHUB_TOKEN dependency and Copilot CLI install are removed from master118-agent-worker.yml",
+        "Executor calls an OpenAI-compatible chat API with a pluggable transport; no new repository secrets are introduced (GH_PAT is reused)",
+        "Protected-path policy, dispatcher claim/submit lifecycle and evidence schema are preserved unchanged",
+        "LLM-authored core (llm_agent.py, tests, workflow step) is produced through logged chat completions with transcripts retained as evidence",
+        "All five suites stay green: dispatcher contract tests, smoke, master118 fsm, organism gate, manifest snapshot"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "patch digest and transcript of every LLM call",
+        "test and workflow results",
+        "independent auditor verdict"
+      ],
+      "human_gate": false,
+      "notes": "Owner decision 2026-12-08: no hosted Copilot. The account already provides the LLM; in Actions it is reached through the OpenAI-compatible models endpoint with the existing GH_PAT, locally through the z-ai SDK. COPILOT_GITHUB_TOKEN never existed in this repository, so the Copilot path was declared but never runnable."
+    },
+    {
       "id": "INV-01",
       "priority": "P0",
       "stream": "A",
