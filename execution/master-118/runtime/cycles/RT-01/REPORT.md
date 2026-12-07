@@ -18,7 +18,8 @@ The dispatcher counts claims; the patch had two content versions. Mapping:
 | attempt 4 | patch v2 (rebase of patch v2 onto tick) | a20c1f15f8215f2b66ba2340303377114d36def9 | round-2 audit report verdict: FAIL (N1-N3) by independent-verifier:agent-50f0f5fa; dispatcher event: withdrawn BLOCKED by operator:sandbox-z-20261207 for remediation — no VERIFIED FAIL event exists for attempt 4 | independent-verifier:agent-50f0f5fa (report) + operator:sandbox-z-20261207 (withdrawal) |
 | attempt 5 | (no new source) | bfb42e7841556540ba812e20ef55195dde19fff0 | round-3 audit report verdict: FAIL (N4) by independent-verifier:agent-50f0f5fa; dispatcher event: withdrawn BLOCKED by operator:sandbox-z-20261207 for N4 remediation — no VERIFIED FAIL event exists for attempt 5 | independent-verifier:agent-50f0f5fa (report) + operator:sandbox-z-20261207 (withdrawal) |
 | attempt 6 | (no new source) | df8f95457b9fe2ac09c8695dd4b126469107f58e | round-4 audit report verdict: FAIL (N7) by independent-verifier:agent-50f0f5fa; dispatcher event: withdrawn BLOCKED by operator:sandbox-z-20261207 for N7 remediation — no VERIFIED FAIL event exists for attempt 6 | independent-verifier:agent-50f0f5fa (report) + operator:sandbox-z-20261207 (withdrawal) |
-| attempt 7 (this submission) | (no new source) | recorded in submission.json after commit | pending independent verification | — |
+| attempt 7 | (no new source) | 1ad98196a458a0287e4ad22820011e4dc6b523a5 | round-5 audit report verdict: FAIL (N10) by independent-verifier:agent-50f0f5fa; dispatcher event: withdrawn BLOCKED by operator:sandbox-z-20261207 for N10 remediation — no VERIFIED FAIL event exists for attempt 7 | independent-verifier:agent-50f0f5fa (report) + operator:sandbox-z-20261207 (withdrawal) |
+| attempt 8 (this submission) | (no new source) | recorded in submission.json after commit | pending independent verification | — |
 
 Every transition above is an event in the dispatcher journal (claim.json, sqlite
 snapshots and the event log together reproduce the full chain).
@@ -58,18 +59,42 @@ Exact commands and summaries: attempt2/test-results.txt
 3. "2 attempts" header conflicted with the dispatcher's 4 claims. Remediation:
    the attempt ledger table above states both countings explicitly.
 
+## Verification round 5 findings (independent auditor, agent-50f0f5fa) — remediated here
+1. N10 (blocking): the disclosure paragraph claimed claim.json files were committed
+   "after that lease was already dead" with "one documented exception" (attempt 5).
+   Measured history contradicts this: attempt 1 was also committed pre-submit
+   (8 seconds before), and attempts 2-3 were committed while the nominal lease
+   windows had not expired. Remediation: the computed publication-timing table
+   below replaces all hand-written timing claims; it is derived from git history
+   and the dispatcher journal at report build time.
+2. N11 (observation): the attempt-6 token remains reachable in git history via
+   the df8f954 blob; REPORT disclosed this, and the mirror commit adds only the
+   canonical attempt6/claim.json copy. The attempt-7 token was never committed
+   pre-submit — the N5/N7 process held for attempts 7 and up.
+3. N12 (observation): no HEARTBEAT for attempts 3-7 (long leases); no claims made.
+
+## Claim token publication timing (computed from git history + dispatcher journal)
+
+| attempt | claim.json added in commit | commit time (UTC) | claim time | submit time | state at commit |
+|---|---|---|---|---|---|
+| attempt 1 | a20c1f1 | 15:26:12 | 15:07:42 | 15:14:00 | token nullified by submit at commit time |
+| attempt 2 | a20c1f1 | 15:26:12 | 15:23:59 | 15:25:04 | token nullified by submit at commit time |
+| attempt 3 | 6923ac1 | 15:39:25 | 15:28:01 | 15:28:19 | token nullified by submit at commit time |
+| attempt 4 | 6923ac1 | 15:39:25 | 15:28:49 | 15:29:05 | token nullified by submit at commit time |
+| attempt 5 | 6923ac1 | 15:39:25 | 15:38:49 | 15:44:13 | token LIVE at commit (pre-submit publication) |
+| attempt 6 | df8f954 | 15:52:31 | 15:52:30 | 15:54:26 | token LIVE at commit (pre-submit publication); removed in 1ad9819 |
+| attempt 7 | (never committed; mirror-commit-pending) | — | 15:59:37 | 16:01:42 | n/a |
+| attempt 8 | (never committed; mirror-commit-pending) | — | 16:08:45 | (pending — this submission) | n/a |
+
 ## Claim token disclosure (truthful statement)
 Claim tokens are ephemeral credentials of the dispatcher state machine, valid only
-while a lease is live. Status per attempt attempt1, attempt2, attempt3, attempt4, attempt5 in-tree:
-each attemptN/claim.json file carries that attempt's token and is committed AFTER
-that lease was already dead — with one documented exception: attempt5/claim.json
-was committed in 6923ac1 while its lease was still live (disclosed in the round-3
-remediation; dead since submit). attempt6/claim.json was committed live in df8f954
-(N7 violation) and is REMOVED from the tree in this commit; the attempt-6 and
-current-attempt tokens are published by the mirror commit after submit. All
-tokens published so far are dead (auditor-verified replay rejection: "no live
-lease owned by this worker"). The dispatcher journal shows no submit of this
-task other than the executor's own attempts.
+while a lease is live. The timing table above is the authoritative publication
+history, computed at build time: pre-submit (token-live) publications of claim.json:
+attempt 5, attempt 6; post-nullification commits: attempt 1, attempt 2, attempt 3, attempt 4; never committed
+before submit: attempt 7, attempt 8 (published by the mirror commit only, per the
+N5/N7 process). All tokens published so far are dead (auditor-verified replay
+rejection: "no live lease owned by this worker"). The dispatcher journal shows no
+submit of this task other than the executor's own attempts.
 
 ## Evidence files (actual paths in this PR)
 - attempt1/: claim.json, patch.diff, patch.sha256, diff-stat.txt,
@@ -84,10 +109,9 @@ task other than the executor's own attempts.
 - attempt4/: claim.json (withdrawn submission; no content change)
 - attempt5/: claim.json (withdrawn submission; no content change)
 - mirror-commit-pending files (the ONLY tree paths referenced by this REPORT that
-  do not exist in the verified head): submission.json, dispatcher-submitted.sqlite3
-  (both at the cycle root; fresh, with the current attempt events), and
-  attempt6/claim.json plus attempt7/claim.json (removed from
-  tree / never committed, per the N5/N7 process: published only after submit)
+  do not exist in the verified head): submission.json (cycle root), dispatcher-submitted.sqlite3 (cycle root), attempt7/claim.json, attempt8/claim.json
+  (removed from tree / never committed, per the N5/N7 process: published only
+  after submit)
 - REPORT.md (this file)
 
 ## Verification round 3 findings (independent auditor, agent-50f0f5fa) — remediated here
