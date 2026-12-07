@@ -5,6 +5,32 @@
   "initiative_status": "NOT_DONE",
   "tasks": [
     {
+      "id": "RT-01",
+      "priority": "P0",
+      "stream": "B",
+      "title": "Prove dispatcher-backed worker evidence lifecycle",
+      "repo": "polimat-hub",
+      "depends_on": [],
+      "status": "READY",
+      "deliverable": "Worker-generated PR plus dispatcher submission and independent verifier receipt",
+      "acceptance": [
+        "Worker claims this task through dispatcher with a live lease",
+        "Worker submits evidence against the claim token",
+        "Independent workflow re-runs required tests on the exact PR head",
+        "Independent verifier records PASS or BLOCKED; only PASS can transition dispatcher state to DONE",
+        "PR and evidence artifact references are retained"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "dispatcher claim and submission records",
+        "worker workflow run",
+        "independent verifier workflow run",
+        "verifier receipt"
+      ],
+      "human_gate": false,
+      "notes": "Bootstrap integration task. It does not declare the runtime operational; it exists to exercise the real worker-to-dispatcher lifecycle."
+    },
+    {
       "id": "INV-01",
       "priority": "P0",
       "stream": "A",
@@ -72,7 +98,7 @@
       "depends_on": [
         "INV-01"
       ],
-      "status": "READY",
+      "status": "BLOCKED",
       "deliverable": "Task-specific evidence bundle and PR/issue",
       "acceptance": [
         "Scope and dependencies verified",
@@ -86,7 +112,8 @@
         "artifact references",
         "independent auditor verdict"
       ],
-      "human_gate": false
+      "human_gate": false,
+      "notes": "Blocked until INV-01 receives independent verification and transitions to DONE; manifest dependency gate is authoritative."
     },
     {
       "id": "AUD-02",
