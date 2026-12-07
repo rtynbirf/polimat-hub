@@ -11,7 +11,7 @@
       "title": "Live inventory and HEAD SHA",
       "repo": "polimat-hub",
       "depends_on": [],
-      "status": "READY",
+      "status": "SUBMITTED",
       "deliverable": "Task-specific evidence bundle and PR/issue",
       "acceptance": [
         "Scope and dependencies verified",
@@ -25,7 +25,18 @@
         "artifact references",
         "independent auditor verdict"
       ],
-      "human_gate": false
+      "human_gate": false,
+      "evidence_refs": [
+        "execution/master-118/audit/inventory-2026-12-07.json",
+        "execution/master-118/audit/inventory-shard-01.json",
+        "execution/master-118/audit/inventory-shard-02.json",
+        "execution/master-118/audit/inventory-shard-03.json",
+        "execution/master-118/audit/inventory-shard-04.json",
+        "execution/master-118/audit/inventory-shard-05.json",
+        "execution/master-118/audit/inventory-shard-06.json",
+        "execution/master-118/audit/inventory-shard-07.json"
+      ],
+      "notes": "91/91 HEAD SHAs captured; independent audit pending. Do not mark DONE until auditor verifies the snapshot and completeness."
     },
     {
       "id": "INV-02",
