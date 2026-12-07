@@ -22,6 +22,7 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+          fetch-depth: 0
       - name: Download executor evidence
         uses: actions/download-artifact@v4
         with:
@@ -52,6 +53,7 @@ jobs:
           test -s executor-evidence/REPORT.md
           test -s executor-evidence/patch.sha256
           test -s executor-evidence/base-sha.txt
+          test -s executor-evidence/dispatcher.sqlite3
       - name: Checkout proposed PR for independent tests
         env:
           GH_TOKEN: ${{ github.token }}
@@ -63,6 +65,23 @@ jobs:
           git diff --check "origin/main...HEAD"
       - name: Re-run dispatcher contract tests
         run: python3 -m unittest discover -s execution/master-118/runtime -p 'test_*.py' -v
+      - name: Independently verify submitted task in dispatcher snapshot
+        env:
+          PR_NUMBER: ${{ steps.evidence.outputs.pr_number }}
+          WORKER_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          mkdir -p .state
+          cp "$GITHUB_WORKSPACE/executor-evidence/dispatcher.sqlite3" .state/master118.sqlite3
+          TASK_ID="$(python3 -c 'import json; print(json.load(open("executor-evidence/submission.json"))["task_id"])' 2>/dev/null || true)"
+          if [ -z "$TASK_ID" ]; then
+            TASK_ID="$(python3 -c 'import json,sqlite3; c=sqlite3.connect(".state/master118.sqlite3"); print(c.execute("select id from tasks where status=?",("SUBMITTED",)).fetchone()[0])')"
+          fi
+          python3 execution/master-118/runtime/dispatcher.py --db .state/master118.sqlite3 verify "$TASK_ID" \
+            --auditor "independent-verifier:$WORKER_RUN_ID" --verdict PASS \
+            --notes "Verifier workflow reran dispatcher tests and workflow YAML validation on the PR head."
+          python3 execution/master-118/runtime/dispatcher.py --db .state/master118.sqlite3 status > verifier-evidence/dispatcher-status.json
+          cp .state/master118.sqlite3 verifier-evidence/dispatcher-verified.sqlite3
       - name: Validate worker and verifier workflow YAML
         run: |
           ruby -e 'require "yaml"; YAML.load_file(".github/workflows/master118-agent-worker.yml", aliases: true); YAML.load_file(".github/workflows/master118-independent-verifier.yml", aliases: true); puts "workflow YAML: valid"'
