@@ -22,6 +22,11 @@ This worker is manually dispatched by an authorized maintainer. Every run receiv
 ## Required repository configuration
 The GitHub Copilot CLI must be available to the repository's authorized Actions identity. If the CLI prompts for interactive authentication or the organization blocks it, the run must fail closed. Do not add a PAT or broad personal token as a workaround.
 
+## Independent verification model
+- Proposed (untrusted) code is never executed in a privileged workflow. PR-head tests run exclusively in pull_request-triggered CI, GitHub's native sandbox for untrusted code.
+- The independent verifier runs only on the trusted default branch: it validates the evidence bundle as data (JSON schema, digests), re-checks PR identity via API against the pinned head SHA, waits for the pinned head's check-runs, and records the verdict in the dispatcher snapshot. It never checks out or executes the task PR head.
+- The evidence bundle includes `patch.diff` and `patch.sha256`; the verifier recomputes the digest before trusting the submission.
+
 ## Acceptance
 A task is not DONE when the worker opens a PR. It remains SUBMITTED until an independent reviewer verifies the exact base SHA, patch digest, test results, and PR head SHA, then records PASS/FAIL/BLOCKED.
 

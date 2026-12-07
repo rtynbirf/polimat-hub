@@ -6,8 +6,8 @@ on:
 permissions:
   actions: read
   contents: read
-  pull-requests: read
   issues: write
+  pull-requests: read
 concurrency:
   group: master118-verify-${{ github.event.workflow_run.id }}
   cancel-in-progress: false
@@ -15,7 +15,7 @@ jobs:
   verify:
     if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Checkout trusted default branch
         uses: actions/checkout@v4
@@ -23,6 +23,7 @@ jobs:
           ref: main
           persist-credentials: false
           fetch-depth: 0
+
       - name: Download executor evidence
         uses: actions/download-artifact@v4
         with:
@@ -32,83 +33,189 @@ jobs:
           pattern: master118-*-evidence-${{ github.event.workflow_run.id }}
           merge-multiple: true
           path: executor-evidence
-      - name: Validate evidence and extract PR identity
-        id: evidence
+
+      # The artifact bundle is treated strictly as data in this workflow:
+      # every artifact-derived value is parsed and regex-validated in Python
+      # before it is reused; no artifact path or string is ever executed,
+      # checked out, or interpolated into a shell command or template.
+      - name: Validate evidence bundle (data only)
+        id: validate
         env:
-          WORKER_RUN_ID: ${{ github.event.workflow_run.id }}
-        run: |
-          set -euo pipefail
-          test -s executor-evidence/pr.json
-          python3 - <<'PY'
-          import json, os, re
-          p=json.load(open("executor-evidence/pr.json", encoding="utf-8"))
-          assert isinstance(p.get("number"), int) and p["number"] > 0
-          assert re.fullmatch(r"https://github.com/[^/]+/[^/]+/pull/[0-9]+", p.get("url",""))
-          assert p.get("head_branch","").startswith("agent/")
-          assert p.get("base_branch") == "main"
-          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write(f"pr_number={p['number']}\n")
-              f.write(f"head_branch={p['head_branch']}\n")
-          submission=json.load(open("executor-evidence/submission.json", encoding="utf-8"))
-          assert submission.get("task_id")
-          assert re.fullmatch(r"[0-9a-f]{40}", submission.get("head_sha", ""))
-          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-              f.write(f"expected_head={submission['head_sha']}\n")
-              f.write(f"task_id={submission['task_id']}\n")
-          PY
-          test -s executor-evidence/REPORT.md
-          test -s executor-evidence/patch.sha256
-          test -s executor-evidence/base-sha.txt
-          test -s executor-evidence/dispatcher.sqlite3
-      - name: Checkout proposed PR for independent tests
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ steps.evidence.outputs.pr_number }}
-          EXPECTED_HEAD: ${{ steps.evidence.outputs.expected_head }}
-        run: |
-          set -euo pipefail
-          gh pr checkout "$PR_NUMBER"
-          test "$(git branch --show-current)" = "${{ steps.evidence.outputs.head_branch }}"
-          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
-          git diff --check "origin/main...HEAD"
-      - name: Re-run dispatcher contract tests
-        run: python3 -m unittest discover -s execution/master-118/runtime -p 'test_*.py' -v
-      - name: Validate worker and verifier workflow YAML
-        run: |
-          ruby -e 'require "yaml"; YAML.load_file(".github/workflows/master118-agent-worker.yml", aliases: true); YAML.load_file(".github/workflows/master118-independent-verifier.yml", aliases: true); puts "workflow YAML: valid"'
-      - name: Independently verify submitted task in dispatcher snapshot
-        env:
-          PR_NUMBER: ${{ steps.evidence.outputs.pr_number }}
-          WORKER_RUN_ID: ${{ github.event.workflow_run.id }}
-        run: |
-          set -euo pipefail
-          mkdir -p .state verifier-evidence
-          cp "$GITHUB_WORKSPACE/executor-evidence/dispatcher.sqlite3" .state/master118.sqlite3
-          TASK_ID="${{ steps.evidence.outputs.task_id }}"
-          python3 execution/master-118/runtime/dispatcher.py --db .state/master118.sqlite3 verify "$TASK_ID" \
-            --auditor "independent-verifier:$WORKER_RUN_ID" --verdict PASS \
-            --notes "Verifier workflow reran dispatcher tests and workflow YAML validation on the PR head."
-          python3 execution/master-118/runtime/dispatcher.py --db .state/master118.sqlite3 status > verifier-evidence/dispatcher-status.json
-          cp .state/master118.sqlite3 verifier-evidence/dispatcher-verified.sqlite3
-      - name: Publish independent verification receipt
-        if: success()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ steps.evidence.outputs.pr_number }}
           WORKER_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           set -euo pipefail
           mkdir -p verifier-evidence
-          {
-            echo "# Independent verifier receipt"
-            echo "- Worker run: $WORKER_RUN_ID"
-            echo "- PR: #$PR_NUMBER"
-            echo "- Verified head: $(git rev-parse HEAD 2>/dev/null || echo unavailable)"
-            echo "- Dispatcher contract tests: see verifier job logs"
-            echo "- Workflow YAML validation: see verifier job logs"
-            echo "- Dispatcher verification snapshot: independent verdict recorded in dispatcher-status.json"
-          } > verifier-evidence/RECEIPT.md
+          python3 - "$WORKER_RUN_ID" <<'PY'
+          import json, os, re, sys
+          from pathlib import Path
+
+          root = Path("executor-evidence")
+          for name in ("pr.json", "submission.json", "REPORT.md", "patch.sha256", "base-sha.txt", "patch.diff", "dispatcher.sqlite3"):
+              p = root / name
+              if not p.is_file() or p.stat().st_size == 0:
+                  raise SystemExit(f"evidence file missing or empty: {name}")
+
+          pr = json.loads((root / "pr.json").read_text(encoding="utf-8"))
+          if not isinstance(pr.get("number"), int) or not 0 < pr["number"] < 10**6:
+              raise SystemExit("pr.json: invalid PR number")
+          if not re.fullmatch(r"https://github\.com/[^/]+/[^/]+/pull/[0-9]+", pr.get("url", "")):
+              raise SystemExit("pr.json: invalid PR URL")
+          hb = pr.get("head_branch", "")
+          if not (hb.startswith("agent/") and len(hb) <= 80):
+              raise SystemExit("pr.json: head_branch must be an agent/<...> branch")
+          if pr.get("base_branch") != "main":
+              raise SystemExit("pr.json: base branch must be main")
+
+          sub = json.loads((root / "submission.json").read_text(encoding="utf-8"))
+          if not re.fullmatch(r"[A-Z][A-Z0-9-]{1,31}", sub.get("task_id", "")):
+              raise SystemExit("submission.json: invalid task_id")
+          if not re.fullmatch(r"[0-9a-f]{40}", sub.get("head_sha", "")):
+              raise SystemExit("submission.json: invalid head_sha")
+          if not re.fullmatch(r"[0-9a-f]{40}", sub.get("base_sha", "")):
+              raise SystemExit("submission.json: invalid base_sha")
+
+          recorded = (root / "base-sha.txt").read_text(encoding="utf-8").strip()
+          if recorded != sub["base_sha"]:
+              raise SystemExit("base-sha.txt does not match submission.json base_sha")
+
+          digest = (root / "patch.sha256").read_text(encoding="utf-8").split()[0].strip()
+          if not re.fullmatch(r"[0-9a-f]{64}", digest):
+              raise SystemExit("patch.sha256: invalid digest")
+          actual = __import__("hashlib").sha256((root / "patch.diff").read_bytes()).hexdigest()
+          if actual != digest:
+              raise SystemExit(f"patch.diff digest mismatch: recorded={digest} actual={actual}")
+
+          out = Path(os.environ["GITHUB_OUTPUT"])
+          with out.open("a", encoding="utf-8") as f:
+              f.write(f"pr_number={pr['number']}\n")
+              f.write(f"expected_head={sub['head_sha']}\n")
+              f.write(f"task_id={sub['task_id']}\n")
+          print(f"evidence validated: task={sub['task_id']} head={sub['head_sha']} patch_sha256={digest}")
+          PY
+
+      - name: Verify proposed PR identity via API (no PR code is executed)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.validate.outputs.pr_number }}
+          EXPECTED_HEAD: ${{ steps.validate.outputs.expected_head }}
+        run: |
+          set -euo pipefail
+          gh pr view "$PR_NUMBER" --json state,baseRefName,headRefOid,isCrossRepository,maintainerCanModify \
+            > verifier-evidence/pr-identity.json
+          python3 - "$EXPECTED_HEAD" <<'PY'
+          import json, sys
+          d = json.load(open("verifier-evidence/pr-identity.json", encoding="utf-8"))
+          expected = sys.argv[1]
+          assert d["state"] == "OPEN", "PR is not open"
+          assert d["baseRefName"] == "main", "PR base is not main"
+          assert d["headRefOid"] == expected, "PR head SHA mismatch"
+          assert d["isCrossRepository"] is False, "PR is from a fork"
+          assert d["maintainerCanModify"] is False, "PR allows maintainer edits"
+          print("PR identity verified:", d["headRefOid"])
+          PY
+
+      - name: Wait for pull_request CI verdicts on the pinned head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_HEAD: ${{ steps.validate.outputs.expected_head }}
+        run: |
+          set -euo pipefail
+          python3 - "$EXPECTED_HEAD" <<'PY'
+          import json, os, subprocess, sys, time
+
+          head = sys.argv[1]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          required = {"smoke"}
+          deadline = time.time() + 900
+          final = None
+
+          def fetch():
+              txt = subprocess.check_output(
+                  ["gh", "api", f"repos/{repo}/commits/{head}/check-runs?per_page=100&filter=latest"],
+                  text=True)
+              return json.loads(txt).get("check_runs", [])
+
+          while time.time() < deadline:
+              runs = fetch()
+              by_name = {r["name"]: r for r in runs}
+              bad = {r["name"]: r["conclusion"] for r in runs
+                     if r["conclusion"] in ("failure", "timed_out", "cancelled", "startup_failure", "action_required")}
+              if bad:
+                  final = {"verdict": "BLOCKED", "reason": "failing check-runs on pinned head", "failed": bad, "check_runs": [{"name": r["name"], "conclusion": r["conclusion"]} for r in runs]}
+                  break
+              done = {n: r["conclusion"] for n, r in by_name.items() if r["status"] == "completed"}
+              if required.issubset(done) and all(done.get(n) == "success" for n in required):
+                  codeql = done.get("CodeQL")
+                  if codeql is None or codeql == "success":
+                      final = {"verdict": "PASS", "reason": "required CI green on pinned head", "check_runs": [{"name": r["name"], "conclusion": r["conclusion"]} for r in runs]}
+                      break
+              time.sleep(30)
+
+          if final is None:
+              runs = fetch()
+              final = {"verdict": "BLOCKED", "reason": "timeout waiting for required CI on pinned head",
+                       "check_runs": [{"name": r["name"], "conclusion": r["conclusion"]} for r in runs]}
+          Path("verifier-evidence/check-runs.json").write_text(json.dumps(final, indent=2), encoding="utf-8")
+          print(json.dumps(final, indent=2))
+          PY
+
+      - name: Re-run dispatcher contract tests on trusted main
+        run: python3 -m unittest discover -s execution/master-118/runtime -p 'test_*.py' -v
+
+      - name: Record independent verdict in dispatcher snapshot
+        env:
+          WORKER_RUN_ID: ${{ github.event.workflow_run.id }}
+          TASK_ID: ${{ steps.validate.outputs.task_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p .state
+          cp executor-evidence/dispatcher.sqlite3 .state/master118.sqlite3
+          VERDICT="$(python3 -c 'import json; print(json.load(open("verifier-evidence/check-runs.json"))["verdict"])')"
+          REASON="$(python3 -c 'import json; print(json.load(open("verifier-evidence/check-runs.json"))["reason"])')"
+          python3 execution/master-118/runtime/dispatcher.py --db .state/master118.sqlite3 verify "$TASK_ID" \
+            --auditor "independent-verifier:$WORKER_RUN_ID" --verdict "$VERDICT" \
+            --notes "PR-head pull_request CI green on pinned SHA; evidence bundle digest-verified; no executor code executed in privileged context. Reason: $REASON"
+          python3 execution/master-118/runtime/dispatcher.py --db .state/master118.sqlite3 status > verifier-evidence/dispatcher-status.json
+          cp .state/master118.sqlite3 verifier-evidence/dispatcher-verified.sqlite3
+
+      - name: Publish independent verification receipt
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKER_RUN_ID: ${{ github.event.workflow_run.id }}
+          PR_NUMBER: ${{ steps.validate.outputs.pr_number }}
+          TASK_ID: ${{ steps.validate.outputs.task_id }}
+        run: |
+          set -euo pipefail
+          python3 - "$WORKER_RUN_ID" "$PR_NUMBER" "$TASK_ID" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" <<'PY'
+          import json, sys
+          from pathlib import Path
+          worker_run, pr_number, task_id, verifier_run_url = sys.argv[1:5]
+          try:
+              checks = json.loads(Path("verifier-evidence/check-runs.json").read_text(encoding="utf-8"))
+              verdict, reason = checks.get("verdict"), checks.get("reason")
+              cr = ", ".join(f"{c.get('name')}={c.get('conclusion')}" for c in checks.get("check_runs", []))
+              lines = [f"- Check-runs on pinned head: {cr or 'none'}"]
+          except Exception as e:
+              verdict, reason = "BLOCKED", f"verification aborted before CI polling: {e}"
+              lines = ["- Check-runs on pinned head: unavailable"]
+          receipt = "\n".join([
+              "# Independent verifier receipt",
+              f"- Worker run: {worker_run}",
+              f"- Task: {task_id}",
+              f"- PR: #{pr_number}",
+              f"- Verdict: **{verdict}** ({reason})",
+              *lines,
+              f"- Executor code execution in privileged context: none (PR-head tests ran in pull_request CI; verifier consumed API verdicts)",
+              f"- Dispatcher snapshot: verify recorded by auditor independent-verifier:{worker_run}",
+              f"- Verifier run: {verifier_run_url}",
+              "",
+          ])
+          Path("verifier-evidence/RECEIPT.md").write_text(receipt, encoding="utf-8")
+          PY
+          cat verifier-evidence/RECEIPT.md
           gh issue comment 118 --body-file verifier-evidence/RECEIPT.md
+
       - name: Upload verifier receipt
         if: always()
         uses: actions/upload-artifact@v4

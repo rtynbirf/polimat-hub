@@ -2,6 +2,7 @@ name: СМОУК-СТРАЖ
 # К6/В6: тело без тестов (замер 2026-12-05) → минимальный CI-страж · REVE=РЕВО
 on:
   push:
+  pull_request:
   workflow_dispatch:
   schedule:
     - cron: "50 5 * * *"
