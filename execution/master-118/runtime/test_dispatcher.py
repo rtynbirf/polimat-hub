@@ -15,11 +15,12 @@ class RuntimeTests(unittest.TestCase):
  def test_claim_is_exclusive_and_dependency_gated(self):
   a=self.d.claim("agent-a",30); self.assertEqual(a["task_id"],"A")
   self.assertIsNone(self.d.claim("agent-b",30))
-  with self.assertRaises(RuntimeErrorBase): self.d.submit("A","agent-b",{"base_sha":"x","test_results":[]})
+  with self.assertRaises(RuntimeErrorBase): self.d.submit("A","agent-b","wrong",{"base_sha":"x","test_results":["pass"]})
  def test_submit_requires_evidence_and_independent_verification(self):
-  self.d.claim("agent-a",30)
-  with self.assertRaises(RuntimeErrorBase): self.d.submit("A","agent-a",{})
-  self.d.submit("A","agent-a",{"base_sha":"abc","test_results":["unit:pass"]})
+  claim=self.d.claim("agent-a",30)
+  with self.assertRaises(RuntimeErrorBase): self.d.submit("A","agent-a","wrong",{"base_sha":"abc","test_results":["unit:pass"]})
+  with self.assertRaises(RuntimeErrorBase): self.d.submit("A","agent-a",claim["claim_token"],{})
+  self.d.submit("A","agent-a",claim["claim_token"],{"base_sha":"abc","test_results":["unit:pass"]})
   with self.assertRaises(RuntimeErrorBase): self.d.verify("A","agent-a","PASS","")
   self.assertEqual(self.d.verify("A","auditor","PASS","checked")["status"],"DONE")
   self.assertEqual(self.d.claim("agent-b",30)["task_id"],"B")
@@ -29,7 +30,8 @@ class RuntimeTests(unittest.TestCase):
   self.assertEqual(self.d.recover(),["A"])
   self.assertEqual(self.d.status()[0]["status"],"READY")
  def test_heartbeat_requires_owner(self):
-  self.d.claim("agent-a",30)
-  with self.assertRaises(RuntimeErrorBase): self.d.heartbeat("A","agent-b",30)
-  self.assertIn("lease_until",self.d.heartbeat("A","agent-a",30))
+  claim=self.d.claim("agent-a",30)
+  with self.assertRaises(RuntimeErrorBase): self.d.heartbeat("A","agent-b","wrong",30)
+  with self.assertRaises(RuntimeErrorBase): self.d.heartbeat("A","agent-a","wrong",30)
+  self.assertIn("lease_until",self.d.heartbeat("A","agent-a",claim["claim_token"],30))
 if __name__=="__main__": unittest.main()
