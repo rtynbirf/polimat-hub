@@ -73,6 +73,9 @@ jobs:
           git diff --check "origin/main...HEAD"
       - name: Re-run dispatcher contract tests
         run: python3 -m unittest discover -s execution/master-118/runtime -p 'test_*.py' -v
+      - name: Validate worker and verifier workflow YAML
+        run: |
+          ruby -e 'require "yaml"; YAML.load_file(".github/workflows/master118-agent-worker.yml", aliases: true); YAML.load_file(".github/workflows/master118-independent-verifier.yml", aliases: true); puts "workflow YAML: valid"'
       - name: Independently verify submitted task in dispatcher snapshot
         env:
           PR_NUMBER: ${{ steps.evidence.outputs.pr_number }}
@@ -87,11 +90,8 @@ jobs:
             --notes "Verifier workflow reran dispatcher tests and workflow YAML validation on the PR head."
           python3 execution/master-118/runtime/dispatcher.py --db .state/master118.sqlite3 status > verifier-evidence/dispatcher-status.json
           cp .state/master118.sqlite3 verifier-evidence/dispatcher-verified.sqlite3
-      - name: Validate worker and verifier workflow YAML
-        run: |
-          ruby -e 'require "yaml"; YAML.load_file(".github/workflows/master118-agent-worker.yml", aliases: true); YAML.load_file(".github/workflows/master118-independent-verifier.yml", aliases: true); puts "workflow YAML: valid"'
       - name: Publish independent verification receipt
-        if: always()
+        if: success()
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ steps.evidence.outputs.pr_number }}
