@@ -1,0 +1,614 @@
+{
+  "schema_version": "1.0",
+  "master_issue": "https://github.com/rtynbirf/polimat-hub/issues/118",
+  "package_status": "READY_FOR_EXECUTION",
+  "initiative_status": "NOT_DONE",
+  "tasks": [
+    {
+      "id": "INV-01",
+      "priority": "P0",
+      "stream": "A",
+      "title": "Live inventory and HEAD SHA",
+      "repo": "polimat-hub",
+      "depends_on": [],
+      "status": "READY",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "INV-02",
+      "priority": "P1",
+      "stream": "A",
+      "title": "Reconcile inventory, index, matrix and karta",
+      "repo": "polimat-hub",
+      "depends_on": [
+        "INV-01"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "AUD-01",
+      "priority": "P1",
+      "stream": "A",
+      "title": "Audit all discovered repositories",
+      "repo": "polimat-hub",
+      "depends_on": [
+        "INV-01"
+      ],
+      "status": "READY",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "AUD-02",
+      "priority": "P1",
+      "stream": "A",
+      "title": "Prioritize findings and assign owners",
+      "repo": "polimat-hub",
+      "depends_on": [
+        "AUD-01"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": true
+    },
+    {
+      "id": "INT-01",
+      "priority": "P1",
+      "stream": "F",
+      "title": "Evidence-backed typed contract graph",
+      "repo": "polimat-hub",
+      "depends_on": [
+        "AUD-01"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "INT-02",
+      "priority": "P1",
+      "stream": "F",
+      "title": "Boundary reviews and consumer compatibility",
+      "repo": "polimat-hub",
+      "depends_on": [
+        "INT-01"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "AGT-01",
+      "priority": "P1",
+      "stream": "B",
+      "title": "Map real agent runtime and safety controls",
+      "repo": "polymat-hive",
+      "depends_on": [
+        "INV-01"
+      ],
+      "status": "READY",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "AGT-02",
+      "priority": "P1",
+      "stream": "B",
+      "title": "Prove safe end-to-end agent execution",
+      "repo": "polymat-hive",
+      "depends_on": [
+        "AGT-01"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "AGT-03",
+      "priority": "P1",
+      "stream": "B",
+      "title": "Close FSM retry, timeout, lease and recovery gaps",
+      "repo": "polymat-hive",
+      "depends_on": [
+        "AGT-02"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "SEM-01",
+      "priority": "P1",
+      "stream": "C",
+      "title": "Map Semantic Core components and gaps",
+      "repo": "polymath-multiagent",
+      "depends_on": [
+        "AUD-01"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "SEM-02",
+      "priority": "P1",
+      "stream": "C",
+      "title": "Align versioned semantic IO contract",
+      "repo": "polymath-multiagent",
+      "depends_on": [
+        "SEM-01"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": true
+    },
+    {
+      "id": "SEM-03",
+      "priority": "P1",
+      "stream": "C",
+      "title": "Build golden, adversarial and mutation corpus",
+      "repo": "polymath-multiagent",
+      "depends_on": [
+        "SEM-02"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": true
+    },
+    {
+      "id": "SEM-04",
+      "priority": "P1",
+      "stream": "C",
+      "title": "Integrate Semantic Core end-to-end with Singulyar",
+      "repo": "singulyar",
+      "depends_on": [
+        "SEM-03",
+        "INT-01"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "SIN-01",
+      "priority": "P1",
+      "stream": "D",
+      "title": "Recheck Singulyar live state, PRs and deployment",
+      "repo": "singulyar",
+      "depends_on": [
+        "INV-01"
+      ],
+      "status": "READY",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "SIN-02",
+      "priority": "P1",
+      "stream": "D",
+      "title": "Resolve existing Singulyar blockers",
+      "repo": "singulyar",
+      "depends_on": [
+        "SIN-01"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "SIN-03",
+      "priority": "P1",
+      "stream": "D",
+      "title": "Run responsive, accessibility, offline and browser E2E",
+      "repo": "singulyar",
+      "depends_on": [
+        "SIN-02",
+        "SEM-04"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "SIN-04",
+      "priority": "P1",
+      "stream": "D",
+      "title": "Verify production and real devices",
+      "repo": "singulyar",
+      "depends_on": [
+        "SIN-03"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": true
+    },
+    {
+      "id": "LAW-01",
+      "priority": "P1",
+      "stream": "E",
+      "title": "Resolve completion-law source PRs and policy",
+      "repo": ".github",
+      "depends_on": [
+        "INV-01"
+      ],
+      "status": "READY",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": true
+    },
+    {
+      "id": "LAW-02",
+      "priority": "P1",
+      "stream": "E",
+      "title": "Pilot and rollout completion law",
+      "repo": "polimat-hub",
+      "depends_on": [
+        "LAW-01",
+        "AUD-01"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "LAW-03",
+      "priority": "P1",
+      "stream": "E",
+      "title": "Publish coverage and drift gate",
+      "repo": ".github",
+      "depends_on": [
+        "LAW-02"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "MAP-01",
+      "priority": "P1",
+      "stream": "G",
+      "title": "Regenerate karta from current SSOT",
+      "repo": "karta",
+      "depends_on": [
+        "INV-02"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "MAP-02",
+      "priority": "P2",
+      "stream": "G",
+      "title": "Add karta stale detection and scheduled refresh",
+      "repo": "karta",
+      "depends_on": [
+        "MAP-01"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "SYS-01",
+      "priority": "P1",
+      "stream": "H",
+      "title": "Independent red-team audit of final evidence",
+      "repo": "polimat-hub",
+      "depends_on": [
+        "AGT-03",
+        "SEM-04",
+        "SIN-04",
+        "LAW-03",
+        "MAP-02",
+        "INT-02"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "SYS-02",
+      "priority": "P1",
+      "stream": "H",
+      "title": "Publish closure dossier and request human sign-off",
+      "repo": "polimat-hub",
+      "depends_on": [
+        "SYS-01"
+      ],
+      "status": "BLOCKED",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": true
+    }
+  ]
+}
