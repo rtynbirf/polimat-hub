@@ -46,13 +46,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .agent-evidence
-          cat > .agent-evidence/task.md <<'EOF'
-          # Agent task
-          ID: ${TASK_ID}
-          Base branch: ${TARGET_BRANCH}
-
-          ${TASK_DESCRIPTION}
-          EOF
+          printf '# Agent task\\nID: %s\\nBase branch: %s\\n\\n%s\\n' "$TASK_ID" "$TARGET_BRANCH" "$TASK_DESCRIPTION" > .agent-evidence/task.md
           git config user.name "polymat-agent-worker"
           git config user.email "polymat-agent-worker@users.noreply.github.com"
           echo "TASK_BRANCH=agent/${TASK_ID}-${GITHUB_RUN_ID}" >> "$GITHUB_ENV"
@@ -64,21 +58,16 @@ jobs:
           TARGET_BRANCH: ${{ inputs.target_branch }}
         run: |
           set -euo pipefail
-          PROMPT="$(cat <<'EOF'
-          You are an implementation agent working in an ephemeral GitHub-hosted runner.
-          Implement ONLY the bounded task below in this checked-out repository.
-          Do not access other repositories, secrets, cloud metadata, or external credentials.
-          Do not modify CI permissions, workflows, branch protection, CODEOWNERS, or security policy.
-          Do not weaken, delete, or skip tests. Do not claim tests passed unless you ran them.
-          Keep changes minimal. Run the relevant tests and record exact commands/results.
-          If requirements are ambiguous, unsafe, or impossible, make no speculative changes and explain the blocker.
-          Task ID: ${TASK_ID}
-          Base: ${TARGET_BRANCH}
-          Task:
-          ${TASK_DESCRIPTION}
-          At completion, leave all intended source changes in the working tree; do not push or create a PR.
-          EOF
-          )"
+          PROMPT="$(printf '%s\\n' \
+            'You are an implementation agent working in an ephemeral GitHub-hosted runner.' \
+            'Implement ONLY the bounded task below in this checked-out repository.' \
+            'Do not access other repositories, secrets, cloud metadata, or external credentials.' \
+            'Do not modify CI permissions, workflows, branch protection, CODEOWNERS, or security policy.' \
+            'Do not weaken, delete, or skip tests. Do not claim tests passed unless you ran them.' \
+            'Keep changes minimal. Run relevant tests and record exact commands/results.' \
+            'If requirements are ambiguous, unsafe, or impossible, make no speculative changes and explain the blocker.' \
+            "Task ID: $TASK_ID" "Base: $TARGET_BRANCH" 'Task:' "$TASK_DESCRIPTION" \
+            'At completion, leave intended source changes in the working tree; do not push or create a PR.')"
           copilot -p "$PROMPT" --allow-all-tools
       - name: Validate diff and create evidence
         env:
