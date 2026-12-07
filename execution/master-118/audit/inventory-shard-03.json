@@ -1,0 +1,148 @@
+{
+  "observed_date": "2026-12-07",
+  "source": "GitHub App owner-affiliation listing + default-branch latest commit API",
+  "offset": 28,
+  "limit": 14,
+  "rows": [
+    {
+      "name": "hologram",
+      "full_name": "rtynbirf/hologram",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "6242ea10119e0e7fd6df251271d47cbc6edca8df",
+      "head_date": "2026-12-06T14:42:22Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "index",
+      "full_name": "rtynbirf/index",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "c10018ccc2661e689043cc3f65af8a8a7a7d7089",
+      "head_date": "2026-12-07T09:17:05Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "inv-automat",
+      "full_name": "rtynbirf/inv-automat",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "f5c507372067c2628fc5989dc758386c5b2caee9",
+      "head_date": "2026-12-06T14:44:32Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "invariant-manifest",
+      "full_name": "rtynbirf/invariant-manifest",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "ea8e31c7a1651029fc6a0499b1b469ad91e6dfc9",
+      "head_date": "2026-12-06T14:42:01Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "karaoke-dream",
+      "full_name": "rtynbirf/karaoke-dream",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "2e689cd7db85667478f8c3aa550bb9eb7dcfc5c5",
+      "head_date": "2026-12-06T14:36:44Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "karta",
+      "full_name": "rtynbirf/karta",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "08d65d34256bf3ffda9e6fc99961a348b7fb5793",
+      "head_date": "2026-12-07T09:17:09Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "kb",
+      "full_name": "rtynbirf/kb",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "02ef2ae1cf6fd0fe30b7fe11635ecf981f8bd3c9",
+      "head_date": "2026-12-06T19:41:58Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "khozyain",
+      "full_name": "rtynbirf/khozyain",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "5005aa7439f647efe25f689cc330ebe6f17eba4c",
+      "head_date": "2026-12-06T14:36:53Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "language-through-the-ages",
+      "full_name": "rtynbirf/language-through-the-ages",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "143982c847e8b90a0c16dce4f5ca7067108327b4",
+      "head_date": "2026-12-04T19:06:37Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "lean-canon",
+      "full_name": "rtynbirf/lean-canon",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "540bb1b89ad982bc7b9c0a5438aa7bb48c312670",
+      "head_date": "2026-12-06T14:39:03Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "lex-domus",
+      "full_name": "rtynbirf/lex-domus",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "81ac29d2eadd84f5af0e089ee771c6e54db52345",
+      "head_date": "2026-12-07T09:11:36Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "lex-naturae",
+      "full_name": "rtynbirf/lex-naturae",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "f58bb85b3be82ba1129c530addd12653a9e09f04",
+      "head_date": "2026-12-06T15:17:48Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "lfs-core",
+      "full_name": "rtynbirf/lfs-core",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "8b71275a1787dd1ee05de531e64af59fca9be930",
+      "head_date": "2026-12-06T14:44:40Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "linguistic-code",
+      "full_name": "rtynbirf/linguistic-code",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "453c6a2273f9ac2e52afd5f4ba6eb12611db13a0",
+      "head_date": "2026-12-04T19:24:01Z",
+      "head_status": "CAPTURED"
+    }
+  ]
+}
