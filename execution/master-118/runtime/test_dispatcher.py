@@ -16,6 +16,15 @@ class RuntimeTests(unittest.TestCase):
   a=self.d.claim("agent-a",30); self.assertEqual(a["task_id"],"A")
   self.assertIsNone(self.d.claim("agent-b",30))
   with self.assertRaises(RuntimeErrorBase): self.d.submit("A","agent-b","wrong",{"base_sha":"x","test_results":["pass"]})
+ def test_claim_specific_task_and_dependency_gate(self):
+  self.assertIsNone(self.d.claim("agent-a",30,"B"))
+  claim=self.d.claim("agent-a",30,"A")
+  self.assertEqual(claim["task_id"],"A")
+  self.d.submit("A","agent-a",claim["claim_token"],{"base_sha":"abc","test_results":["unit:pass"]})
+  self.d.verify("A","auditor","PASS","verified")
+  next_claim=self.d.claim("agent-b",30,"B")
+  self.assertEqual(next_claim["task_id"],"B")
+
  def test_submit_requires_evidence_and_independent_verification(self):
   claim=self.d.claim("agent-a",30)
   with self.assertRaises(RuntimeErrorBase): self.d.submit("A","agent-a","wrong",{"base_sha":"abc","test_results":["unit:pass"]})

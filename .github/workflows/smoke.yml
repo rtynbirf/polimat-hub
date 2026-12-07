@@ -2,6 +2,7 @@ name: СМОУК-СТРАЖ
 # К6/В6: тело без тестов (замер 2026-12-05) → минимальный CI-страж · REVE=РЕВО
 on:
   push:
+  pull_request:
   workflow_dispatch:
   schedule:
     - cron: "50 5 * * *"
@@ -16,3 +17,9 @@ jobs:
       - run: python3 tests/test_account_organism_gate.py
       - run: python3 tests/test_master118_fsm.py
       - run: python3 tools/master118_fsm.py
+      - name: Master118 runtime dispatcher tests
+        run: python3 -m unittest discover -s execution/master-118/runtime -p 'test_*.py' -v
+      - name: Validate master118 worker workflows
+        run: |
+          ruby -e 'require "yaml"; YAML.load_file(".github/workflows/master118-agent-worker.yml", aliases: true); YAML.load_file(".github/workflows/master118-independent-verifier.yml", aliases: true); puts "worker workflows: valid"'
+          python3 -m json.tool execution/master-118/tasks.json >/dev/null
