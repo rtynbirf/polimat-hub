@@ -1,0 +1,148 @@
+{
+  "observed_date": "2026-12-07",
+  "source": "GitHub App owner-affiliation listing + default-branch latest commit API",
+  "offset": 14,
+  "limit": 14,
+  "rows": [
+    {
+      "name": "domovoy-tweaker",
+      "full_name": "rtynbirf/domovoy-tweaker",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "db457d8bfa645b0659716923f6290c3197e22ada",
+      "head_date": "2026-12-06T14:43:23Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "door-zero",
+      "full_name": "rtynbirf/door-zero",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "d780246f96cb97357cc752431a69764230f25667",
+      "head_date": "2026-12-06T14:40:05Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "edinyy-svod",
+      "full_name": "rtynbirf/edinyy-svod",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "59790e3a0f371234fd1fe30c2406cab9dd725efa",
+      "head_date": "2026-12-06T14:43:24Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "ekonomika",
+      "full_name": "rtynbirf/ekonomika",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "55c8904194ad42dbe298ee7a7023de51584c91f7",
+      "head_date": "2026-12-06T14:54:47Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "ekspozicii",
+      "full_name": "rtynbirf/ekspozicii",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "7b2c70c880849d4e1946020e03bf6e0ec8138aee",
+      "head_date": "2026-12-06T14:42:45Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "factum",
+      "full_name": "rtynbirf/factum",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "d24dd518cb6a3a5f20c81463cefddbb53c50da22",
+      "head_date": "2026-12-07T10:09:18Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "fond-host",
+      "full_name": "rtynbirf/fond-host",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "9af863eb48201b0513ae8059e3429abc59174aaf",
+      "head_date": "2026-12-06T14:36:51Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "free-man",
+      "full_name": "rtynbirf/free-man",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "1bc639da3d8b0bbe29f04f298bfbe69399acc32f",
+      "head_date": "2026-12-06T14:38:46Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "genesis-v05",
+      "full_name": "rtynbirf/genesis-v05",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "722f7a11f81f93345aa9c6a943d1273a8421137e",
+      "head_date": "2026-12-07T09:11:41Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "github-doctrine",
+      "full_name": "rtynbirf/github-doctrine",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "2fa013ee59fcfadb4ca913786a9e693b94872fcb",
+      "head_date": "2026-12-06T14:40:16Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "github-runbook",
+      "full_name": "rtynbirf/github-runbook",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "29d4b7e8d5415cae18a848767e0d8e2710b8ade0",
+      "head_date": "2026-12-04T19:19:57Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "global-practice-atlas",
+      "full_name": "rtynbirf/global-practice-atlas",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "af69fdcdc410fbb592a52ee9e45c0e1f0779ee18",
+      "head_date": "2026-12-06T14:49:48Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "global-video-platforms-registry",
+      "full_name": "rtynbirf/global-video-platforms-registry",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "abf53aac4aeb0bac478667b19bde8e8de3ace062",
+      "head_date": "2026-12-04T19:23:50Z",
+      "head_status": "CAPTURED"
+    },
+    {
+      "name": "H-PE11-PHOENIX",
+      "full_name": "rtynbirf/H-PE11-PHOENIX",
+      "visibility": "public",
+      "archived": false,
+      "default_branch": "main",
+      "head_sha": "9488c8c0da5a1faf670847c203f0791cf966bb02",
+      "head_date": "2026-12-06T21:27:26Z",
+      "head_status": "CAPTURED"
+    }
+  ]
+}
