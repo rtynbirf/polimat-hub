@@ -4,6 +4,8 @@ on:
     paths:
       - 'execution/master-118/runtime/**'
       - '.github/workflows/master118-runtime.yml'
+      - '.github/workflows/master118-agent-worker.yml'
+      - 'execution/master-118/runtime/AGENT-WORKER-CONTRACT.md'
   push:
     branches: [main]
     paths:
@@ -25,6 +27,8 @@ jobs:
           python-version: '3.12'
       - name: Run dispatcher contract tests
         run: python -m unittest discover -s execution/master-118/runtime -p 'test_*.py' -v
+      - name: Validate worker workflow YAML
+        run: ruby -e 'require "yaml"; YAML.load_file(".github/workflows/master118-agent-worker.yml", aliases: true); puts "worker workflow YAML: valid"'
       - name: Validate task manifest and CLI
         run: |
           python -m json.tool execution/master-118/tasks.json >/dev/null
