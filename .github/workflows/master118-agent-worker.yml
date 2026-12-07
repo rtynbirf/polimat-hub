@@ -71,6 +71,11 @@ jobs:
               raise SystemExit(f"Task {task_id} dependencies are not DONE: {blocked}")
           print(f"Accepted manifest task {task_id}: {task['title']}")
           PY
+          mkdir -p .state .agent-evidence
+          python3 execution/master-118/runtime/dispatcher.py --db .state/master118.sqlite3 claim \
+            --worker "github-actions:${GITHUB_RUN_ID}" --task-id "$TASK_ID" --lease 2400 \
+            > .agent-evidence/claim.json
+          python3 -c 'import json; d=json.load(open(".agent-evidence/claim.json")); assert d and d.get("task_id") == __import__("os").environ["TASK_ID"]; print("dispatcher claim acquired")'
       - name: Prepare isolated workspace and task brief
         env:
           TASK_ID: ${{ github.event.inputs.task_id || 'AUD-01' }}
