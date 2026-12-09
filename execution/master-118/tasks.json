@@ -81,7 +81,7 @@
       "title": "Live inventory and HEAD SHA",
       "repo": "polimat-hub",
       "depends_on": [],
-      "status": "SUBMITTED",
+      "status": "DONE",
       "deliverable": "Task-specific evidence bundle and PR/issue",
       "acceptance": [
         "Scope and dependencies verified",
@@ -104,9 +104,16 @@
         "execution/master-118/audit/inventory-shard-04.json",
         "execution/master-118/audit/inventory-shard-05.json",
         "execution/master-118/audit/inventory-shard-06.json",
-        "execution/master-118/audit/inventory-shard-07.json"
+        "execution/master-118/audit/inventory-shard-07.json",
+        "execution/master-118/audit/inventory-verify-2026-12-09.py",
+        "execution/master-118/audit/inventory-verify-2026-12-09.json",
+        "execution/master-118/runtime/cycles/INV-01/REPORT.md",
+        "execution/master-118/runtime/cycles/INV-01/dispatcher-verified.sqlite3"
       ],
-      "notes": "91/91 HEAD SHAs captured; independent audit pending. Do not mark DONE until auditor verifies the snapshot and completeness."
+      "notes": "Verified DONE by independent auditor llm-auditor-003 (cycle 003, 2026-12-09): live PAT-channel audit PASS — 91/91 unique, missing=0 extra=0, flags equal, 0 fabricated SHAs (89 drifted proven in-history). Submission pre-dated the dispatcher; row reconstructed from manifest+evidence_refs, verify executed through real dispatcher code path.",
+      "verdict": "PASS",
+      "verified_by": "llm-auditor-003",
+      "verified_at": "2026-12-09"
     },
     {
       "id": "INV-02",
@@ -117,32 +124,7 @@
       "depends_on": [
         "INV-01"
       ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false
-    },
-    {
-      "id": "AUD-01",
-      "priority": "P1",
-      "stream": "A",
-      "title": "Audit all discovered repositories",
-      "repo": "polimat-hub",
-      "depends_on": [
-        "INV-01"
-      ],
-      "status": "BLOCKED",
+      "status": "READY",
       "deliverable": "Task-specific evidence bundle and PR/issue",
       "acceptance": [
         "Scope and dependencies verified",
@@ -157,7 +139,33 @@
         "independent auditor verdict"
       ],
       "human_gate": false,
-      "notes": "Blocked until INV-01 receives independent verification and transitions to DONE; manifest dependency gate is authoritative."
+      "notes": "Unlocked 2026-12-09: dependency INV-01 is DONE (independent verification PASS, cycle 003)."
+    },
+    {
+      "id": "AUD-01",
+      "priority": "P1",
+      "stream": "A",
+      "title": "Audit all discovered repositories",
+      "repo": "polimat-hub",
+      "depends_on": [
+        "INV-01"
+      ],
+      "status": "READY",
+      "deliverable": "Task-specific evidence bundle and PR/issue",
+      "acceptance": [
+        "Scope and dependencies verified",
+        "Acceptance checks pass on exact SHA",
+        "Independent verification recorded",
+        "Limitations and residual risks explicit"
+      ],
+      "evidence_required": [
+        "base/head SHA",
+        "test and workflow results",
+        "artifact references",
+        "independent auditor verdict"
+      ],
+      "human_gate": false,
+      "notes": "Unlocked 2026-12-09: dependency INV-01 is DONE (independent verification PASS, cycle 003)."
     },
     {
       "id": "AUD-02",

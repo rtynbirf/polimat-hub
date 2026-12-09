@@ -1,0 +1,587 @@
+{
+  "audit": "INV-01 independent verification (cycle 003)",
+  "date": "2026-12-09",
+  "snapshot_date": "2026-12-07",
+  "auditor": "llm-auditor-003",
+  "independent_channel": "PAT listing GET /user/repos?affiliation=owner (authenticated as rtynbirf); worker channel on 2026-12-07 was a GitHub App listing",
+  "snapshot_content_sha256": "e7cc824b98db026ad0b973bfe08ea214778870d6267942d93019336df6754e97",
+  "snapshot_checks": {
+    "shard_files": 7,
+    "rows_total": 91,
+    "unique_names": 91,
+    "duplicate_names": [],
+    "head_sha_format_violations": [],
+    "duplicate_head_shas": [],
+    "rows_not_captured": [],
+    "archived_set": [
+      "universal-agent"
+    ],
+    "private_set_in_snapshot": [],
+    "summary_counts": {
+      "discovered": 91,
+      "active": 90,
+      "archived": 1,
+      "public": 91,
+      "private": 0,
+      "head_sha_captured": 91,
+      "head_sha_unknown": 0,
+      "forks": 1
+    }
+  },
+  "snapshot_structure_ok": true,
+  "live_inventory": {
+    "authenticated_login": "rtynbirf",
+    "live_total": 91,
+    "missing_from_live": [],
+    "extra_vs_snapshot_total": 0,
+    "extra_public": [],
+    "extra_private_count": 0,
+    "extra_private_names_committed": false,
+    "flag_mismatches": [],
+    "fork_flag_mismatch": []
+  },
+  "head_sha": {
+    "identical_to_live": 2,
+    "drifted_since_snapshot": 89,
+    "fabricated_or_unverifiable": [],
+    "drift_expected_reason": "pentad ticks and wave commits pushed after 2026-12-07; drift proves the snapshot is time-anchored, not invented"
+  },
+  "verdict": "PASS",
+  "fail_reasons": [],
+  "drift_detail": [
+    {
+      "repo": ".github",
+      "snapshot_sha": "85957a7fa93f267cf904d4fa7a5187a107969e1d",
+      "live_sha": "ffc053e97b36938292e386f9e2f5efa8640d7aa9",
+      "snapshot_head_date": "2026-12-07T08:52:57Z"
+    },
+    {
+      "repo": "H-PE11-PHOENIX",
+      "snapshot_sha": "9488c8c0da5a1faf670847c203f0791cf966bb02",
+      "live_sha": "9abd4aee782836acfd75e122511e70410fa4856e",
+      "snapshot_head_date": "2026-12-06T21:27:26Z"
+    },
+    {
+      "repo": "POLYMATH-ATLAS-GESTALT-CANON",
+      "snapshot_sha": "bb85fc2f69100048a275e60426d9b4d2d769520f",
+      "live_sha": "1def92bed1a4cdfa881ab149afaf49fb614e939d",
+      "snapshot_head_date": "2026-12-06T18:30:53Z"
+    },
+    {
+      "repo": "agryp",
+      "snapshot_sha": "ae463428d5d4b8b66677a2987472e1bb23b6ae35",
+      "live_sha": "f9c8ff63ca5b0b643590a52c777ff11de382d6c0",
+      "snapshot_head_date": "2026-12-06T14:42:25Z"
+    },
+    {
+      "repo": "assembly-protocol",
+      "snapshot_sha": "bd15f70dec372aab50e10f928fd12a3beee3811e",
+      "live_sha": "4e1583cd482d70653dd55056f71fc8c791104321",
+      "snapshot_head_date": "2026-12-06T14:37:00Z"
+    },
+    {
+      "repo": "cell-rs",
+      "snapshot_sha": "ac0bcb689bac0d96ef7acdbe689662eb2f485b9b",
+      "live_sha": "bbba6612a6777a0ea8b0552ddad307761a079305",
+      "snapshot_head_date": "2026-12-06T14:41:09Z"
+    },
+    {
+      "repo": "cell-swarm",
+      "snapshot_sha": "4e569802f789f043719f861e9c31e347b7053d1c",
+      "live_sha": "eb694e848479448634e83e2cc3b2d50fef403d5a",
+      "snapshot_head_date": "2026-12-07T10:31:46Z"
+    },
+    {
+      "repo": "cell65-host",
+      "snapshot_sha": "cbb6ebf31d34122d44a8f5cdf479598db2a09f95",
+      "live_sha": "1fe1352bdffd22907709642cec24ef66865eba52",
+      "snapshot_head_date": "2026-12-06T14:43:32Z"
+    },
+    {
+      "repo": "code",
+      "snapshot_sha": "811d25e86378ce2cdf0d7b374bb160a397a371c1",
+      "live_sha": "45c570b78263845ae07746926578ed6daaa5c826",
+      "snapshot_head_date": "2026-12-06T14:43:28Z"
+    },
+    {
+      "repo": "combain-v2",
+      "snapshot_sha": "c0dccc25c04128c03ec162e5f9b5b645eae0ea48",
+      "live_sha": "1a5eb302a258905f88c68c4b48482b41f2b8453e",
+      "snapshot_head_date": "2026-12-06T14:42:12Z"
+    },
+    {
+      "repo": "commons",
+      "snapshot_sha": "668e20f3df71aac0b0f41ecb3d7c28528b662b75",
+      "live_sha": "6d604d70978cb2782f84a6f6f16e3b3cc7fad702",
+      "snapshot_head_date": "2026-12-04T19:10:59Z"
+    },
+    {
+      "repo": "dogovor",
+      "snapshot_sha": "d3a2571f3779243c3875d35f341b66116b5dab8f",
+      "live_sha": "6a25e5e2cb6b16c06087f8b6a0e2c04b404a3cbb",
+      "snapshot_head_date": "2026-12-06T15:10:56Z"
+    },
+    {
+      "repo": "domovenok",
+      "snapshot_sha": "2ceeb1c365d24b38eae647a58eca500f63101dc9",
+      "live_sha": "ba149967af8bfbce60598c6768fbc6574ffa424e",
+      "snapshot_head_date": "2026-12-04T19:10:30Z"
+    },
+    {
+      "repo": "domovoy",
+      "snapshot_sha": "720c90ba81b96a10caa8035c5b9bd104a92e5f3b",
+      "live_sha": "c732315c5b9b00d7ea21328b77839eff1b1632b3",
+      "snapshot_head_date": "2026-12-06T14:37:20Z"
+    },
+    {
+      "repo": "domovoy-ritual",
+      "snapshot_sha": "b3dbbb2009f381ac60c75848ab67d77c215667e9",
+      "live_sha": "86aa168b3611cf04be95f442c4924d2b687e3ba6",
+      "snapshot_head_date": "2026-12-04T19:06:30Z"
+    },
+    {
+      "repo": "domovoy-tweaker",
+      "snapshot_sha": "db457d8bfa645b0659716923f6290c3197e22ada",
+      "live_sha": "7aa2a9044d94d233bcff11d63f609333b2ab70b4",
+      "snapshot_head_date": "2026-12-06T14:43:23Z"
+    },
+    {
+      "repo": "door-zero",
+      "snapshot_sha": "d780246f96cb97357cc752431a69764230f25667",
+      "live_sha": "97e37dfab6245eead52f26f2246a6ace57c0eb60",
+      "snapshot_head_date": "2026-12-06T14:40:05Z"
+    },
+    {
+      "repo": "edinyy-svod",
+      "snapshot_sha": "59790e3a0f371234fd1fe30c2406cab9dd725efa",
+      "live_sha": "b3dc8a70eafd58073ee644495afc4ffdd9e53b6a",
+      "snapshot_head_date": "2026-12-06T14:43:24Z"
+    },
+    {
+      "repo": "ekonomika",
+      "snapshot_sha": "55c8904194ad42dbe298ee7a7023de51584c91f7",
+      "live_sha": "4024477c3ed4b7538e1ae30bb089e00560575ee9",
+      "snapshot_head_date": "2026-12-06T14:54:47Z"
+    },
+    {
+      "repo": "ekspozicii",
+      "snapshot_sha": "7b2c70c880849d4e1946020e03bf6e0ec8138aee",
+      "live_sha": "2498e93d090468437d402725fae3b1b3c7381caa",
+      "snapshot_head_date": "2026-12-06T14:42:45Z"
+    },
+    {
+      "repo": "factum",
+      "snapshot_sha": "d24dd518cb6a3a5f20c81463cefddbb53c50da22",
+      "live_sha": "befcea1e5cf1a692dca0b64785290935d9c0d6b2",
+      "snapshot_head_date": "2026-12-07T10:09:18Z"
+    },
+    {
+      "repo": "fond-host",
+      "snapshot_sha": "9af863eb48201b0513ae8059e3429abc59174aaf",
+      "live_sha": "26172f9c1ef17c70065319885206c001ef2a0660",
+      "snapshot_head_date": "2026-12-06T14:36:51Z"
+    },
+    {
+      "repo": "free-man",
+      "snapshot_sha": "1bc639da3d8b0bbe29f04f298bfbe69399acc32f",
+      "live_sha": "cb9ee8550977ea9a7ec9e199cdb39f7e69862402",
+      "snapshot_head_date": "2026-12-06T14:38:46Z"
+    },
+    {
+      "repo": "genesis-v05",
+      "snapshot_sha": "722f7a11f81f93345aa9c6a943d1273a8421137e",
+      "live_sha": "494d1ee64b4465154bacb176c2d5b5e8e83341a0",
+      "snapshot_head_date": "2026-12-07T09:11:41Z"
+    },
+    {
+      "repo": "github-doctrine",
+      "snapshot_sha": "2fa013ee59fcfadb4ca913786a9e693b94872fcb",
+      "live_sha": "909821942c18115d598b2a31cf07e2b4fe03c20d",
+      "snapshot_head_date": "2026-12-06T14:40:16Z"
+    },
+    {
+      "repo": "github-runbook",
+      "snapshot_sha": "29d4b7e8d5415cae18a848767e0d8e2710b8ade0",
+      "live_sha": "1be67e373d5751f784dfce1466870b9a0f7bf7b6",
+      "snapshot_head_date": "2026-12-04T19:19:57Z"
+    },
+    {
+      "repo": "global-practice-atlas",
+      "snapshot_sha": "af69fdcdc410fbb592a52ee9e45c0e1f0779ee18",
+      "live_sha": "a3f85650788ecc7871b4e419a6636c8a1bf8d561",
+      "snapshot_head_date": "2026-12-06T14:49:48Z"
+    },
+    {
+      "repo": "global-video-platforms-registry",
+      "snapshot_sha": "abf53aac4aeb0bac478667b19bde8e8de3ace062",
+      "live_sha": "7e4fbf66ed36a76e8ced7ef36219a2aadccf7bfb",
+      "snapshot_head_date": "2026-12-04T19:23:50Z"
+    },
+    {
+      "repo": "hologram",
+      "snapshot_sha": "6242ea10119e0e7fd6df251271d47cbc6edca8df",
+      "live_sha": "7d8504fd91c6715d6ae1483bdf31d6ac690e6f18",
+      "snapshot_head_date": "2026-12-06T14:42:22Z"
+    },
+    {
+      "repo": "index",
+      "snapshot_sha": "c10018ccc2661e689043cc3f65af8a8a7a7d7089",
+      "live_sha": "e438837c4bd4a6c976887cc97dbfd24c36469ae7",
+      "snapshot_head_date": "2026-12-07T09:17:05Z"
+    },
+    {
+      "repo": "inv-automat",
+      "snapshot_sha": "f5c507372067c2628fc5989dc758386c5b2caee9",
+      "live_sha": "64d3dde95a809d3633c0ef396bfad368ce331f59",
+      "snapshot_head_date": "2026-12-06T14:44:32Z"
+    },
+    {
+      "repo": "invariant-manifest",
+      "snapshot_sha": "ea8e31c7a1651029fc6a0499b1b469ad91e6dfc9",
+      "live_sha": "30136de2ae217089d14ad81556e0b274f066d587",
+      "snapshot_head_date": "2026-12-06T14:42:01Z"
+    },
+    {
+      "repo": "karaoke-dream",
+      "snapshot_sha": "2e689cd7db85667478f8c3aa550bb9eb7dcfc5c5",
+      "live_sha": "97eab616cc536a1caf0e4f148f4915d59ee09897",
+      "snapshot_head_date": "2026-12-06T14:36:44Z"
+    },
+    {
+      "repo": "karta",
+      "snapshot_sha": "08d65d34256bf3ffda9e6fc99961a348b7fb5793",
+      "live_sha": "1168f248d31ea8cc8d2a30887d65c57fe8ae5032",
+      "snapshot_head_date": "2026-12-07T09:17:09Z"
+    },
+    {
+      "repo": "kb",
+      "snapshot_sha": "02ef2ae1cf6fd0fe30b7fe11635ecf981f8bd3c9",
+      "live_sha": "7592c0e1e2c1e17db063c2c294117ea4c473cbc9",
+      "snapshot_head_date": "2026-12-06T19:41:58Z"
+    },
+    {
+      "repo": "khozyain",
+      "snapshot_sha": "5005aa7439f647efe25f689cc330ebe6f17eba4c",
+      "live_sha": "ac574174691a7d0b3bcc6a597b21a12eb527db9f",
+      "snapshot_head_date": "2026-12-06T14:36:53Z"
+    },
+    {
+      "repo": "language-through-the-ages",
+      "snapshot_sha": "143982c847e8b90a0c16dce4f5ca7067108327b4",
+      "live_sha": "2767ff1583e28b7275869411c812fffb6b035c42",
+      "snapshot_head_date": "2026-12-04T19:06:37Z"
+    },
+    {
+      "repo": "lean-canon",
+      "snapshot_sha": "540bb1b89ad982bc7b9c0a5438aa7bb48c312670",
+      "live_sha": "74bc98aaa6bf9b47862f64feab22c36e88334cd5",
+      "snapshot_head_date": "2026-12-06T14:39:03Z"
+    },
+    {
+      "repo": "lex-domus",
+      "snapshot_sha": "81ac29d2eadd84f5af0e089ee771c6e54db52345",
+      "live_sha": "0ca568a5b48c8f5f5c909831665b48111b7e56fd",
+      "snapshot_head_date": "2026-12-07T09:11:36Z"
+    },
+    {
+      "repo": "lex-naturae",
+      "snapshot_sha": "f58bb85b3be82ba1129c530addd12653a9e09f04",
+      "live_sha": "cc38e1b6428762578643d7e57895eb158ca60815",
+      "snapshot_head_date": "2026-12-06T15:17:48Z"
+    },
+    {
+      "repo": "lfs-core",
+      "snapshot_sha": "8b71275a1787dd1ee05de531e64af59fca9be930",
+      "live_sha": "ab2b72375a4e0de64905b9660cd2654d8b7234dd",
+      "snapshot_head_date": "2026-12-06T14:44:40Z"
+    },
+    {
+      "repo": "linguistic-code",
+      "snapshot_sha": "453c6a2273f9ac2e52afd5f4ba6eb12611db13a0",
+      "live_sha": "a472dc926a37084f705a25da5992d7c4c4595486",
+      "snapshot_head_date": "2026-12-04T19:24:01Z"
+    },
+    {
+      "repo": "markitdown",
+      "snapshot_sha": "a43d37051d24f0f6000a46d3a464d8571899d714",
+      "live_sha": "8a572108ed8e1abf22410b5a2ac1d8cbb849be89",
+      "snapshot_head_date": "2026-12-04T19:06:08Z"
+    },
+    {
+      "repo": "meta",
+      "snapshot_sha": "a4641d51560bdee7607e496090101b19646a28b6",
+      "live_sha": "fa0ea4edce69cbe866f8765daa35f6f723ef7ca8",
+      "snapshot_head_date": "2026-12-07T09:11:54Z"
+    },
+    {
+      "repo": "meta-layer-kit",
+      "snapshot_sha": "808afa8f16170fd7f740809fcf5f3021503d71d2",
+      "live_sha": "1e18c0846bcab769412fd58fc88d4213ac218be4",
+      "snapshot_head_date": "2026-12-06T14:40:03Z"
+    },
+    {
+      "repo": "mirror-vault",
+      "snapshot_sha": "62028b81ece2fda909cbbe6fc1a7b74b57eb1c2f",
+      "live_sha": "71da21caa7b6b0a2423dd0b73c4912139fd2af96",
+      "snapshot_head_date": "2026-12-04T19:06:09Z"
+    },
+    {
+      "repo": "nemoy-svidetel",
+      "snapshot_sha": "bb8ca03f5730ef8474cbf1e5eb9dbde1234bf3f9",
+      "live_sha": "7c6d1fde69d498a23a02534f5ced23eb7da863e0",
+      "snapshot_head_date": "2026-12-07T09:11:57Z"
+    },
+    {
+      "repo": "neutral-browser",
+      "snapshot_sha": "b37951a391183d2e36ea7aabaa3036da6fac0ba8",
+      "live_sha": "3a2b3783f139b6ee550b805b4a203a70d5df9cd1",
+      "snapshot_head_date": "2026-12-06T14:43:06Z"
+    },
+    {
+      "repo": "noosetka",
+      "snapshot_sha": "cbf277d20044495139b05885c422ab6fbd92cb67",
+      "live_sha": "b61db4b63d212409a6a99065a19059aa5cea7137",
+      "snapshot_head_date": "2026-12-07T09:14:13Z"
+    },
+    {
+      "repo": "nous",
+      "snapshot_sha": "a2bc9f76f7f76eb1c2ca262a7ebb86af793abe48",
+      "live_sha": "4962029443cc8d28c2d9f83935464d90b1d2908d",
+      "snapshot_head_date": "2026-12-04T19:03:08Z"
+    },
+    {
+      "repo": "os-forge",
+      "snapshot_sha": "462eb0c25371e4cc3181c8cac28c653004b1db09",
+      "live_sha": "0a69045888c9e1a57010c4077f2f555c190e1710",
+      "snapshot_head_date": "2026-12-04T19:13:48Z"
+    },
+    {
+      "repo": "phoenix-engine",
+      "snapshot_sha": "00e0d3088849ee9b3df37e71179551b416eb2622",
+      "live_sha": "5efd41ad7bb61a7a4dbedfd066b804f54206dddd",
+      "snapshot_head_date": "2026-12-04T19:06:30Z"
+    },
+    {
+      "repo": "polimat-hub",
+      "snapshot_sha": "f33af4551a3c71d4bf0a4aa0710d1c8f62c78ed4",
+      "live_sha": "10476ebf83806c7d54fe9ebda6751613354103a1",
+      "snapshot_head_date": "2026-12-06T21:51:29Z"
+    },
+    {
+      "repo": "polimat-task174",
+      "snapshot_sha": "8046a2e75c2b13bd0418521215855ff8f63252ea",
+      "live_sha": "38c730e6ae70d8ea7e1c6977642160935562b227",
+      "snapshot_head_date": "2026-12-04T19:08:24Z"
+    },
+    {
+      "repo": "polymat-hive",
+      "snapshot_sha": "991a18cb5c2f776c55a029ca0717ff7e9f5b3144",
+      "live_sha": "9f0c68aa589fb4ba6bf8aaa23a0bf65b30818a4b",
+      "snapshot_head_date": "2026-12-07T10:18:51Z"
+    },
+    {
+      "repo": "polymath-atlas",
+      "snapshot_sha": "3d810e403870edd2c0c2e6303389e7d5e0328309",
+      "live_sha": "5cefd8ebb362d18962dd55618a4ac08d5a7e3f57",
+      "snapshot_head_date": "2026-12-04T19:06:19Z"
+    },
+    {
+      "repo": "polymath-atlas-v107",
+      "snapshot_sha": "497ac9c02d11913580265eebd77c07c840dfaf1d",
+      "live_sha": "dc4173999f74f6167d84b4ecf5e58909680f1b34",
+      "snapshot_head_date": "2026-12-04T19:10:52Z"
+    },
+    {
+      "repo": "polymath-core",
+      "snapshot_sha": "17f5a55e147dbbb5ffe538813e89698bdd65e386",
+      "live_sha": "e6128ca374c77a63829cb9834dab42a2d43dc3b6",
+      "snapshot_head_date": "2026-12-06T14:43:22Z"
+    },
+    {
+      "repo": "polymath-gen",
+      "snapshot_sha": "1a01906ff062b19186581fe53a32db506ade8e5c",
+      "live_sha": "83adea9d2146ae1a71fd4db02bd36bc0a72402d3",
+      "snapshot_head_date": "2026-12-04T19:06:46Z"
+    },
+    {
+      "repo": "polymath-multiagent",
+      "snapshot_sha": "1e3d9607788c6ccf52f94afc43f0327795e1af9b",
+      "live_sha": "fc7d3854aa1618ad87ac7d54ca4da850542e7bea",
+      "snapshot_head_date": "2026-12-06T19:11:06Z"
+    },
+    {
+      "repo": "polymath-os",
+      "snapshot_sha": "96b686bc86d570bcec6d193d6cbfde5f327516d2",
+      "live_sha": "111be1eb6d5706cf962b41a167c09fa43574c7ac",
+      "snapshot_head_date": "2026-12-06T14:41:50Z"
+    },
+    {
+      "repo": "polymath-stckg-core",
+      "snapshot_sha": "b09e50f9e7b23ddc795eae226157a766d9d61a0f",
+      "live_sha": "6a03c1341366b69391e40382394e3e9f77d11543",
+      "snapshot_head_date": "2026-12-04T19:28:34Z"
+    },
+    {
+      "repo": "polymath-tools-atlas",
+      "snapshot_sha": "67ddbd23de5955e11287bcc8657a5de391e1374f",
+      "live_sha": "758ad8cb03e62f5d8c4f8e516262e47371970c2f",
+      "snapshot_head_date": "2026-12-04T19:11:32Z"
+    },
+    {
+      "repo": "red-thread-debt-audit",
+      "snapshot_sha": "80325fb7d06706f1fa3832b229b87382d9758fbc",
+      "live_sha": "a288c79b98a318a9bdc4afcb688e74d3abeedd66",
+      "snapshot_head_date": "2026-12-04T19:06:18Z"
+    },
+    {
+      "repo": "release-vault",
+      "snapshot_sha": "532df69d7f262fe9821d70937512d7c675166a74",
+      "live_sha": "14afd41d7b56a72d0165a39c48656e7e97e013ca",
+      "snapshot_head_date": "2026-12-06T14:40:04Z"
+    },
+    {
+      "repo": "relomat",
+      "snapshot_sha": "a8d1b0f6dfc82859f5e83c6d5d5bf1ae740756d4",
+      "live_sha": "330690dc66f3f4f4b7d15314db487bec50c7f7d8",
+      "snapshot_head_date": "2026-12-06T14:43:21Z"
+    },
+    {
+      "repo": "rent-mechanism-q43",
+      "snapshot_sha": "165c16a0b7489a2bc79d72e0d188d07aeb96250a",
+      "live_sha": "e74c4cd1822437924faf7e87c92d471595225639",
+      "snapshot_head_date": "2026-12-04T19:06:18Z"
+    },
+    {
+      "repo": "repo-doctrine",
+      "snapshot_sha": "ad85b82e94a076eb03eadd1681e6efa584afb817",
+      "live_sha": "3e2b318952e3fd70da7effbed19b6aa3288036ee",
+      "snapshot_head_date": "2026-12-06T21:27:56Z"
+    },
+    {
+      "repo": "repo-seed",
+      "snapshot_sha": "4c3c12aab43cd2850cd9c6046c1c8eb1cc744a84",
+      "live_sha": "e55ae4ac1df11ac62a7e6b338cbe75fc31d32d95",
+      "snapshot_head_date": "2026-12-06T14:43:03Z"
+    },
+    {
+      "repo": "revo",
+      "snapshot_sha": "8dfd90f2453409af14218c22524b2049ce1e1939",
+      "live_sha": "e754205e359d1b22aadc540d3c34d39a93ce3fe7",
+      "snapshot_head_date": "2026-12-06T15:59:17Z"
+    },
+    {
+      "repo": "rtynbirf",
+      "snapshot_sha": "75018741858aeba7db512f698160357a176ab65a",
+      "live_sha": "14e5dd473b50ece2b665ea9e8fa8df8c1cc1d5ae",
+      "snapshot_head_date": "2026-12-07T06:48:13Z"
+    },
+    {
+      "repo": "rtynbirf.github.io",
+      "snapshot_sha": "f03507698c6d4542ed0f0183eaeb013c376fe457",
+      "live_sha": "fc2c1d101aafd40b6d3a4ad611f7202b598de31d",
+      "snapshot_head_date": "2026-12-06T19:42:23Z"
+    },
+    {
+      "repo": "rumu",
+      "snapshot_sha": "da849db591d68011d7cb27d824c0c7372f71e4f9",
+      "live_sha": "365fbd3297570f364288d60f0e2fd94da6812e71",
+      "snapshot_head_date": "2026-12-04T19:14:18Z"
+    },
+    {
+      "repo": "runtime-protocol",
+      "snapshot_sha": "aa6fadfbdd6ca24188e27bc96157d514e1a42032",
+      "live_sha": "69bb4cd3f7976102ab8135609720073931822553",
+      "snapshot_head_date": "2026-12-06T14:51:17Z"
+    },
+    {
+      "repo": "ruvson",
+      "snapshot_sha": "d848e304890b01998585da0a293c9041bb4d0ea7",
+      "live_sha": "9f3f0f39d18e386a5d2d5078478579531e44fe73",
+      "snapshot_head_date": "2026-12-06T14:45:39Z"
+    },
+    {
+      "repo": "ruvson-lyrics",
+      "snapshot_sha": "33cb519b12c3eda226cc9ebf14f86f2e378201b0",
+      "live_sha": "04bca0c7a99e8e47e05a1aa9f96c0609386798cb",
+      "snapshot_head_date": "2026-12-06T14:40:13Z"
+    },
+    {
+      "repo": "ruvson-rse2",
+      "snapshot_sha": "de8306343c5452d29d2969a6cf6ffd5a161f34df",
+      "live_sha": "6afd33b0c95e5fc779132fee9e91f5c2b568a2ef",
+      "snapshot_head_date": "2026-12-04T19:20:48Z"
+    },
+    {
+      "repo": "singulyar",
+      "snapshot_sha": "a404600e9ee4a150d1c09561ccb5b765a18a410d",
+      "live_sha": "bb20023392377099104ca130baad026c54a237f0",
+      "snapshot_head_date": "2026-12-07T10:31:09Z"
+    },
+    {
+      "repo": "singulyar-a0-audit",
+      "snapshot_sha": "87c9cbb2f3f8fdc9bc0e640b100a8464f0bb59c3",
+      "live_sha": "2cd3a7f730ceae613d5b8841e64a1a56390de69e",
+      "snapshot_head_date": "2026-12-06T14:54:45Z"
+    },
+    {
+      "repo": "singulyar-llm",
+      "snapshot_sha": "abc9d3fb7e2bac8a2e176af32d9ebbce13b51742",
+      "live_sha": "cefb4ff9dba307d3564c37a37d40c783acabb3ad",
+      "snapshot_head_date": "2026-12-04T19:28:17Z"
+    },
+    {
+      "repo": "svobodny-dom",
+      "snapshot_sha": "47ce85fdb8e5cc82d19e66ff459fffed4fff055b",
+      "live_sha": "c7c6ccfc8d19f36e21464a89a392c806f4fff552",
+      "snapshot_head_date": "2026-12-04T19:06:26Z"
+    },
+    {
+      "repo": "task-graph-propagator",
+      "snapshot_sha": "ed411c28aff7013c51613890441047c7b1377d6f",
+      "live_sha": "a8656f0aa3cb026c904e66267e620a71bc29d07f",
+      "snapshot_head_date": "2026-12-04T19:10:25Z"
+    },
+    {
+      "repo": "uace",
+      "snapshot_sha": "fc5e0a431ed24490c6fcc2227b56a0af5492f55b",
+      "live_sha": "0eede35a96775424e6958d7aaf22aba18eabd8a0",
+      "snapshot_head_date": "2026-12-06T14:37:51Z"
+    },
+    {
+      "repo": "uace-pml",
+      "snapshot_sha": "11a8fc8a812078aaad51447b083d979d5830d959",
+      "live_sha": "9ac09d86485be9fd9a466b1ecf933f3ab22eb0d5",
+      "snapshot_head_date": "2026-12-04T19:08:34Z"
+    },
+    {
+      "repo": "uace-polymat",
+      "snapshot_sha": "99ad239be7e4e7cdf5d977424a81257dcfdaab62",
+      "live_sha": "42294b2c769f9c824363b0c8b54279c1cf2b44ef",
+      "snapshot_head_date": "2026-12-04T19:12:16Z"
+    },
+    {
+      "repo": "voice-atlas-llm",
+      "snapshot_sha": "8f63be8a1cf0614a2da77601c473264a9aebf25a",
+      "live_sha": "4f06b30fed33744178d32b3c74afc655af7b03c4",
+      "snapshot_head_date": "2026-12-06T14:42:11Z"
+    },
+    {
+      "repo": "web-evolution-1991-2026",
+      "snapshot_sha": "65263103f6b6330a85f8cac2217835501b00e3c3",
+      "live_sha": "862b2f8b427884d3b654d373521e1c2520e0fb19",
+      "snapshot_head_date": "2026-12-04T19:07:27Z"
+    },
+    {
+      "repo": "windows-chronicle",
+      "snapshot_sha": "46158904727cfa67f9ff7427d151f5a0369674d4",
+      "live_sha": "8a441928648b00f88771fc0e183c51a8272a86af",
+      "snapshot_head_date": "2026-12-04T19:12:47Z"
+    },
+    {
+      "repo": "yazyk-skvoz-epohi",
+      "snapshot_sha": "a9c1c38a18913f6670912356642083549a661172",
+      "live_sha": "9a6f4334c157049bb6d3425044e735d5fb856d33",
+      "snapshot_head_date": "2026-12-04T19:19:28Z"
+    }
+  ]
+}
