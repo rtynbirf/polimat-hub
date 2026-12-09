@@ -703,6 +703,141 @@
         "independent auditor verdict"
       ],
       "human_gate": true
+    },
+    {
+      "id": "WCH-01",
+      "priority": "P0",
+      "stream": "A",
+      "title": "СВЯЗЬ-СТРАЖ: система сама обнаруживает потерю связи производитель→приложение→runtime",
+      "repo": "polimat-hub",
+      "depends_on": [],
+      "status": "DONE",
+      "deliverable": "tools/chain_watch.py + tools/chain-watch.json + cron workflow + 14 тестов",
+      "acceptance": [
+        "Живой прогон по реальным репо и Pages (никакой выдуманной поверхности)",
+        "Честные состояния звеньев INTACT/DEGRADED/UNKNOWN/STALE/BROKEN, UNKNOWN ≠ FALSE",
+        "BROKEN/STALE = exit 1 + дедуплицированный тикет-сирена",
+        "Пломба прогона коммитится ботом в reports/chain-state.json"
+      ],
+      "evidence_required": [
+        "первый живой прогон с находками",
+        "CI workflow run",
+        "sealed state на main"
+      ],
+      "human_gate": false,
+      "notes": "DONE. Первый же живой прогон (2026-12-09T14:48Z) поймал 2 реальных разрыва: homepage-counters BROKEN (продюсер-сирота numbers.json), karta-projection STALE (221ч) — система родилась с находками, не с зелёной ложью. Независимая верификация = работающий страж: тики chain-watch[bot] (092c209, 284d2a3) и exit-коды прогонов. Остаточное: верили deployments API как истине деплоя (/pages/builds/latest — легаси-ложь, вскрыто в цикле).",
+      "evidence_refs": [
+        "PR #130 (merge d9f2f6a)",
+        "tools/chain_watch.py",
+        "reports/chain-state.json",
+        "tests/test_chain_watch.py (14)"
+      ]
+    },
+    {
+      "id": "WCH-02",
+      "priority": "P0",
+      "stream": "A",
+      "title": "Ремонт homepage-counters: real-consumer numbers.json в index.html",
+      "repo": "polimat-hub",
+      "depends_on": [
+        "WCH-01"
+      ],
+      "status": "DONE",
+      "deliverable": "Потребитель производителя в rtynbirf.github.io/index.html",
+      "acceptance": [
+        "index.html делает fetch('numbers.json') и показывает public.repos живым",
+        "Хардкод остаётся fallback-ом (fallback over lies), ноль не рисуется",
+        "CI репо зелёный; Pages деплой success"
+      ],
+      "evidence_required": [
+        "deploy sha",
+        "live probe стража"
+      ],
+      "human_gate": false,
+      "notes": "DONE. Worker llm-agent-004; независимая верификация chain-watch[bot]: consumer_reference INTACT ('numbers.json' referenced by index.html) в пломбе 284d2a3. Остаточное: runtime_deploy DEGRADED — лаг деплоя на нескриптовых pentad-тиках (served content matches HEAD), самозатягивается на следующем контентном деплое.",
+      "evidence_refs": [
+        "PR #18 rtynbirf.github.io (merge d5d075a)",
+        "Pages deploy 8413570282 success",
+        "sealed tick 284d2a3"
+      ]
+    },
+    {
+      "id": "WCH-03",
+      "priority": "P0",
+      "stream": "A",
+      "title": "Ремонт karta-projection: karta.md пишется тем же прогоном, что продюсер",
+      "repo": "polimat-hub",
+      "depends_on": [
+        "WCH-01"
+      ],
+      "status": "DONE",
+      "deliverable": "gen_karta.py пишет karta.md + nightly коммитит + КРИТИК проверяет штамп",
+      "acceptance": [
+        "Проекция обновляется тем же запуском gen_karta.py (не ручной переклейкой штампа)",
+        "КРИТИК падает (exit 5), если проекция-сирота",
+        "Ночной прогон зелёный, штамп karta.md == generated_at karta.json"
+      ],
+      "evidence_required": [
+        "nightly run",
+        "live probe стража"
+      ],
+      "human_gate": false,
+      "notes": "DONE. Worker llm-agent-004; независимая верификация chain-watch[bot]: projection_stamp INTACT ('projection stamp matches producer run') в пломбе 284d2a3; nightly run #27 completed success (штамп 2026-12-09T15:12:44Z в обоих файлах). Конструктивное решение: karta.md = близнец README того же прогона.",
+      "evidence_refs": [
+        "PR #39 karta (merge c62ce6e)",
+        "karta-nightly run #27",
+        "sealed tick 284d2a3"
+      ]
+    },
+    {
+      "id": "WCH-04",
+      "priority": "P0",
+      "stream": "A",
+      "title": "Ремонт стража: GITHUB_TOKEN в шаге прогона (тихий слепой тик)",
+      "repo": "polimat-hub",
+      "depends_on": [
+        "WCH-01"
+      ],
+      "status": "DONE",
+      "deliverable": "env GH_TOKEN в .github/workflows/chain-watch.yml",
+      "acceptance": [
+        "Dispatch-тик с токеном видит территорию (нет шторма UNKNOWN за 0.6с)"
+      ],
+      "evidence_required": [
+        "сравнение слепого и зрячего тиков"
+      ],
+      "human_gate": false,
+      "notes": "DONE. Вскрыто 2026-12-09T15:20Z: без токена скрипт анонимен (60 req/ч на runner-IP), все звенья UNKNOWN — честно, но слепо; первый cron-прогон уцелел на свободной квоте. Ремонт: GH_TOKEN=GITHUB_TOKEN (1000+ req/ч). Верификация: следующий прогон (с токеном, GH_TOKEN: *** в логе) увидел всю территорию.",
+      "evidence_refs": [
+        "PR #131 (merge 606c409)",
+        "run 48336839408 с токеном"
+      ]
+    },
+    {
+      "id": "WCH-05",
+      "priority": "P0",
+      "stream": "A",
+      "title": "Ремонт пломбы стража: гонка с pentad-тиком (autostash рвал индекс)",
+      "repo": "polimat-hub",
+      "depends_on": [
+        "WCH-04"
+      ],
+      "status": "DONE",
+      "deliverable": "Порядок pull→add→commit→push в шаге пломбы",
+      "acceptance": [
+        "Пломба с живым вердиктом коммитится при гонке с pentad-тиком"
+      ],
+      "evidence_required": [
+        "упавший run и восстановленный",
+        "sealed tick на main"
+      ],
+      "human_gate": false,
+      "notes": "DONE. Run 48335874331: страж увидел территорию (overall=DEGRADED, broken=none), но пломба пала — git pull --rebase --autostash ПОСЛЕ git add возвращал изменения unstaged → 'no changes added to commit' → exit 1. Ремонт: pull ДО add. Верификация: пломба 284d2a3 легла на main при живой гонке (pentad-тик 2931109 внутри окна).",
+      "evidence_refs": [
+        "PR #132 (merge db99bae)",
+        "упавший run 48335874331",
+        "sealed tick 284d2a3"
+      ]
     }
   ]
 }
