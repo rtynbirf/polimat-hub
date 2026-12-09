@@ -558,6 +558,41 @@
    "depends_on": [
     "INV-01"
    ],
+   "status": "DONE",
+   "deliverable": "PR #31 .github смержен (32c3e6a3e9ef, squash) + базовая линия rollout-охвата по содержимому AGENTS.md 91 репо",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "notes": "DONE (цикл 005, human gate закрыт). ВЕРДИКТ: ПРИНЯТЬ — исполнен. Владелец утвердил 2026-12-10 (вербатим «мержи»). До мерджа: ветка была dirty с 07.12 — перебазирована на актуальный main, конфликты dm/* (ledger n=49-52 vs main n=57) развязаны версией main во избежание ломки монотонности хеш-цепи; payload сохранён байт в байт. Репо .github не допускает merge-коммитов — squash по практике репо. CI head SHA = 0 прогонов — зафиксировано честно как ограничение (governance-файлы без CI-поверхности). Содержательная сверка после merge: канон REPOSITORY_LAW.md HTTP 200 на main; центральный AGENTS.md несёт блок PRODUCT-COMPLETION-LAW; базовая линия rollout: 49/91 живых AGENTS.md уже ссылаются на закон, 42 без ссылки — конкретная цель пилота LAW-02. Ограничение сверки: маркеры-подстроки, не семантический анализ каждого текста.",
+   "evidence_refs": [
+    "https://github.com/rtynbirf/.github/pull/31 (merge 32c3e6a3e9ef)",
+    "execution/master-118/audit/law01-pr31-materials-2026-12-10.json",
+    "execution/master-118/audit/law01-baseline-2026-12-10.json",
+    "https://github.com/rtynbirf/.github/blob/main/REPOSITORY_LAW.md"
+   ],
+   "verdict": "PASS",
+   "verified_by": "llm-auditor-005",
+   "human_gate": true
+  },
+  {
+   "id": "LAW-02",
+   "priority": "P1",
+   "stream": "E",
+   "title": "Pilot and rollout completion law",
+   "repo": "polimat-hub",
+   "depends_on": [
+    "LAW-01",
+    "AUD-01"
+   ],
    "status": "READY",
    "deliverable": "Task-specific evidence bundle and PR/issue",
    "acceptance": [
@@ -572,38 +607,8 @@
     "artifact references",
     "independent auditor verdict"
    ],
-   "human_gate": true,
-   "notes": "Материалы human gate подготовлены (цикл 005): PR #31 .github (голова 5509566, REPOSITORY_LAW.md 44 строки + AGENTS.md ссылка + CONTRIBUTING), CI для head SHA = 0 прогонов (честно), закон не противоречит чартеру и acceptance. Поддержка rollout из живого аудита: AGENTS.md есть в 91/91 репо (наличие, не содержательная сверка — отдельный шаг после merge). Решение за владельцем.",
-   "evidence_refs": [
-    "execution/master-118/audit/law01-pr31-materials-2026-12-10.json",
-    "execution/master-118/audit/repo-audit-2026-12-10.jsonl"
-   ]
-  },
-  {
-   "id": "LAW-02",
-   "priority": "P1",
-   "stream": "E",
-   "title": "Pilot and rollout completion law",
-   "repo": "polimat-hub",
-   "depends_on": [
-    "LAW-01",
-    "AUD-01"
-   ],
-   "status": "BLOCKED",
-   "deliverable": "Task-specific evidence bundle and PR/issue",
-   "acceptance": [
-    "Scope and dependencies verified",
-    "Acceptance checks pass on exact SHA",
-    "Independent verification recorded",
-    "Limitations and residual risks explicit"
-   ],
-   "evidence_required": [
-    "base/head SHA",
-    "test and workflow results",
-    "artifact references",
-    "independent auditor verdict"
-   ],
-   "human_gate": false
+   "human_gate": false,
+   "notes": "Разблокирован 2026-12-10: LAW-01 DONE (закон принят владельцем, merge 32c3e6a3e9ef) и AUD-01 DONE (живой аудит 91/91). Базовая линия rollout готова: 49/91 живых AGENTS.md уже ссылаются на закон, 42 цели пилота перечислены в law01-baseline-2026-12-10.json."
   },
   {
    "id": "LAW-03",
