@@ -1,0 +1,61 @@
+name: "СВЯЗЬ-СТРАЖ — страж связи производитель→приложение→runtime"
+
+# Приказ хозяина (2026-12-09): система сама обнаруживает потерю связи между
+# производителем данных, приложением и опубликованным runtime — без человека
+# в контуре. Истина о деплое: deployments API (environment=github-pages);
+# /pages/builds/latest для build_type:workflow — легаси-ложь (вскрыто 2026-12-09:
+# показывал errored-сборку месячной давности при живом свежем деплое).
+# Честные состояния звеньев: INTACT / DEGRADED / UNKNOWN / STALE / BROKEN;
+# UNKNOWN ≠ FALSE. BROKEN/STALE = честный красный (exit 1) + один
+# дедуплицированный тикет-сирена [СВЯЗЬ-СТРАЖ] (при неизменном наборе разрывов
+# тикет НЕ трогается — никакого спама уведомлений).
+on:
+  schedule:
+    - cron: "40 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: chain-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Прогон стража связи (красный = честный разрыв)
+        id: watch
+        continue-on-error: true
+        run: |
+          python3 tools/chain_watch.py \
+            --spec tools/chain-watch.json \
+            --out reports/chain-state.json \
+            --md reports/CHAIN-WATCH.md \
+            --issue
+
+      - name: Пломба прогона — состояние цепей в репо (state-only, skip ci)
+        if: always()
+        run: |
+          git config user.name "chain-watch[bot]"
+          git config user.email "chain-watch[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain reports/)" ]; then
+            git add reports/chain-state.json reports/CHAIN-WATCH.md
+            git pull --rebase --autostash origin main
+            git commit -m "[chain-watch] тик: состояние цепей пересчитано [skip ci]"
+            git push
+          else
+            echo "state unchanged — nothing to seal"
+          fi
+
+      - name: Итог
+        if: always()
+        run: |
+          if [ "${{ steps.watch.outcome }}" = "failure" ]; then
+            echo "СВЯЗЬ-СТРАЖ: разрыв в цепях — см. тикет-сирену [СВЯЗЬ-СТРАЖ] и reports/CHAIN-WATCH.md"; exit 1
+          fi
+          echo "СВЯЗЬ-СТРАЖ: цепи без разрывов (или только UNKNOWN/DEGRADED — записаны в state)"
