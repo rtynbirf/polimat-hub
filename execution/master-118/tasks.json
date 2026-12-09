@@ -838,6 +838,37 @@
         "упавший run 48335874331",
         "sealed tick 284d2a3"
       ]
+    },
+    {
+      "id": "WCH-06",
+      "priority": "P0",
+      "stream": "A",
+      "title": "Интеграция блока СВЯЗЬ (43/55) в опубликованный runtime + проба стража",
+      "repo": "polimat-hub",
+      "depends_on": [
+        "WCH-02"
+      ],
+      "status": "DONE",
+      "deliverable": "/svyaz/ на rtynbirf.github.io + проба в tools/chain-watch.json",
+      "acceptance": [
+        "Две версии блока СВЯЗЬ слиты в один однофайловый 100% local-first узел (0 сетевых вызовов)",
+        "Headless-проверка работоспособности: все ключевые кнопки/потоки, 0 ошибок консоли",
+        "Страница опубликована на Pages и связана с главной (навбар + футер)",
+        "Страж щупает новую страницу (probe svyaz/index.html)"
+      ],
+      "evidence_required": [
+        "headless test log (34/34)",
+        "PR rtynbirf.github.io",
+        "deploy sha",
+        "chain-watch probe"
+      ],
+      "human_gate": false,
+      "notes": "DONE. Интеграция: база 100% Local-First + пульт 9 каналов с политиками и честным fallback, append-only hash chain, настоящая ECDSA verify (subtle.verify ловит подмену), TTS/тактильный репрезентатор, спектр суверенности, личность узла, доступность. Headless: 34/34 PASS, 0 ошибок консоли. Ограничение доступа: репо rtynbirf/singulary токену не открыт (404 contents/raw/git) — страница опубликована на корневом сайте /svyaz/ (он в верифицируемой цепи homepage-counters).",
+      "evidence_refs": [
+        "PR #19 rtynbirf.github.io",
+        "https://rtynbirf.github.io/svyaz/",
+        "tests/test_chain_watch.py 14/14 после добавления пробы"
+      ]
     }
   ]
 }

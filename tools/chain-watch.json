@@ -19,7 +19,10 @@
           "kind": "consumer_reference",
           "repo": "rtynbirf/singulyar",
           "branch": "rumu",
-          "files": ["index.html", "sw.js"],
+          "files": [
+            "index.html",
+            "sw.js"
+          ],
           "must_contain": "versions.json"
         }
       ],
@@ -56,7 +59,12 @@
           "kind": "consumer_reference",
           "repo": "rtynbirf/rtynbirf.github.io",
           "branch": "main",
-          "files": ["index.html", "llms.txt", "sw.js", "hologram.json"],
+          "files": [
+            "index.html",
+            "llms.txt",
+            "sw.js",
+            "hologram.json"
+          ],
           "must_contain": "numbers.json"
         }
       ],
@@ -73,6 +81,11 @@
           {
             "path": "index.html",
             "url": "https://rtynbirf.github.io/index.html"
+          },
+          {
+            "path": "svyaz/index.html",
+            "url": "https://rtynbirf.github.io/svyaz/index.html",
+            "note": "WCH-06: интегрированный блок СВЯЗЬ 43/55 (однофайловый local-first узел)"
           }
         ]
       }
