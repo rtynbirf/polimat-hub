@@ -31,6 +31,12 @@ jobs:
       - name: Прогон стража связи (красный = честный разрыв)
         id: watch
         continue-on-error: true
+        # WCH-04 (вскрыто 2026-12-09 15:20Z): без токена скрипт ходит анонимно,
+        # 60 req/ч на runner-IP — пробует живые API и молча ловит 403 →
+        # все звенья UNKNOWN за 0.6с (типичный тихий слепой тик).
+        # GITHUB_TOKEN = 1000+ req/ч: страж видит территорию.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 tools/chain_watch.py \
             --spec tools/chain-watch.json \
