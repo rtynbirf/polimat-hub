@@ -49,10 +49,13 @@ jobs:
         run: |
           git config user.name "chain-watch[bot]"
           git config user.email "chain-watch[bot]@users.noreply.github.com"
+          # WCH-05 (вскрыто 15:24Z, run 48335874331): pull ПОСЛЕ git add рвал пломбу —
+          # autostash возвращает изменения unstaged, commit падал с exit 1 в гонке
+          # с pentad-тиком (606c409..e6358f8). Порядок: сначала rebase, потом add+commit+push.
+          git pull --rebase --autostash origin main || true
           if [ -n "$(git status --porcelain reports/)" ]; then
             git add reports/chain-state.json reports/CHAIN-WATCH.md
-            git pull --rebase --autostash origin main
-            git commit -m "[chain-watch] тик: состояние цепей пересчитано [skip ci]"
+            git commit -m "[chain-watch] тик: состояние цепей пересчитано [skip ci]" || echo "пусто — закралось дублирование, пломба уже стоит"
             git push
           else
             echo "state unchanged — nothing to seal"
