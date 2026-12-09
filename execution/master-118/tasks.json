@@ -1,874 +1,905 @@
 {
-  "schema_version": "1.0",
-  "master_issue": "https://github.com/rtynbirf/polimat-hub/issues/118",
-  "package_status": "READY_FOR_EXECUTION",
-  "initiative_status": "NOT_DONE",
-  "tasks": [
-    {
-      "id": "RT-01",
-      "priority": "P0",
-      "stream": "B",
-      "title": "Prove dispatcher-backed worker evidence lifecycle",
-      "repo": "polimat-hub",
-      "depends_on": [],
-      "status": "DONE",
-      "deliverable": "Worker-generated PR plus dispatcher submission and independent verifier receipt",
-      "acceptance": [
-        "Worker claims this task through dispatcher with a live lease",
-        "Worker submits evidence against the claim token",
-        "Independent workflow re-runs required tests on the exact PR head",
-        "Independent verifier records PASS or BLOCKED; only PASS can transition dispatcher state to DONE",
-        "PR and evidence artifact references are retained"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "dispatcher claim and submission records",
-        "worker workflow run",
-        "independent verifier workflow run",
-        "verifier receipt"
-      ],
-      "human_gate": false,
-      "notes": "DONE by dispatcher attempt 9, verified PASS by independent auditor (independent-verifier:agent-50f0f5fa) after 7 audit rounds and 15 findings, all remediated and re-audited; verified head a5742af7281b30f8639cf064d76e174de2ece191; see VERIFIER-ROUNDS.md for the round ledger.",
-      "evidence_refs": [
-        "execution/master-118/runtime/cycles/RT-01/REPORT.md",
-        "execution/master-118/runtime/cycles/RT-01/VERIFIER-ROUNDS.md",
-        "execution/master-118/runtime/cycles/RT-01/submission.json",
-        "execution/master-118/runtime/cycles/RT-01/dispatcher-submitted.sqlite3",
-        "execution/master-118/runtime/cycles/RT-01/attempt2/patch.diff",
-        "execution/master-118/runtime/cycles/RT-01/attempt2/patch.sha256",
-        "execution/master-118/runtime/cycles/RT-01/attempt2/test-results.txt"
-      ]
-    },
-    {
-      "id": "WRK-02",
-      "priority": "P0",
-      "stream": "B",
-      "title": "Replace hosted-Copilot executor with account-LLM executor",
-      "repo": "polimat-hub",
-      "depends_on": [
-        "RT-01"
-      ],
-      "status": "DONE",
-      "deliverable": "Bounded patch: runtime/llm_agent.py (OpenAI-compatible account-LLM executor) + unit tests + master118-agent-worker.yml rewired off the Copilot CLI",
-      "acceptance": [
-        "COPILOT_GITHUB_TOKEN dependency and Copilot CLI install are removed from master118-agent-worker.yml",
-        "Executor calls an OpenAI-compatible chat API with a pluggable transport; no new repository secrets are introduced (GH_PAT is reused)",
-        "Protected-path policy, dispatcher claim/submit lifecycle and evidence schema are preserved unchanged",
-        "LLM-authored core (llm_agent.py, tests, workflow step) is produced through logged chat completions with transcripts retained as evidence",
-        "All five suites stay green: dispatcher contract tests, smoke, master118 fsm, organism gate, manifest snapshot"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "patch digest and transcript of every LLM call",
-        "test and workflow results",
-        "independent auditor verdict"
-      ],
-      "human_gate": false,
-      "notes": "DONE in cycle 002: hosted-Copilot executor removed (COPILOT_GITHUB_TOKEN never existed; the Copilot path was declared but never runnable), account-LLM executor shipped (llm_agent.py, stdlib, GH_PAT via OpenAI-compatible endpoint). Executor = glm-4-plus chat completions (16 authoring rounds logged); live run_rounds loop blocked a real .github/workflows injection attempt. Independent auditor llm-auditor-002: PASS (7 non-blocking findings, N1 major recorded). Verified head 57c773e/9cf992b, digest 346e2dd1, PR #127 squash-merged as 657ace1.",
-      "evidence_refs": [
-        "execution/master-118/runtime/cycles/WRK-02/REPORT.md",
-        "execution/master-118/runtime/cycles/WRK-02/patch.sha256",
-        "execution/master-118/runtime/cycles/WRK-02/test-results.txt",
-        "execution/master-118/runtime/cycles/WRK-02/verifier/RECEIPT.md",
-        "execution/master-118/runtime/cycles/WRK-02/verifier/round-1.json",
-        "execution/master-118/runtime/cycles/WRK-02/llm-loop/state.json"
-      ]
-    },
-    {
-      "id": "INV-01",
-      "priority": "P0",
-      "stream": "A",
-      "title": "Live inventory and HEAD SHA",
-      "repo": "polimat-hub",
-      "depends_on": [],
-      "status": "DONE",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false,
-      "evidence_refs": [
-        "execution/master-118/audit/inventory-2026-12-07.json",
-        "execution/master-118/audit/inventory-shard-01.json",
-        "execution/master-118/audit/inventory-shard-02.json",
-        "execution/master-118/audit/inventory-shard-03.json",
-        "execution/master-118/audit/inventory-shard-04.json",
-        "execution/master-118/audit/inventory-shard-05.json",
-        "execution/master-118/audit/inventory-shard-06.json",
-        "execution/master-118/audit/inventory-shard-07.json",
-        "execution/master-118/audit/inventory-verify-2026-12-09.py",
-        "execution/master-118/audit/inventory-verify-2026-12-09.json",
-        "execution/master-118/runtime/cycles/INV-01/REPORT.md",
-        "execution/master-118/runtime/cycles/INV-01/dispatcher-verified.sqlite3"
-      ],
-      "notes": "Verified DONE by independent auditor llm-auditor-003 (cycle 003, 2026-12-09): live PAT-channel audit PASS — 91/91 unique, missing=0 extra=0, flags equal, 0 fabricated SHAs (89 drifted proven in-history). Submission pre-dated the dispatcher; row reconstructed from manifest+evidence_refs, verify executed through real dispatcher code path.",
-      "verdict": "PASS",
-      "verified_by": "llm-auditor-003",
-      "verified_at": "2026-12-09"
-    },
-    {
-      "id": "INV-02",
-      "priority": "P1",
-      "stream": "A",
-      "title": "Reconcile inventory, index, matrix and karta",
-      "repo": "polimat-hub",
-      "depends_on": [
-        "INV-01"
-      ],
-      "status": "READY",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false,
-      "notes": "Unlocked 2026-12-09: dependency INV-01 is DONE (independent verification PASS, cycle 003)."
-    },
-    {
-      "id": "AUD-01",
-      "priority": "P1",
-      "stream": "A",
-      "title": "Audit all discovered repositories",
-      "repo": "polimat-hub",
-      "depends_on": [
-        "INV-01"
-      ],
-      "status": "READY",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false,
-      "notes": "Unlocked 2026-12-09: dependency INV-01 is DONE (independent verification PASS, cycle 003)."
-    },
-    {
-      "id": "AUD-02",
-      "priority": "P1",
-      "stream": "A",
-      "title": "Prioritize findings and assign owners",
-      "repo": "polimat-hub",
-      "depends_on": [
-        "AUD-01"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": true
-    },
-    {
-      "id": "INT-01",
-      "priority": "P1",
-      "stream": "F",
-      "title": "Evidence-backed typed contract graph",
-      "repo": "polimat-hub",
-      "depends_on": [
-        "AUD-01"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false
-    },
-    {
-      "id": "INT-02",
-      "priority": "P1",
-      "stream": "F",
-      "title": "Boundary reviews and consumer compatibility",
-      "repo": "polimat-hub",
-      "depends_on": [
-        "INT-01"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false
-    },
-    {
-      "id": "AGT-01",
-      "priority": "P1",
-      "stream": "B",
-      "title": "Map real agent runtime and safety controls",
-      "repo": "polymat-hive",
-      "depends_on": [
-        "INV-01"
-      ],
-      "status": "SUBMITTED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false,
-      "evidence_refs": [
-        "execution/master-118/audit/agent-runtime-polymat-hive-2026-12-07.md"
-      ],
-      "notes": "Static runtime/safety map submitted; independent verification and exact-SHA test review remain required. Does not claim autonomous coding execution."
-    },
-    {
-      "id": "AGT-02",
-      "priority": "P1",
-      "stream": "B",
-      "title": "Prove safe end-to-end agent execution",
-      "repo": "polymat-hive",
-      "depends_on": [
-        "AGT-01"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false
-    },
-    {
-      "id": "AGT-03",
-      "priority": "P1",
-      "stream": "B",
-      "title": "Close FSM retry, timeout, lease and recovery gaps",
-      "repo": "polymat-hive",
-      "depends_on": [
-        "AGT-02"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false
-    },
-    {
-      "id": "SEM-01",
-      "priority": "P1",
-      "stream": "C",
-      "title": "Map Semantic Core components and gaps",
-      "repo": "polymath-multiagent",
-      "depends_on": [
-        "AUD-01"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false
-    },
-    {
-      "id": "SEM-02",
-      "priority": "P1",
-      "stream": "C",
-      "title": "Align versioned semantic IO contract",
-      "repo": "polymath-multiagent",
-      "depends_on": [
-        "SEM-01"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": true
-    },
-    {
-      "id": "SEM-03",
-      "priority": "P1",
-      "stream": "C",
-      "title": "Build golden, adversarial and mutation corpus",
-      "repo": "polymath-multiagent",
-      "depends_on": [
-        "SEM-02"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": true
-    },
-    {
-      "id": "SEM-04",
-      "priority": "P1",
-      "stream": "C",
-      "title": "Integrate Semantic Core end-to-end with Singulyar",
-      "repo": "singulyar",
-      "depends_on": [
-        "SEM-03",
-        "INT-01"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false
-    },
-    {
-      "id": "SIN-01",
-      "priority": "P1",
-      "stream": "D",
-      "title": "Recheck Singulyar live state, PRs and deployment",
-      "repo": "singulyar",
-      "depends_on": [
-        "INV-01"
-      ],
-      "status": "READY",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false
-    },
-    {
-      "id": "SIN-02",
-      "priority": "P1",
-      "stream": "D",
-      "title": "Resolve existing Singulyar blockers",
-      "repo": "singulyar",
-      "depends_on": [
-        "SIN-01"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false
-    },
-    {
-      "id": "SIN-03",
-      "priority": "P1",
-      "stream": "D",
-      "title": "Run responsive, accessibility, offline and browser E2E",
-      "repo": "singulyar",
-      "depends_on": [
-        "SIN-02",
-        "SEM-04"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false
-    },
-    {
-      "id": "SIN-04",
-      "priority": "P1",
-      "stream": "D",
-      "title": "Verify production and real devices",
-      "repo": "singulyar",
-      "depends_on": [
-        "SIN-03"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": true
-    },
-    {
-      "id": "LAW-01",
-      "priority": "P1",
-      "stream": "E",
-      "title": "Resolve completion-law source PRs and policy",
-      "repo": ".github",
-      "depends_on": [
-        "INV-01"
-      ],
-      "status": "READY",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": true
-    },
-    {
-      "id": "LAW-02",
-      "priority": "P1",
-      "stream": "E",
-      "title": "Pilot and rollout completion law",
-      "repo": "polimat-hub",
-      "depends_on": [
-        "LAW-01",
-        "AUD-01"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false
-    },
-    {
-      "id": "LAW-03",
-      "priority": "P1",
-      "stream": "E",
-      "title": "Publish coverage and drift gate",
-      "repo": ".github",
-      "depends_on": [
-        "LAW-02"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false
-    },
-    {
-      "id": "MAP-01",
-      "priority": "P1",
-      "stream": "G",
-      "title": "Regenerate karta from current SSOT",
-      "repo": "karta",
-      "depends_on": [
-        "INV-02"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false
-    },
-    {
-      "id": "MAP-02",
-      "priority": "P2",
-      "stream": "G",
-      "title": "Add karta stale detection and scheduled refresh",
-      "repo": "karta",
-      "depends_on": [
-        "MAP-01"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false
-    },
-    {
-      "id": "SYS-01",
-      "priority": "P1",
-      "stream": "H",
-      "title": "Independent red-team audit of final evidence",
-      "repo": "polimat-hub",
-      "depends_on": [
-        "AGT-03",
-        "SEM-04",
-        "SIN-04",
-        "LAW-03",
-        "MAP-02",
-        "INT-02"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": false
-    },
-    {
-      "id": "SYS-02",
-      "priority": "P1",
-      "stream": "H",
-      "title": "Publish closure dossier and request human sign-off",
-      "repo": "polimat-hub",
-      "depends_on": [
-        "SYS-01"
-      ],
-      "status": "BLOCKED",
-      "deliverable": "Task-specific evidence bundle and PR/issue",
-      "acceptance": [
-        "Scope and dependencies verified",
-        "Acceptance checks pass on exact SHA",
-        "Independent verification recorded",
-        "Limitations and residual risks explicit"
-      ],
-      "evidence_required": [
-        "base/head SHA",
-        "test and workflow results",
-        "artifact references",
-        "independent auditor verdict"
-      ],
-      "human_gate": true
-    },
-    {
-      "id": "WCH-01",
-      "priority": "P0",
-      "stream": "A",
-      "title": "СВЯЗЬ-СТРАЖ: система сама обнаруживает потерю связи производитель→приложение→runtime",
-      "repo": "polimat-hub",
-      "depends_on": [],
-      "status": "DONE",
-      "deliverable": "tools/chain_watch.py + tools/chain-watch.json + cron workflow + 14 тестов",
-      "acceptance": [
-        "Живой прогон по реальным репо и Pages (никакой выдуманной поверхности)",
-        "Честные состояния звеньев INTACT/DEGRADED/UNKNOWN/STALE/BROKEN, UNKNOWN ≠ FALSE",
-        "BROKEN/STALE = exit 1 + дедуплицированный тикет-сирена",
-        "Пломба прогона коммитится ботом в reports/chain-state.json"
-      ],
-      "evidence_required": [
-        "первый живой прогон с находками",
-        "CI workflow run",
-        "sealed state на main"
-      ],
-      "human_gate": false,
-      "notes": "DONE. Первый же живой прогон (2026-12-09T14:48Z) поймал 2 реальных разрыва: homepage-counters BROKEN (продюсер-сирота numbers.json), karta-projection STALE (221ч) — система родилась с находками, не с зелёной ложью. Независимая верификация = работающий страж: тики chain-watch[bot] (092c209, 284d2a3) и exit-коды прогонов. Остаточное: верили deployments API как истине деплоя (/pages/builds/latest — легаси-ложь, вскрыто в цикле).",
-      "evidence_refs": [
-        "PR #130 (merge d9f2f6a)",
-        "tools/chain_watch.py",
-        "reports/chain-state.json",
-        "tests/test_chain_watch.py (14)"
-      ]
-    },
-    {
-      "id": "WCH-02",
-      "priority": "P0",
-      "stream": "A",
-      "title": "Ремонт homepage-counters: real-consumer numbers.json в index.html",
-      "repo": "polimat-hub",
-      "depends_on": [
-        "WCH-01"
-      ],
-      "status": "DONE",
-      "deliverable": "Потребитель производителя в rtynbirf.github.io/index.html",
-      "acceptance": [
-        "index.html делает fetch('numbers.json') и показывает public.repos живым",
-        "Хардкод остаётся fallback-ом (fallback over lies), ноль не рисуется",
-        "CI репо зелёный; Pages деплой success"
-      ],
-      "evidence_required": [
-        "deploy sha",
-        "live probe стража"
-      ],
-      "human_gate": false,
-      "notes": "DONE. Worker llm-agent-004; независимая верификация chain-watch[bot]: consumer_reference INTACT ('numbers.json' referenced by index.html) в пломбе 284d2a3. Остаточное: runtime_deploy DEGRADED — лаг деплоя на нескриптовых pentad-тиках (served content matches HEAD), самозатягивается на следующем контентном деплое.",
-      "evidence_refs": [
-        "PR #18 rtynbirf.github.io (merge d5d075a)",
-        "Pages deploy 8413570282 success",
-        "sealed tick 284d2a3"
-      ]
-    },
-    {
-      "id": "WCH-03",
-      "priority": "P0",
-      "stream": "A",
-      "title": "Ремонт karta-projection: karta.md пишется тем же прогоном, что продюсер",
-      "repo": "polimat-hub",
-      "depends_on": [
-        "WCH-01"
-      ],
-      "status": "DONE",
-      "deliverable": "gen_karta.py пишет karta.md + nightly коммитит + КРИТИК проверяет штамп",
-      "acceptance": [
-        "Проекция обновляется тем же запуском gen_karta.py (не ручной переклейкой штампа)",
-        "КРИТИК падает (exit 5), если проекция-сирота",
-        "Ночной прогон зелёный, штамп karta.md == generated_at karta.json"
-      ],
-      "evidence_required": [
-        "nightly run",
-        "live probe стража"
-      ],
-      "human_gate": false,
-      "notes": "DONE. Worker llm-agent-004; независимая верификация chain-watch[bot]: projection_stamp INTACT ('projection stamp matches producer run') в пломбе 284d2a3; nightly run #27 completed success (штамп 2026-12-09T15:12:44Z в обоих файлах). Конструктивное решение: karta.md = близнец README того же прогона.",
-      "evidence_refs": [
-        "PR #39 karta (merge c62ce6e)",
-        "karta-nightly run #27",
-        "sealed tick 284d2a3"
-      ]
-    },
-    {
-      "id": "WCH-04",
-      "priority": "P0",
-      "stream": "A",
-      "title": "Ремонт стража: GITHUB_TOKEN в шаге прогона (тихий слепой тик)",
-      "repo": "polimat-hub",
-      "depends_on": [
-        "WCH-01"
-      ],
-      "status": "DONE",
-      "deliverable": "env GH_TOKEN в .github/workflows/chain-watch.yml",
-      "acceptance": [
-        "Dispatch-тик с токеном видит территорию (нет шторма UNKNOWN за 0.6с)"
-      ],
-      "evidence_required": [
-        "сравнение слепого и зрячего тиков"
-      ],
-      "human_gate": false,
-      "notes": "DONE. Вскрыто 2026-12-09T15:20Z: без токена скрипт анонимен (60 req/ч на runner-IP), все звенья UNKNOWN — честно, но слепо; первый cron-прогон уцелел на свободной квоте. Ремонт: GH_TOKEN=GITHUB_TOKEN (1000+ req/ч). Верификация: следующий прогон (с токеном, GH_TOKEN: *** в логе) увидел всю территорию.",
-      "evidence_refs": [
-        "PR #131 (merge 606c409)",
-        "run 48336839408 с токеном"
-      ]
-    },
-    {
-      "id": "WCH-05",
-      "priority": "P0",
-      "stream": "A",
-      "title": "Ремонт пломбы стража: гонка с pentad-тиком (autostash рвал индекс)",
-      "repo": "polimat-hub",
-      "depends_on": [
-        "WCH-04"
-      ],
-      "status": "DONE",
-      "deliverable": "Порядок pull→add→commit→push в шаге пломбы",
-      "acceptance": [
-        "Пломба с живым вердиктом коммитится при гонке с pentad-тиком"
-      ],
-      "evidence_required": [
-        "упавший run и восстановленный",
-        "sealed tick на main"
-      ],
-      "human_gate": false,
-      "notes": "DONE. Run 48335874331: страж увидел территорию (overall=DEGRADED, broken=none), но пломба пала — git pull --rebase --autostash ПОСЛЕ git add возвращал изменения unstaged → 'no changes added to commit' → exit 1. Ремонт: pull ДО add. Верификация: пломба 284d2a3 легла на main при живой гонке (pentad-тик 2931109 внутри окна).",
-      "evidence_refs": [
-        "PR #132 (merge db99bae)",
-        "упавший run 48335874331",
-        "sealed tick 284d2a3"
-      ]
-    },
-    {
-      "id": "WCH-06",
-      "priority": "P0",
-      "stream": "A",
-      "title": "Интеграция блока СВЯЗЬ (43/55) в опубликованный runtime + проба стража",
-      "repo": "polimat-hub",
-      "depends_on": [
-        "WCH-02"
-      ],
-      "status": "DONE",
-      "deliverable": "/svyaz/ на rtynbirf.github.io + проба в tools/chain-watch.json",
-      "acceptance": [
-        "Две версии блока СВЯЗЬ слиты в один однофайловый 100% local-first узел (0 сетевых вызовов)",
-        "Headless-проверка работоспособности: все ключевые кнопки/потоки, 0 ошибок консоли",
-        "Страница опубликована на Pages и связана с главной (навбар + футер)",
-        "Страж щупает новую страницу (probe svyaz/index.html)"
-      ],
-      "evidence_required": [
-        "headless test log (34/34)",
-        "PR rtynbirf.github.io",
-        "deploy sha",
-        "chain-watch probe"
-      ],
-      "human_gate": false,
-      "notes": "DONE. Интеграция: база 100% Local-First + пульт 9 каналов с политиками и честным fallback, append-only hash chain, настоящая ECDSA verify (subtle.verify ловит подмену), TTS/тактильный репрезентатор, спектр суверенности, личность узла, доступность. Headless: 34/34 PASS, 0 ошибок консоли. Ограничение доступа: репо rtynbirf/singulary токену не открыт (404 contents/raw/git) — страница опубликована на корневом сайте /svyaz/ (он в верифицируемой цепи homepage-counters).",
-      "evidence_refs": [
-        "PR #19 rtynbirf.github.io",
-        "https://rtynbirf.github.io/svyaz/",
-        "tests/test_chain_watch.py 14/14 после добавления пробы"
-      ]
-    }
-  ]
+ "schema_version": "1.0",
+ "master_issue": "https://github.com/rtynbirf/polimat-hub/issues/118",
+ "package_status": "READY_FOR_EXECUTION",
+ "initiative_status": "NOT_DONE",
+ "tasks": [
+  {
+   "id": "RT-01",
+   "priority": "P0",
+   "stream": "B",
+   "title": "Prove dispatcher-backed worker evidence lifecycle",
+   "repo": "polimat-hub",
+   "depends_on": [],
+   "status": "DONE",
+   "deliverable": "Worker-generated PR plus dispatcher submission and independent verifier receipt",
+   "acceptance": [
+    "Worker claims this task through dispatcher with a live lease",
+    "Worker submits evidence against the claim token",
+    "Independent workflow re-runs required tests on the exact PR head",
+    "Independent verifier records PASS or BLOCKED; only PASS can transition dispatcher state to DONE",
+    "PR and evidence artifact references are retained"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "dispatcher claim and submission records",
+    "worker workflow run",
+    "independent verifier workflow run",
+    "verifier receipt"
+   ],
+   "human_gate": false,
+   "notes": "DONE by dispatcher attempt 9, verified PASS by independent auditor (independent-verifier:agent-50f0f5fa) after 7 audit rounds and 15 findings, all remediated and re-audited; verified head a5742af7281b30f8639cf064d76e174de2ece191; see VERIFIER-ROUNDS.md for the round ledger.",
+   "evidence_refs": [
+    "execution/master-118/runtime/cycles/RT-01/REPORT.md",
+    "execution/master-118/runtime/cycles/RT-01/VERIFIER-ROUNDS.md",
+    "execution/master-118/runtime/cycles/RT-01/submission.json",
+    "execution/master-118/runtime/cycles/RT-01/dispatcher-submitted.sqlite3",
+    "execution/master-118/runtime/cycles/RT-01/attempt2/patch.diff",
+    "execution/master-118/runtime/cycles/RT-01/attempt2/patch.sha256",
+    "execution/master-118/runtime/cycles/RT-01/attempt2/test-results.txt"
+   ]
+  },
+  {
+   "id": "WRK-02",
+   "priority": "P0",
+   "stream": "B",
+   "title": "Replace hosted-Copilot executor with account-LLM executor",
+   "repo": "polimat-hub",
+   "depends_on": [
+    "RT-01"
+   ],
+   "status": "DONE",
+   "deliverable": "Bounded patch: runtime/llm_agent.py (OpenAI-compatible account-LLM executor) + unit tests + master118-agent-worker.yml rewired off the Copilot CLI",
+   "acceptance": [
+    "COPILOT_GITHUB_TOKEN dependency and Copilot CLI install are removed from master118-agent-worker.yml",
+    "Executor calls an OpenAI-compatible chat API with a pluggable transport; no new repository secrets are introduced (GH_PAT is reused)",
+    "Protected-path policy, dispatcher claim/submit lifecycle and evidence schema are preserved unchanged",
+    "LLM-authored core (llm_agent.py, tests, workflow step) is produced through logged chat completions with transcripts retained as evidence",
+    "All five suites stay green: dispatcher contract tests, smoke, master118 fsm, organism gate, manifest snapshot"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "patch digest and transcript of every LLM call",
+    "test and workflow results",
+    "independent auditor verdict"
+   ],
+   "human_gate": false,
+   "notes": "DONE in cycle 002: hosted-Copilot executor removed (COPILOT_GITHUB_TOKEN never existed; the Copilot path was declared but never runnable), account-LLM executor shipped (llm_agent.py, stdlib, GH_PAT via OpenAI-compatible endpoint). Executor = glm-4-plus chat completions (16 authoring rounds logged); live run_rounds loop blocked a real .github/workflows injection attempt. Independent auditor llm-auditor-002: PASS (7 non-blocking findings, N1 major recorded). Verified head 57c773e/9cf992b, digest 346e2dd1, PR #127 squash-merged as 657ace1.",
+   "evidence_refs": [
+    "execution/master-118/runtime/cycles/WRK-02/REPORT.md",
+    "execution/master-118/runtime/cycles/WRK-02/patch.sha256",
+    "execution/master-118/runtime/cycles/WRK-02/test-results.txt",
+    "execution/master-118/runtime/cycles/WRK-02/verifier/RECEIPT.md",
+    "execution/master-118/runtime/cycles/WRK-02/verifier/round-1.json",
+    "execution/master-118/runtime/cycles/WRK-02/llm-loop/state.json"
+   ]
+  },
+  {
+   "id": "INV-01",
+   "priority": "P0",
+   "stream": "A",
+   "title": "Live inventory and HEAD SHA",
+   "repo": "polimat-hub",
+   "depends_on": [],
+   "status": "DONE",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false,
+   "evidence_refs": [
+    "execution/master-118/audit/inventory-2026-12-07.json",
+    "execution/master-118/audit/inventory-shard-01.json",
+    "execution/master-118/audit/inventory-shard-02.json",
+    "execution/master-118/audit/inventory-shard-03.json",
+    "execution/master-118/audit/inventory-shard-04.json",
+    "execution/master-118/audit/inventory-shard-05.json",
+    "execution/master-118/audit/inventory-shard-06.json",
+    "execution/master-118/audit/inventory-shard-07.json",
+    "execution/master-118/audit/inventory-verify-2026-12-09.py",
+    "execution/master-118/audit/inventory-verify-2026-12-09.json",
+    "execution/master-118/runtime/cycles/INV-01/REPORT.md",
+    "execution/master-118/runtime/cycles/INV-01/dispatcher-verified.sqlite3"
+   ],
+   "notes": "Verified DONE by independent auditor llm-auditor-003 (cycle 003, 2026-12-09): live PAT-channel audit PASS — 91/91 unique, missing=0 extra=0, flags equal, 0 fabricated SHAs (89 drifted proven in-history). Submission pre-dated the dispatcher; row reconstructed from manifest+evidence_refs, verify executed through real dispatcher code path.",
+   "verdict": "PASS",
+   "verified_by": "llm-auditor-003",
+   "verified_at": "2026-12-09"
+  },
+  {
+   "id": "INV-02",
+   "priority": "P1",
+   "stream": "A",
+   "title": "Reconcile inventory, index, matrix and karta",
+   "repo": "polimat-hub",
+   "depends_on": [
+    "INV-01"
+   ],
+   "status": "DONE",
+   "deliverable": "recon-2026-12-10.json — сверка inventory ↔ index(шарды) ↔ matrix ↔ karta по живой переписи",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false,
+   "notes": "DONE (цикл 005). 7/7 проверок SUPPORTED: перепись 91=91; живых 90; окаменелостей 1 (universal-agent); forks 1 (markitdown); матрица 91=91 покрывает перепись без расхождений; karta.json totals совпал с живым пересчётом; шард-индекс 91 без дублей. HEAD двигался у 89/91 с 2026-12-07 — инвентарь-07 честно остаётся baseline, не live.",
+   "verdict": "PASS",
+   "verified_by": "llm-auditor-005",
+   "evidence_refs": [
+    "execution/master-118/audit/recon-2026-12-10.json",
+    "execution/master-118/audit/inventory-2026-12-07.json",
+    "REPOSITORY-ROLE-MATRIX-2026-12-05.md"
+   ]
+  },
+  {
+   "id": "AUD-01",
+   "priority": "P1",
+   "stream": "A",
+   "title": "Audit all discovered repositories",
+   "repo": "polimat-hub",
+   "depends_on": [
+    "INV-01"
+   ],
+   "status": "DONE",
+   "deliverable": "repo-audit-2026-12-10.jsonl (91 COMPLETE) + coverage + отчёт находок + чексуммы",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false,
+   "notes": "DONE (цикл 005). Живой аудит 91/91 репо по спецификации 04 API-поверхностью: перепись, HEAD, дерево (AGENTS.md/README/workflows), CI-прогоны, PR, Pages, deployments, protection. Канал аудитора = fine-grained PAT владельца, независимый от воркера GITHUB_TOKEN. Итог: P0=0 P1=0, P2=6 (12 открытых PR singulyar — стройка коммуникатора; CI-failure только на archived universal-agent), CLEAN=85. Недоступное записано как INACCESSIBLE, не как CLEAN. Ограничения: содержимое AGENTS.md не сверялось с законом (шаг после LAW-01); секреты/алерты вне пермишенов канала (SYS-01).",
+   "verdict": "PASS",
+   "verified_by": "llm-auditor-005",
+   "evidence_refs": [
+    "execution/master-118/audit/repo-audit-2026-12-10.jsonl",
+    "execution/master-118/audit/repo-audit-coverage-2026-12-10.json",
+    "reports/AUD-01-REPO-AUDIT.md",
+    "execution/master-118/audit/checksums-2026-12-10.txt"
+   ]
+  },
+  {
+   "id": "AUD-02",
+   "priority": "P1",
+   "stream": "A",
+   "title": "Prioritize findings and assign owners",
+   "repo": "polimat-hub",
+   "depends_on": [
+    "AUD-01"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": true
+  },
+  {
+   "id": "INT-01",
+   "priority": "P1",
+   "stream": "F",
+   "title": "Evidence-backed typed contract graph",
+   "repo": "polimat-hub",
+   "depends_on": [
+    "AUD-01"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false
+  },
+  {
+   "id": "INT-02",
+   "priority": "P1",
+   "stream": "F",
+   "title": "Boundary reviews and consumer compatibility",
+   "repo": "polimat-hub",
+   "depends_on": [
+    "INT-01"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false
+  },
+  {
+   "id": "AGT-01",
+   "priority": "P1",
+   "stream": "B",
+   "title": "Map real agent runtime and safety controls",
+   "repo": "polymat-hive",
+   "depends_on": [
+    "INV-01"
+   ],
+   "status": "DONE",
+   "deliverable": "agent-runtime-verify-2026-12-10.json — независимая верификация карты runtime на точном SHA",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false,
+   "evidence_refs": [
+    "execution/master-118/audit/agent-runtime-polymat-hive-2026-12-07.md",
+    "execution/master-118/audit/agent-runtime-verify-2026-12-10.json"
+   ],
+   "notes": "DONE (цикл 005). Верификация доказательства на HEAD 9f0c68aa589f: opt-in триггер, permissions (triage contents:read+issues:write; audit read-only), пины SHA (checkout, Singulyar actions c669beaf, Copilot 1.0.120), GGUF-скачивание с внешнего HF — всё CONFIRMED. Тесты parser+auditor на этом SHA: 10/10 OK. Остаточные риски (prompt injection, компрометация action, runtime isolation) — вне поверхности, область SYS-01.",
+   "verdict": "PASS",
+   "verified_by": "llm-auditor-005"
+  },
+  {
+   "id": "AGT-02",
+   "priority": "P1",
+   "stream": "B",
+   "title": "Prove safe end-to-end agent execution",
+   "repo": "polymat-hive",
+   "depends_on": [
+    "AGT-01"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false
+  },
+  {
+   "id": "AGT-03",
+   "priority": "P1",
+   "stream": "B",
+   "title": "Close FSM retry, timeout, lease and recovery gaps",
+   "repo": "polymat-hive",
+   "depends_on": [
+    "AGT-02"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false
+  },
+  {
+   "id": "SEM-01",
+   "priority": "P1",
+   "stream": "C",
+   "title": "Map Semantic Core components and gaps",
+   "repo": "polymath-multiagent",
+   "depends_on": [
+    "AUD-01"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false
+  },
+  {
+   "id": "SEM-02",
+   "priority": "P1",
+   "stream": "C",
+   "title": "Align versioned semantic IO contract",
+   "repo": "polymath-multiagent",
+   "depends_on": [
+    "SEM-01"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": true
+  },
+  {
+   "id": "SEM-03",
+   "priority": "P1",
+   "stream": "C",
+   "title": "Build golden, adversarial and mutation corpus",
+   "repo": "polymath-multiagent",
+   "depends_on": [
+    "SEM-02"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": true
+  },
+  {
+   "id": "SEM-04",
+   "priority": "P1",
+   "stream": "C",
+   "title": "Integrate Semantic Core end-to-end with Singulyar",
+   "repo": "singulyar",
+   "depends_on": [
+    "SEM-03",
+    "INT-01"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false
+  },
+  {
+   "id": "SIN-01",
+   "priority": "P1",
+   "stream": "D",
+   "title": "Recheck Singulyar live state, PRs and deployment",
+   "repo": "singulyar",
+   "depends_on": [
+    "INV-01"
+   ],
+   "status": "DONE",
+   "deliverable": "singulyar-live-2026-12-10.json — живое состояние коммуникатора, деплой, PR, цепь",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false,
+   "verdict": "PASS",
+   "verified_by": "llm-auditor-005",
+   "notes": "DONE (цикл 005). Live HTTP 200 (132577B). Истина деплоя: deployments API success на rumu HEAD 6a47d063 (pages API status=errored от 2026-11-06 — легаси-ложь при build_type=workflow, зафиксирована как окаменелость). Runtime свежий: sng-deploy-sha в отданном HTML = rumu HEAD; diff 38 байт = правда-штамп pages.yml, легитимная трансформация. Цепь singulyar-site: INTACT (пломба стража). Открытых PR 12 — стройка коммуникатора идёт, блокеров в живом runtime не обнаружено.",
+   "evidence_refs": [
+    "execution/master-118/audit/singulyar-live-2026-12-10.json",
+    "reports/chain-state.json",
+    "https://rtynbirf.github.io/singulyar/index.html"
+   ]
+  },
+  {
+   "id": "SIN-02",
+   "priority": "P1",
+   "stream": "D",
+   "title": "Resolve existing Singulyar blockers",
+   "repo": "singulyar",
+   "depends_on": [
+    "SIN-01"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false
+  },
+  {
+   "id": "SIN-03",
+   "priority": "P1",
+   "stream": "D",
+   "title": "Run responsive, accessibility, offline and browser E2E",
+   "repo": "singulyar",
+   "depends_on": [
+    "SIN-02",
+    "SEM-04"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false
+  },
+  {
+   "id": "SIN-04",
+   "priority": "P1",
+   "stream": "D",
+   "title": "Verify production and real devices",
+   "repo": "singulyar",
+   "depends_on": [
+    "SIN-03"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": true
+  },
+  {
+   "id": "LAW-01",
+   "priority": "P1",
+   "stream": "E",
+   "title": "Resolve completion-law source PRs and policy",
+   "repo": ".github",
+   "depends_on": [
+    "INV-01"
+   ],
+   "status": "READY",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": true,
+   "notes": "Материалы human gate подготовлены (цикл 005): PR #31 .github (голова 5509566, REPOSITORY_LAW.md 44 строки + AGENTS.md ссылка + CONTRIBUTING), CI для head SHA = 0 прогонов (честно), закон не противоречит чартеру и acceptance. Поддержка rollout из живого аудита: AGENTS.md есть в 91/91 репо (наличие, не содержательная сверка — отдельный шаг после merge). Решение за владельцем.",
+   "evidence_refs": [
+    "execution/master-118/audit/law01-pr31-materials-2026-12-10.json",
+    "execution/master-118/audit/repo-audit-2026-12-10.jsonl"
+   ]
+  },
+  {
+   "id": "LAW-02",
+   "priority": "P1",
+   "stream": "E",
+   "title": "Pilot and rollout completion law",
+   "repo": "polimat-hub",
+   "depends_on": [
+    "LAW-01",
+    "AUD-01"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false
+  },
+  {
+   "id": "LAW-03",
+   "priority": "P1",
+   "stream": "E",
+   "title": "Publish coverage and drift gate",
+   "repo": ".github",
+   "depends_on": [
+    "LAW-02"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false
+  },
+  {
+   "id": "MAP-01",
+   "priority": "P1",
+   "stream": "G",
+   "title": "Regenerate karta from current SSOT",
+   "repo": "karta",
+   "depends_on": [
+    "INV-02"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false
+  },
+  {
+   "id": "MAP-02",
+   "priority": "P2",
+   "stream": "G",
+   "title": "Add karta stale detection and scheduled refresh",
+   "repo": "karta",
+   "depends_on": [
+    "MAP-01"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false
+  },
+  {
+   "id": "SYS-01",
+   "priority": "P1",
+   "stream": "H",
+   "title": "Independent red-team audit of final evidence",
+   "repo": "polimat-hub",
+   "depends_on": [
+    "AGT-03",
+    "SEM-04",
+    "SIN-04",
+    "LAW-03",
+    "MAP-02",
+    "INT-02"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false
+  },
+  {
+   "id": "SYS-02",
+   "priority": "P1",
+   "stream": "H",
+   "title": "Publish closure dossier and request human sign-off",
+   "repo": "polimat-hub",
+   "depends_on": [
+    "SYS-01"
+   ],
+   "status": "BLOCKED",
+   "deliverable": "Task-specific evidence bundle and PR/issue",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": true
+  },
+  {
+   "id": "WCH-01",
+   "priority": "P0",
+   "stream": "A",
+   "title": "СВЯЗЬ-СТРАЖ: система сама обнаруживает потерю связи производитель→приложение→runtime",
+   "repo": "polimat-hub",
+   "depends_on": [],
+   "status": "DONE",
+   "deliverable": "tools/chain_watch.py + tools/chain-watch.json + cron workflow + 14 тестов",
+   "acceptance": [
+    "Живой прогон по реальным репо и Pages (никакой выдуманной поверхности)",
+    "Честные состояния звеньев INTACT/DEGRADED/UNKNOWN/STALE/BROKEN, UNKNOWN ≠ FALSE",
+    "BROKEN/STALE = exit 1 + дедуплицированный тикет-сирена",
+    "Пломба прогона коммитится ботом в reports/chain-state.json"
+   ],
+   "evidence_required": [
+    "первый живой прогон с находками",
+    "CI workflow run",
+    "sealed state на main"
+   ],
+   "human_gate": false,
+   "notes": "DONE. Первый же живой прогон (2026-12-09T14:48Z) поймал 2 реальных разрыва: homepage-counters BROKEN (продюсер-сирота numbers.json), karta-projection STALE (221ч) — система родилась с находками, не с зелёной ложью. Независимая верификация = работающий страж: тики chain-watch[bot] (092c209, 284d2a3) и exit-коды прогонов. Остаточное: верили deployments API как истине деплоя (/pages/builds/latest — легаси-ложь, вскрыто в цикле).",
+   "evidence_refs": [
+    "PR #130 (merge d9f2f6a)",
+    "tools/chain_watch.py",
+    "reports/chain-state.json",
+    "tests/test_chain_watch.py (14)"
+   ]
+  },
+  {
+   "id": "WCH-02",
+   "priority": "P0",
+   "stream": "A",
+   "title": "Ремонт homepage-counters: real-consumer numbers.json в index.html",
+   "repo": "polimat-hub",
+   "depends_on": [
+    "WCH-01"
+   ],
+   "status": "DONE",
+   "deliverable": "Потребитель производителя в rtynbirf.github.io/index.html",
+   "acceptance": [
+    "index.html делает fetch('numbers.json') и показывает public.repos живым",
+    "Хардкод остаётся fallback-ом (fallback over lies), ноль не рисуется",
+    "CI репо зелёный; Pages деплой success"
+   ],
+   "evidence_required": [
+    "deploy sha",
+    "live probe стража"
+   ],
+   "human_gate": false,
+   "notes": "DONE. Worker llm-agent-004; независимая верификация chain-watch[bot]: consumer_reference INTACT ('numbers.json' referenced by index.html) в пломбе 284d2a3. Остаточное: runtime_deploy DEGRADED — лаг деплоя на нескриптовых pentad-тиках (served content matches HEAD), самозатягивается на следующем контентном деплое.",
+   "evidence_refs": [
+    "PR #18 rtynbirf.github.io (merge d5d075a)",
+    "Pages deploy 8413570282 success",
+    "sealed tick 284d2a3"
+   ]
+  },
+  {
+   "id": "WCH-03",
+   "priority": "P0",
+   "stream": "A",
+   "title": "Ремонт karta-projection: karta.md пишется тем же прогоном, что продюсер",
+   "repo": "polimat-hub",
+   "depends_on": [
+    "WCH-01"
+   ],
+   "status": "DONE",
+   "deliverable": "gen_karta.py пишет karta.md + nightly коммитит + КРИТИК проверяет штамп",
+   "acceptance": [
+    "Проекция обновляется тем же запуском gen_karta.py (не ручной переклейкой штампа)",
+    "КРИТИК падает (exit 5), если проекция-сирота",
+    "Ночной прогон зелёный, штамп karta.md == generated_at karta.json"
+   ],
+   "evidence_required": [
+    "nightly run",
+    "live probe стража"
+   ],
+   "human_gate": false,
+   "notes": "DONE. Worker llm-agent-004; независимая верификация chain-watch[bot]: projection_stamp INTACT ('projection stamp matches producer run') в пломбе 284d2a3; nightly run #27 completed success (штамп 2026-12-09T15:12:44Z в обоих файлах). Конструктивное решение: karta.md = близнец README того же прогона.",
+   "evidence_refs": [
+    "PR #39 karta (merge c62ce6e)",
+    "karta-nightly run #27",
+    "sealed tick 284d2a3"
+   ]
+  },
+  {
+   "id": "WCH-04",
+   "priority": "P0",
+   "stream": "A",
+   "title": "Ремонт стража: GITHUB_TOKEN в шаге прогона (тихий слепой тик)",
+   "repo": "polimat-hub",
+   "depends_on": [
+    "WCH-01"
+   ],
+   "status": "DONE",
+   "deliverable": "env GH_TOKEN в .github/workflows/chain-watch.yml",
+   "acceptance": [
+    "Dispatch-тик с токеном видит территорию (нет шторма UNKNOWN за 0.6с)"
+   ],
+   "evidence_required": [
+    "сравнение слепого и зрячего тиков"
+   ],
+   "human_gate": false,
+   "notes": "DONE. Вскрыто 2026-12-09T15:20Z: без токена скрипт анонимен (60 req/ч на runner-IP), все звенья UNKNOWN — честно, но слепо; первый cron-прогон уцелел на свободной квоте. Ремонт: GH_TOKEN=GITHUB_TOKEN (1000+ req/ч). Верификация: следующий прогон (с токеном, GH_TOKEN: *** в логе) увидел всю территорию.",
+   "evidence_refs": [
+    "PR #131 (merge 606c409)",
+    "run 48336839408 с токеном"
+   ]
+  },
+  {
+   "id": "WCH-05",
+   "priority": "P0",
+   "stream": "A",
+   "title": "Ремонт пломбы стража: гонка с pentad-тиком (autostash рвал индекс)",
+   "repo": "polimat-hub",
+   "depends_on": [
+    "WCH-04"
+   ],
+   "status": "DONE",
+   "deliverable": "Порядок pull→add→commit→push в шаге пломбы",
+   "acceptance": [
+    "Пломба с живым вердиктом коммитится при гонке с pentad-тиком"
+   ],
+   "evidence_required": [
+    "упавший run и восстановленный",
+    "sealed tick на main"
+   ],
+   "human_gate": false,
+   "notes": "DONE. Run 48335874331: страж увидел территорию (overall=DEGRADED, broken=none), но пломба пала — git pull --rebase --autostash ПОСЛЕ git add возвращал изменения unstaged → 'no changes added to commit' → exit 1. Ремонт: pull ДО add. Верификация: пломба 284d2a3 легла на main при живой гонке (pentad-тик 2931109 внутри окна).",
+   "evidence_refs": [
+    "PR #132 (merge db99bae)",
+    "упавший run 48335874331",
+    "sealed tick 284d2a3"
+   ]
+  },
+  {
+   "id": "WCH-06",
+   "priority": "P0",
+   "stream": "A",
+   "title": "Интеграция блока СВЯЗЬ (43/55) в опубликованный runtime + проба стража",
+   "repo": "polimat-hub",
+   "depends_on": [
+    "WCH-02"
+   ],
+   "status": "DONE",
+   "deliverable": "/svyaz/ на rtynbirf.github.io + проба в tools/chain-watch.json",
+   "acceptance": [
+    "Две версии блока СВЯЗЬ слиты в один однофайловый 100% local-first узел (0 сетевых вызовов)",
+    "Headless-проверка работоспособности: все ключевые кнопки/потоки, 0 ошибок консоли",
+    "Страница опубликована на Pages и связана с главной (навбар + футер)",
+    "Страж щупает новую страницу (probe svyaz/index.html)"
+   ],
+   "evidence_required": [
+    "headless test log (34/34)",
+    "PR rtynbirf.github.io",
+    "deploy sha",
+    "chain-watch probe"
+   ],
+   "human_gate": false,
+   "notes": "DONE. Интеграция: база 100% Local-First + пульт 9 каналов с политиками и честным fallback, append-only hash chain, настоящая ECDSA verify (subtle.verify ловит подмену), TTS/тактильный репрезентатор, спектр суверенности, личность узла, доступность. Headless: 34/34 PASS, 0 ошибок консоли. Ограничение доступа: репо rtynbirf/singulary токену не открыт (404 contents/raw/git) — страница опубликована на корневом сайте /svyaz/ (он в верифицируемой цепи homepage-counters).",
+   "evidence_refs": [
+    "PR #19 rtynbirf.github.io",
+    "https://rtynbirf.github.io/svyaz/",
+    "tests/test_chain_watch.py 14/14 после добавления пробы"
+   ]
+  }
+ ]
 }

@@ -1,0 +1,16 @@
+{
+ "observed_at": "2026-12-09T16:49:12Z",
+ "discovered": 91,
+ "audited_complete": 91,
+ "audited_partial": 0,
+ "not_audited": 0,
+ "severity_counts": {
+  "P0": 0,
+  "P1": 0,
+  "P2": 6,
+  "CLEAN": 85
+ },
+ "inaccessible_notes": "branch protection у большинства 404 (отсутствует или вне пермишенов токена) — это НЕ «чисто», это недоступно",
+ "auditor": "llm-auditor-005",
+ "auditor_channel": "fine-grained PAT владельца (Contents/Actions/Metadata read) — независимый канал, отдельный от воркера GITHUB_TOKEN"
+}
