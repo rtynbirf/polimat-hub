@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "guard": "СВЯЗЬ-СТРАЖ",
+  "mandate": "Приказ хозяина 2026-12-09: система сама обнаруживает потерю связи между производителем данных, приложением и опубликованным runtime. Цепи реальные, сняты с живых репо (цикл 003-стиль: никакой выдуманной поверхности).",
+  "chains": [
+    {
+      "id": "singulyar-site",
+      "title": "СИНГУЛЯР: data/versions.json (производитель, ветка rumu) → сайт (приложение) → Pages runtime",
+      "producer": {
+        "kind": "artifact",
+        "repo": "rtynbirf/singulyar",
+        "branch": "rumu",
+        "path": "data/versions.json",
+        "ts_field": "дата",
+        "max_age_hours": 336
+      },
+      "app": [
+        {
+          "kind": "consumer_reference",
+          "repo": "rtynbirf/singulyar",
+          "branch": "rumu",
+          "files": ["index.html", "sw.js"],
+          "must_contain": "versions.json"
+        }
+      ],
+      "runtime": {
+        "kind": "deploy",
+        "repo": "rtynbirf/singulyar",
+        "branch": "rumu",
+        "environment": "github-pages",
+        "probes": [
+          {
+            "path": "data/versions.json",
+            "url": "https://rtynbirf.github.io/singulyar/data/versions.json"
+          }
+        ]
+      }
+    },
+    {
+      "id": "homepage-counters",
+      "title": "Корневой сайт: numbers.json (wave3-numbers, продюсер) → приложение (потребитель) → Pages runtime",
+      "producer": {
+        "kind": "artifact",
+        "repo": "rtynbirf/rtynbirf.github.io",
+        "branch": "main",
+        "path": "numbers.json",
+        "ts_field": "generated_at",
+        "max_age_hours": 168,
+        "consistency": {
+          "live": "users_public_repos",
+          "artifact_json_path": "public.repos"
+        }
+      },
+      "app": [
+        {
+          "kind": "consumer_reference",
+          "repo": "rtynbirf/rtynbirf.github.io",
+          "branch": "main",
+          "files": ["index.html", "llms.txt", "sw.js", "hologram.json"],
+          "must_contain": "numbers.json"
+        }
+      ],
+      "runtime": {
+        "kind": "deploy",
+        "repo": "rtynbirf/rtynbirf.github.io",
+        "branch": "main",
+        "environment": "github-pages",
+        "probes": [
+          {
+            "path": "numbers.json",
+            "url": "https://rtynbirf.github.io/numbers.json"
+          },
+          {
+            "path": "index.html",
+            "url": "https://rtynbirf.github.io/index.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "karta-projection",
+      "title": "КАРТА: karta.json (nightly-производитель) → karta.md (человеческая проекция со штампом прогона); Pages runtime отсутствует по конструкции",
+      "producer": {
+        "kind": "artifact",
+        "repo": "rtynbirf/karta",
+        "branch": "main",
+        "path": "karta.json",
+        "ts_field": "generated_at",
+        "max_age_hours": 36,
+        "consistency": {
+          "live": "users_public_repos",
+          "count_regex": "([0-9]+) репо",
+          "count_field": "source"
+        }
+      },
+      "app": [
+        {
+          "kind": "projection_stamp",
+          "repo": "rtynbirf/karta",
+          "branch": "main",
+          "path": "karta.md",
+          "stamp_regex": "сгенерировано `([0-9T:.\\-]+Z)`"
+        }
+      ],
+      "runtime": {
+        "kind": "none"
+      }
+    }
+  ]
+}
