@@ -1,0 +1,354 @@
+{
+ "action": "LAW-02 rollout",
+ "observed_at": "2026-12-09T18:48:10Z",
+ "results": {
+  "cell-swarm": {
+   "repo": "cell-swarm",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 44,
+   "pr_url": "https://github.com/rtynbirf/cell-swarm/pull/44",
+   "status": "MERGED",
+   "merge_sha": "764a7f5ada9aba6966239e6e81ee283f2f019ca8",
+   "verified": true
+  },
+  "cell65-host": {
+   "repo": "cell65-host",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 23,
+   "pr_url": "https://github.com/rtynbirf/cell65-host/pull/23",
+   "status": "MERGED",
+   "merge_sha": "0984cefa9b97f4e76f59847b2e34d01f617197b1",
+   "verified": true
+  },
+  "disciplina-myshleniya": {
+   "repo": "disciplina-myshleniya",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 13,
+   "pr_url": "https://github.com/rtynbirf/disciplina-myshleniya/pull/13",
+   "status": "MERGED",
+   "merge_sha": "88d15e1ff6841446558f427dc91dcc7fb6045f8a",
+   "verified": true
+  },
+  "domovenok": {
+   "repo": "domovenok",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 19,
+   "pr_url": "https://github.com/rtynbirf/domovenok/pull/19",
+   "status": "MERGED",
+   "merge_sha": "1794c08dd638cfa31baf476b5216f537da98f3c3",
+   "verified": true
+  },
+  "domovoy": {
+   "repo": "domovoy",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 14,
+   "pr_url": "https://github.com/rtynbirf/domovoy/pull/14",
+   "status": "MERGED",
+   "merge_sha": "0bc5d1e1c77f3e2cddd26e37913b71a04c579759",
+   "verified": true
+  },
+  "door-zero": {
+   "repo": "door-zero",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 16,
+   "pr_url": "https://github.com/rtynbirf/door-zero/pull/16",
+   "status": "MERGED",
+   "merge_sha": "02da66ab7f58860490f51976d7c26883cf6e5685",
+   "verified": true
+  },
+  "ekonomika": {
+   "repo": "ekonomika",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 17,
+   "pr_url": "https://github.com/rtynbirf/ekonomika/pull/17",
+   "status": "MERGED",
+   "merge_sha": "e2bc79586d2dccd11f57799ea185ba8a50bf42fc",
+   "verified": true
+  },
+  "fond-host": {
+   "repo": "fond-host",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 11,
+   "pr_url": "https://github.com/rtynbirf/fond-host/pull/11",
+   "status": "MERGED",
+   "merge_sha": "3fc45c35a4c349a8f062aeb63c874574c5bf0fee",
+   "verified": true
+  },
+  "free-man": {
+   "repo": "free-man",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 16,
+   "pr_url": "https://github.com/rtynbirf/free-man/pull/16",
+   "status": "MERGED",
+   "merge_sha": "18fd125868418e5df2a33a699e291550dcff07e4",
+   "verified": true
+  },
+  "genesis-v05": {
+   "repo": "genesis-v05",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 10,
+   "pr_url": "https://github.com/rtynbirf/genesis-v05/pull/10",
+   "status": "MERGED",
+   "merge_sha": "04abb18536a02fd3944f9fc31b8f715fc9925095",
+   "verified": true
+  },
+  "global-video-platforms-registry": {
+   "repo": "global-video-platforms-registry",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 17,
+   "pr_url": "https://github.com/rtynbirf/global-video-platforms-registry/pull/17",
+   "status": "MERGED",
+   "merge_sha": "19fc759cfe5ab8327f0d4d2934f5e7c6b109c482",
+   "verified": true
+  },
+  "hologram": {
+   "repo": "hologram",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 13,
+   "pr_url": "https://github.com/rtynbirf/hologram/pull/13",
+   "status": "MERGED",
+   "merge_sha": "75224a731f5040b62b24c79d4d780f1106c3afdf",
+   "verified": true
+  },
+  "index": {
+   "repo": "index",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 21,
+   "pr_url": "https://github.com/rtynbirf/index/pull/21",
+   "status": "MERGED",
+   "merge_sha": "dad5d20d3f93dfec3359c9ac33b517bbeda07875",
+   "verified": true
+  },
+  "language-through-the-ages": {
+   "repo": "language-through-the-ages",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 11,
+   "pr_url": "https://github.com/rtynbirf/language-through-the-ages/pull/11",
+   "status": "MERGED",
+   "merge_sha": "97cab7b2cacf35699e218a778b633e410d957a85",
+   "verified": true
+  },
+  "lean-canon": {
+   "repo": "lean-canon",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 16,
+   "pr_url": "https://github.com/rtynbirf/lean-canon/pull/16",
+   "status": "MERGED",
+   "merge_sha": "432c52d5e41de915de1111440bd09ec0a72e1e44",
+   "verified": true
+  },
+  "lfs-core": {
+   "repo": "lfs-core",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 14,
+   "pr_url": "https://github.com/rtynbirf/lfs-core/pull/14",
+   "status": "MERGED",
+   "merge_sha": "486ec126ed7e4c282dcdc8820759780cda2a1f74",
+   "verified": true
+  },
+  "meta": {
+   "repo": "meta",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 8,
+   "pr_url": "https://github.com/rtynbirf/meta/pull/8",
+   "status": "MERGED",
+   "merge_sha": "022be6f94cc85c4ad4fc05c3a8ef98491c769f8e",
+   "verified": true
+  },
+  "meta-layer-kit": {
+   "repo": "meta-layer-kit",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 5,
+   "pr_url": "https://github.com/rtynbirf/meta-layer-kit/pull/5",
+   "status": "MERGED",
+   "merge_sha": "44687e49e8cbeb061d9074f1e0ab4873699649a2",
+   "verified": true
+  },
+  "nemoy-svidetel": {
+   "repo": "nemoy-svidetel",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 10,
+   "pr_url": "https://github.com/rtynbirf/nemoy-svidetel/pull/10",
+   "status": "MERGED",
+   "merge_sha": "7c4fc95e6c61c013b8d8ac76b939cfdd30765232",
+   "verified": true
+  },
+  "neutral-browser": {
+   "repo": "neutral-browser",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 19,
+   "pr_url": "https://github.com/rtynbirf/neutral-browser/pull/19",
+   "status": "MERGED",
+   "merge_sha": "eeccbaa16f9bb2ec1f017079efe596e5f6650d15",
+   "verified": true
+  },
+  "noosetka": {
+   "repo": "noosetka",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 16,
+   "pr_url": "https://github.com/rtynbirf/noosetka/pull/16",
+   "status": "MERGED",
+   "merge_sha": "c0f3a2cda50047b547a4b448d43060cb920a49c9",
+   "verified": true
+  },
+  "nous": {
+   "repo": "nous",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 37,
+   "pr_url": "https://github.com/rtynbirf/nous/pull/37",
+   "status": "MERGED",
+   "merge_sha": "464c69669d63b727dddf6d60f4955c68da717f3d",
+   "verified": true
+  },
+  "polymath-atlas": {
+   "repo": "polymath-atlas",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 14,
+   "pr_url": "https://github.com/rtynbirf/polymath-atlas/pull/14",
+   "status": "MERGED",
+   "merge_sha": "fe63d40ba5e23e354523bb6e189ebd948f82a5fc",
+   "verified": true
+  },
+  "polymath-core": {
+   "repo": "polymath-core",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 14,
+   "pr_url": "https://github.com/rtynbirf/polymath-core/pull/14",
+   "status": "MERGED",
+   "merge_sha": "e0cc96a7f35c4fc8a9835434f88e562031fa7b84",
+   "verified": true
+  },
+  "polymath-os": {
+   "repo": "polymath-os",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 61,
+   "pr_url": "https://github.com/rtynbirf/polymath-os/pull/61",
+   "status": "MERGED",
+   "merge_sha": "c94ca944e2eb797e74cb7ac3f237ef352afd25b4",
+   "verified": true
+  },
+  "revo": {
+   "repo": "revo",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 16,
+   "pr_url": "https://github.com/rtynbirf/revo/pull/16",
+   "status": "MERGED",
+   "merge_sha": "1c0d0f74400d5f65a32f7b8c28dd3694f41199e4",
+   "verified": true
+  },
+  "rumu": {
+   "repo": "rumu",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 6,
+   "pr_url": "https://github.com/rtynbirf/rumu/pull/6",
+   "status": "MERGED",
+   "merge_sha": "f597990a2e10a6e77aeb07464009e7c494954ed5",
+   "verified": true
+  },
+  "runtime-protocol": {
+   "repo": "runtime-protocol",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 14,
+   "pr_url": "https://github.com/rtynbirf/runtime-protocol/pull/14",
+   "status": "MERGED",
+   "merge_sha": "1689d682a143ededf026f1c61bc87cb7ac316b67",
+   "verified": true
+  },
+  "ruvson": {
+   "repo": "ruvson",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 14,
+   "pr_url": "https://github.com/rtynbirf/ruvson/pull/14",
+   "status": "MERGED",
+   "merge_sha": "f9a482ed9ec3179812e09b51f0a33f816a286a5d",
+   "verified": true
+  },
+  "ruvson-lyrics": {
+   "repo": "ruvson-lyrics",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 25,
+   "pr_url": "https://github.com/rtynbirf/ruvson-lyrics/pull/25",
+   "status": "MERGED",
+   "merge_sha": "0abd7947d1704dd852d6db754e97d79a3659707c",
+   "verified": true
+  },
+  "ruvson-rse2": {
+   "repo": "ruvson-rse2",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 16,
+   "pr_url": "https://github.com/rtynbirf/ruvson-rse2/pull/16",
+   "status": "MERGED",
+   "merge_sha": "22dc4d17bed64316a886cbeb2339b853facb7aab",
+   "verified": true
+  },
+  "singulyar-a0-audit": {
+   "repo": "singulyar-a0-audit",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 16,
+   "pr_url": "https://github.com/rtynbirf/singulyar-a0-audit/pull/16",
+   "status": "MERGED",
+   "merge_sha": "36df28d5555cebdae4cd1e79bd14463fd351ab84",
+   "verified": true
+  },
+  "singulyar-llm": {
+   "repo": "singulyar-llm",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 24,
+   "pr_url": "https://github.com/rtynbirf/singulyar-llm/pull/24",
+   "status": "MERGED",
+   "merge_sha": "673a3da043e684f037d53db3029edde32bcdc66a",
+   "verified": true
+  },
+  "task-graph-propagator": {
+   "repo": "task-graph-propagator",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 11,
+   "pr_url": "https://github.com/rtynbirf/task-graph-propagator/pull/11",
+   "status": "MERGED",
+   "merge_sha": "3cea52bc5e9cf11235382b48c0ef02c83c9cd686",
+   "verified": true
+  },
+  "uace-polymat": {
+   "repo": "uace-polymat",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 15,
+   "pr_url": "https://github.com/rtynbirf/uace-polymat/pull/15",
+   "status": "MERGED",
+   "merge_sha": "706e50ac0c01ade810c89ff67f24dd59aebcccca",
+   "verified": true
+  },
+  "universal-agent": {
+   "repo": "universal-agent",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "status": "EXCEPTION_ARCHIVED",
+   "note": "archived-окаменелость — не переписываем (закону не подлежит, история сохраняется)"
+  },
+  "web-evolution-1991-2026": {
+   "repo": "web-evolution-1991-2026",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 10,
+   "pr_url": "https://github.com/rtynbirf/web-evolution-1991-2026/pull/10",
+   "status": "MERGED",
+   "merge_sha": "294a620f0b4a77ec37d61e40a9fd2402987073b1",
+   "verified": true
+  },
+  "windows-chronicle": {
+   "repo": "windows-chronicle",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 13,
+   "pr_url": "https://github.com/rtynbirf/windows-chronicle/pull/13",
+   "status": "MERGED",
+   "merge_sha": "ca0d6fb1cbd8b8e5c5d9416a0505874858b8ef1b",
+   "verified": true
+  },
+  "yazyk-skvoz-epohi": {
+   "repo": "yazyk-skvoz-epohi",
+   "observed_at": "2026-12-09T18:48:10Z",
+   "pr": 7,
+   "pr_url": "https://github.com/rtynbirf/yazyk-skvoz-epohi/pull/7",
+   "status": "MERGED",
+   "merge_sha": "162255390e72f3a9a1300aeb6ba780b81b24871f",
+   "verified": true
+  }
+ }
+}

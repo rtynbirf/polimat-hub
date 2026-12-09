@@ -1,0 +1,33 @@
+{
+ "action": "LAW-02 rollout",
+ "observed_at": "2026-12-09T18:47:21Z",
+ "results": {
+  "karta": {
+   "repo": "karta",
+   "observed_at": "2026-12-09T18:47:21Z",
+   "pr": 40,
+   "pr_url": "https://github.com/rtynbirf/karta/pull/40",
+   "status": "MERGED",
+   "merge_sha": "043426f22935ecc4b6b9aca23a57555302ba2f17",
+   "verified": true
+  },
+  "polimat-hub": {
+   "repo": "polimat-hub",
+   "observed_at": "2026-12-09T18:47:21Z",
+   "pr": 137,
+   "pr_url": "https://github.com/rtynbirf/polimat-hub/pull/137",
+   "status": "MERGED",
+   "merge_sha": "234f2b869a30d4e7af6a661334bedf7095a2813e",
+   "verified": true
+  },
+  "factum": {
+   "repo": "factum",
+   "observed_at": "2026-12-09T18:47:21Z",
+   "pr": 9,
+   "pr_url": "https://github.com/rtynbirf/factum/pull/9",
+   "status": "MERGED",
+   "merge_sha": "9ecf23f4ebf4570492e1a87e8b1fb9a844c49fdb",
+   "verified": true
+  }
+ }
+}

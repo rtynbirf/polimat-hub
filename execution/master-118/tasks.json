@@ -593,6 +593,41 @@
     "LAW-01",
     "AUD-01"
    ],
+   "status": "DONE",
+   "deliverable": "41 PR смержено и верифицировано (пилот karta #40, polimat-hub #137, factum #9 + батч 38); покрытие 90/91 живых AGENTS.md несут блок PRODUCT-COMPLETION-LAW",
+   "acceptance": [
+    "Scope and dependencies verified",
+    "Acceptance checks pass on exact SHA",
+    "Independent verification recorded",
+    "Limitations and residual risks explicit"
+   ],
+   "evidence_required": [
+    "base/head SHA",
+    "test and workflow results",
+    "artifact references",
+    "independent auditor verdict"
+   ],
+   "human_gate": false,
+   "notes": "DONE (цикл 005, исполнено командой «делай»). Пилот 3 репо (MERGED 3/3, verified 3/3) → батч 38 репо (MERGED 38/38, verified 38/38, 0 провалов). Блок добавлялся идемпотентно (уже ссылающиеся пропускались), существующий текст AGENTS.md не менялся, маркеры BEGIN/END для drift-гейта LAW-03. Исключение честное: universal-agent EXCEPTION_ARCHIVED — окаменелость не переписывается. Контрольная сверка: 90/90 живых репо ссылаются на закон (было 49/91). Метод: Git Data API (ветка law/completion-law-20261210) → contents PUT → PR → squash merge → verify на default branch. Ограничения: сверка маркерами-подстроками; каждый блок — pointer к канону rtynbirf/.github REPOSITORY_LAW.md (merge 32c3e6a3e9ef); дрейф ловит LAW-03.",
+   "verdict": "PASS",
+   "verified_by": "llm-auditor-005 (контрольная сверка contents API по 91 репо после раскатки)",
+   "evidence_refs": [
+    "execution/master-118/audit/law02-manifest-2026-12-10.json",
+    "execution/master-118/audit/law02-rollout-pilot-2026-12-10.json",
+    "execution/master-118/audit/law02-rollout-batch-2026-12-10.json",
+    "execution/master-118/audit/law02-post-verify-2026-12-10.json",
+    "execution/master-118/audit/law01-baseline-2026-12-10.json (было 49/91)"
+   ]
+  },
+  {
+   "id": "LAW-03",
+   "priority": "P1",
+   "stream": "E",
+   "title": "Publish coverage and drift gate",
+   "repo": ".github",
+   "depends_on": [
+    "LAW-02"
+   ],
    "status": "READY",
    "deliverable": "Task-specific evidence bundle and PR/issue",
    "acceptance": [
@@ -608,32 +643,7 @@
     "independent auditor verdict"
    ],
    "human_gate": false,
-   "notes": "Разблокирован 2026-12-10: LAW-01 DONE (закон принят владельцем, merge 32c3e6a3e9ef) и AUD-01 DONE (живой аудит 91/91). Базовая линия rollout готова: 49/91 живых AGENTS.md уже ссылаются на закон, 42 цели пилота перечислены в law01-baseline-2026-12-10.json."
-  },
-  {
-   "id": "LAW-03",
-   "priority": "P1",
-   "stream": "E",
-   "title": "Publish coverage and drift gate",
-   "repo": ".github",
-   "depends_on": [
-    "LAW-02"
-   ],
-   "status": "BLOCKED",
-   "deliverable": "Task-specific evidence bundle and PR/issue",
-   "acceptance": [
-    "Scope and dependencies verified",
-    "Acceptance checks pass on exact SHA",
-    "Independent verification recorded",
-    "Limitations and residual risks explicit"
-   ],
-   "evidence_required": [
-    "base/head SHA",
-    "test and workflow results",
-    "artifact references",
-    "independent auditor verdict"
-   ],
-   "human_gate": false
+   "notes": "Разблокирован 2026-12-10: LAW-02 DONE (покрытие 90/90 живых). Задача: опубликовать coverage-числа и drift-гейт (периодическая проверка маркеров PRODUCT-COMPLETION-LAW в живых AGENTS.md по переписи; сирена при дрейфе — по образцу chain-watch)."
   },
   {
    "id": "MAP-01",
