@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "guard": "СВЯЗЬ-СТРАЖ",
-  "generated_at": "2026-12-09T15:20:30Z",
+  "generated_at": "2026-12-09T15:29:11Z",
   "watch_repo": "rtynbirf/polimat-hub",
-  "watch_head": null,
+  "watch_head": "2931109741da01a2aa9ee011f58ec5e0a04e9390",
   "chain_ok": true,
-  "overall": "UNKNOWN",
+  "overall": "DEGRADED",
   "chains": [
     {
       "id": "singulyar-site",
@@ -19,7 +19,7 @@
           "git_blob_sha": "f158001da3915dcf1ee866ef88b1e8cf918afc31",
           "ts_mode": "file_commit_date",
           "ts": "2026-12-08T20:59:38Z",
-          "age_hours": 18.35,
+          "age_hours": 18.49,
           "state": "INTACT",
           "reason": "artifact fresh and consistent"
         },
@@ -31,26 +31,30 @@
           "files": [
             {
               "file": "index.html",
-              "state": "UNKNOWN"
+              "state": "references"
             },
             {
               "file": "sw.js",
-              "state": "UNKNOWN"
+              "state": "missing"
             }
           ],
-          "state": "UNKNOWN",
-          "reason": "consumer files unreachable"
+          "state": "INTACT",
+          "reason": "'versions.json' referenced by index.html"
         },
         {
           "kind": "runtime_deploy",
           "repo": "rtynbirf/singulyar",
           "branch": "rumu",
           "environment": "github-pages",
-          "state": "UNKNOWN",
-          "reason": "deployments API HTTP 403"
+          "deployed_sha": "249ead26ebb9ed847302977621712c7a53e92625",
+          "deployed_at": "2026-12-09T06:58:41Z",
+          "deploy_status": "success",
+          "head_sha": "249ead26ebb9ed847302977621712c7a53e92625",
+          "state": "INTACT",
+          "reason": "deployed commit == source branch HEAD, deploy success"
         }
       ],
-      "verdict": "UNKNOWN"
+      "verdict": "INTACT"
     },
     {
       "id": "homepage-counters",
@@ -61,8 +65,14 @@
           "repo": "rtynbirf/rtynbirf.github.io",
           "branch": "main",
           "path": "numbers.json",
-          "state": "UNKNOWN",
-          "reason": "artifact fetch HTTP 403"
+          "git_blob_sha": "c4303e06b68a5842552c9ade9ac5445299a768fc",
+          "ts_mode": "internal_field:generated_at",
+          "ts": "2026-12-06T19:32:40Z",
+          "age_hours": 67.94,
+          "live_public_repos": 91,
+          "artifact_count": 91,
+          "reason": "count consistent with live API (91)",
+          "state": "INTACT"
         },
         {
           "kind": "consumer_reference",
@@ -72,34 +82,53 @@
           "files": [
             {
               "file": "index.html",
-              "state": "UNKNOWN"
+              "state": "references"
             },
             {
               "file": "llms.txt",
-              "state": "UNKNOWN"
+              "state": "no_reference"
             },
             {
               "file": "sw.js",
-              "state": "UNKNOWN"
+              "state": "no_reference"
             },
             {
               "file": "hologram.json",
-              "state": "UNKNOWN"
+              "state": "no_reference"
             }
           ],
-          "state": "UNKNOWN",
-          "reason": "consumer files unreachable"
+          "state": "INTACT",
+          "reason": "'numbers.json' referenced by index.html"
         },
         {
           "kind": "runtime_deploy",
           "repo": "rtynbirf/rtynbirf.github.io",
           "branch": "main",
           "environment": "github-pages",
-          "state": "UNKNOWN",
-          "reason": "deployments API HTTP 403"
+          "deployed_sha": "d5d075a611b51d424308adc97475ec7f6f238e9d",
+          "deployed_at": "2026-12-09T15:10:41Z",
+          "deploy_status": "success",
+          "head_sha": "e2e183e4e9cfaccf0313cf2b4f4a1d6214831c0d",
+          "probes": [
+            {
+              "path": "numbers.json",
+              "live_sha256": "c3c89fa92d9dc135",
+              "repo_sha256": "c3c89fa92d9dc135",
+              "state": "MATCH"
+            },
+            {
+              "path": "index.html",
+              "live_sha256": "0c57f3e8ec70aa82",
+              "repo_sha256": "0c57f3e8ec70aa82",
+              "state": "MATCH"
+            }
+          ],
+          "head_ahead_by": 2,
+          "state": "DEGRADED",
+          "reason": "deployed SHA d5d075a611 behind HEAD e2e183e4e9 (by 2 commits), but served content matches HEAD — deploy lag on non-served/low-value commits"
         }
       ],
-      "verdict": "UNKNOWN"
+      "verdict": "DEGRADED"
     },
     {
       "id": "karta-projection",
@@ -110,16 +139,24 @@
           "repo": "rtynbirf/karta",
           "branch": "main",
           "path": "karta.json",
-          "state": "UNKNOWN",
-          "reason": "artifact fetch HTTP 403"
+          "git_blob_sha": "5b2612773a72aea0f1f7cf7f192e60cd2baa40e2",
+          "ts_mode": "internal_field:generated_at",
+          "ts": "2026-12-09T15:12:44Z",
+          "age_hours": 0.27,
+          "live_public_repos": 91,
+          "artifact_count": 91,
+          "reason": "count consistent with live API (91)",
+          "state": "INTACT"
         },
         {
           "kind": "projection_stamp",
           "repo": "rtynbirf/karta",
           "branch": "main",
           "path": "karta.md",
-          "state": "UNKNOWN",
-          "reason": "projection fetch HTTP 403"
+          "stamp": "2026-12-09T15:12:44Z",
+          "delta_hours": 0.0,
+          "state": "INTACT",
+          "reason": "projection stamp matches producer run"
         },
         {
           "kind": "runtime_deploy",
@@ -127,7 +164,10 @@
           "reason": "no published runtime for this chain (by construction)"
         }
       ],
-      "verdict": "UNKNOWN"
+      "verdict": "INTACT"
     }
-  ]
+  ],
+  "sirena": {
+    "action": "none"
+  }
 }
