@@ -1,0 +1,109 @@
+{
+ "task": "SIN-01",
+ "observed_at": "2026-12-09T16:49:12Z",
+ "live_http": {
+  "code": 200,
+  "bytes": 132577,
+  "sha256": "d3cb4f8f21348d80"
+ },
+ "rumu_head_index": {
+  "bytes": 132539,
+  "sha256": "75b0d91a34140315",
+  "ref": "rumu HEAD (api contents)"
+ },
+ "runtime_freshness": "SERVED_IS_RUMU_HEAD_PLUS_DEPLOY_SHA_STAMP",
+ "live_markers": {
+  "СВЯЗЬ": true,
+  "versions.json": true,
+  "ДВУХКОНТУР": false,
+  "Runtime": false,
+  "статус": true
+ },
+ "deployment_truth": {
+  "sha": "6a47d0639859",
+  "environment": "github-pages",
+  "latest_state": "success",
+  "created_at": "2026-12-09T15:58:32Z"
+ },
+ "rumu_head": {
+  "sha": "6a47d0639859",
+  "date": "2026-12-09T15:56:06Z"
+ },
+ "open_pulls": [
+  {
+   "n": 165,
+   "title": "·53: единый вход и адаптивный запуск коммуникатора",
+   "head": "feat/unified-communication-main-20261209",
+   "base": "main"
+  },
+  {
+   "n": 162,
+   "title": "·53: восстановление DataChannel и проверка двух устройств",
+   "head": "fix/contour-reconnect-device-validation-20261209",
+   "base": "rumu"
+  },
+  {
+   "n": 158,
+   "title": "Fix S18 backing-track paths against published assets",
+   "head": "fix/s18-minus-track-path-20261209",
+   "base": "main"
+  },
+  {
+   "n": 157,
+   "title": "Add reproducible Playwright S18 browser E2E",
+   "head": "ci/playwright-s18-browser-e2e-20261209",
+   "base": "main"
+  },
+  {
+   "n": 153,
+   "title": "ПАЛАТА · латка lhci-конфига: палата судилась чужим жёстким конфигом (класс «декл",
+   "head": "fix/palata-lhci-configfile-2026-12-09",
+   "base": "rumu"
+  },
+  {
+   "n": 149,
+   "title": "feat(USE-056): connect HumanChoice to Door 19 session",
+   "head": "feat/humanchoice-use-review-bridge",
+   "base": "main"
+  },
+  {
+   "n": 134,
+   "title": "Закрыть V1 и Б-1/Б-2 по фактическим CI и runtime доказательствам",
+   "head": "work/roadmap-v1-b1-b2-closure-2026-12-07",
+   "base": "rumu"
+  },
+  {
+   "n": 123,
+   "title": "CI: prevent cancelled oracle runs from publishing green status",
+   "head": "fix/oracle-cancelled-status",
+   "base": "rumu"
+  },
+  {
+   "n": 120,
+   "title": "docs(semantic-core): publish agent work package, TZ and execution roadmap",
+   "head": "feat/semantic-core-agent-package-v0.1",
+   "base": "rumu"
+  },
+  {
+   "n": 119,
+   "title": "feat(semantic-core): add byte-preserving semantic preservation kernel v0.1",
+   "head": "feat/semantic-preservation-kernel-v0.1",
+   "base": "rumu"
+  },
+  {
+   "n": 114,
+   "title": "feat(eir): live capability discovery and verified local agent pipeline",
+   "head": "feat/eir-live-discovery-agent-pipeline-v0.2",
+   "base": "rumu"
+  },
+  {
+   "n": 110,
+   "title": "Make everyday intent lead to useful existing doors",
+   "head": "wave/intent-to-useful-door-v1",
+   "base": "rumu"
+  }
+ ],
+ "chain_verdict_sealed": "INTACT",
+ "pages_fossil_note": "pages API status=errored от 2026-11-06 — легаси-сборщик; build_type=workflow, истина деплоя = deployments API (успех на rumu HEAD)",
+ "runtime_freshness_proof": "sng-deploy-sha в отраном HTML = 6a47d06398597b11ccd34ff9818319ca492115d3 = HEAD rumu; diff 38 байт = штамп pages.yml (заменяет <!--СНГ:SHA-ДЕПЛОЯ-МЕСТО-->)"
+}

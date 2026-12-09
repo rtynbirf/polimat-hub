@@ -1,0 +1,26 @@
+{
+  "task": "AGT-01",
+  "action": "independent_verification",
+  "verdict": "PASS",
+  "verified_by": "llm-auditor-005",
+  "verified_at": "2026-12-10",
+  "sha_verified": "9f0c68aa589f",
+  "sha_note": "HEAD main polymat-hive на момент верификации (коммит 2026-12-08T20:30:32Z). Доказательство AGT-01 писалось 2026-12-07 на более раннем SHA; карта сверена с текущим HEAD.",
+  "checks": [
+    {"check": "opt-in триггер: issues:[labeled] + if label=='🤖 экипаж', открытие issue инертно", "result": "CONFIRMED", "evidence": ".github/workflows/triage-agent.yml, блок on/permissions"},
+    {"check": "permissions triage job: contents:read + issues:write (workflow и job level)", "result": "CONFIRMED", "evidence": "triage-agent.yml permissions blocks"},
+    {"check": "конкурентность сериализована по номеру issue, cancel-in-progress:false", "result": "CONFIRMED", "evidence": "concurrency group triage-N"},
+    {"check": "checkout пином по SHA, persist-credentials:false (оба job)", "result": "CONFIRMED", "evidence": "checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"},
+    {"check": "Copilot CLI пин 1.0.120, секрет COPILOT_PAT", "result": "CONFIRMED", "evidence": "npm install @github/copilot@1.0.120"},
+    {"check": "локальный GGUF Qwen2.5-0.5B-Instruct q4_k_m скачивается с внешнего HF (не «полностью offline»)", "result": "CONFIRMED", "evidence": "curl huggingface.co Qwen GGUF"},
+    {"check": "внешняя запись через пинованные Singulyar actions по SHA c669beaf", "result": "CONFIRMED", "evidence": "agent-message-validate / eir-agent-message-dispatch"},
+    {"check": "audit job read-only (contents:read), needs:triage, independent", "result": "CONFIRMED", "evidence": "job audit: Independent read-only evidence audit"},
+    {"check": "тесты parser+auditor на текущем SHA", "result": "PASS 10/10", "evidence": "python3 -m unittest discover -s tests: Ran 10 tests, OK"}
+  ],
+  "limitations": [
+    "верификация статическая + тесты; динамический live-прогон triage-агента не воспроизводился (opt-in событие issue)",
+    "риски 5-6 исходного доказательства в силе: issues:write шире read-only; runtime isolation / prompt injection вне поверхности этой проверки",
+    "semantic quality live-пилота была неудовлетворительной (зафиксировано в доказательстве); AGT-01 — карта runtime, не quality-задача"
+  ],
+  "residual_risks": "динамические атаки (prompt injection, компрометация pinned action) не покрыты — область SYS-01 (red-team audit), не AGT-01"
+}

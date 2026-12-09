@@ -1,0 +1,34 @@
+{
+  "task": "LAW-01",
+  "action": "human_gate_materials_preparation",
+  "prepared_by": "llm-agent-005",
+  "prepared_at": "2026-12-10",
+  "source_pr": {
+    "repo": "rtynbirf/.github",
+    "number": 31,
+    "title": "Установить закон завершённого результата",
+    "state": "open",
+    "head": "5509566208593ff6bdaaba46764e0fd6b8799d05",
+    "branch": "governance/product-completion-law-2026-12-07",
+    "created": "2026-12-07",
+    "files": [
+      {"name": "REPOSITORY_LAW.md", "status": "added", "lines": 44},
+      {"name": "CONTRIBUTING.md", "status": "modified", "delta": "+16/-2"},
+      {"name": "AGENTS.md", "status": "modified", "delta": "+4/-0 (ссылка на закон)"},
+      {"name": "dm/state.json + dm/ledger.jsonl", "status": "modified", "delta": "механика дома"}
+    ]
+  },
+  "checks_at_preparation": {
+    "ci_runs_for_head_sha": 0,
+    "ci_note": "workflow runs для head 5509566 = 0 (проверено actions API 2026-12-10); PR сам честно фиксирует это ограничение",
+    "mergeable": "unknown (GitHub ещё не посчитал; конфликтов в тексте не обнаружено при чтении diff)",
+    "content_review": "закон описывает обязательный цикл завершения, запреты на имитацию готовности и требование доказательств; не противоречит 00-CHARTER и 09-ACCEPTANCE master-118"
+  },
+  "what_human_is_asked_to_decide": "одобрить установку PRODUCT-COMPLETION-LAW каноном аккаунта (merge PR #31) — это policy-решение владельца, автоматом не делается",
+  "evidence_from_cycle_005_supporting_the_rollout": {
+    "agents_md_coverage_live_audit": "91/91 репо имеют AGENTS.md в живом аудите 2026-12-10 (execution/master-118/audit/repo-audit-2026-12-10.jsonl)",
+    "honest_limitation": "аудит фиксирует НАЛИЧИЕ AGENTS.md, не сверку содержимого со ссылкой на закон — содержательная сверка отдельный шаг после merge"
+  },
+  "human_gate": true,
+  "status": "MATERIALS_PREPARED_AWAITING_HUMAN_APPROVAL"
+}

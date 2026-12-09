@@ -1,0 +1,225 @@
+{
+ "reconciliation": "INV-02",
+ "observed_at": "2026-12-09T16:49:12Z",
+ "claims": [
+  {
+   "claim": "перепись живым API = 91 репо (inventory counts.discovered=91)",
+   "live": 91,
+   "inventory": 91,
+   "verdict": "SUPPORTED"
+  },
+  {
+   "claim": "живых (не archived) = 90",
+   "live": 90,
+   "inventory": 90,
+   "verdict": "SUPPORTED"
+  },
+  {
+   "claim": "окаменелостей (archived) = 1 (universal-agent)",
+   "live": [
+    "universal-agent"
+   ],
+   "inventory": 1,
+   "verdict": "SUPPORTED"
+  },
+  {
+   "claim": "forks = 1 (markitdown)",
+   "live": [
+    "markitdown"
+   ],
+   "inventory": 1,
+   "verdict": "SUPPORTED"
+  },
+  {
+   "claim": "матрица покрывает живую перепись без расхождений",
+   "live_count": 91,
+   "matrix_count": 91,
+   "in_census_not_matrix": [],
+   "in_matrix_not_census": [],
+   "verdict": "SUPPORTED"
+  },
+  {
+   "claim": "karta.json totals: repos=91, live=90, okamenelosti=1, forks=1",
+   "live": [
+    91,
+    90,
+    1,
+    1
+   ],
+   "karta": [
+    91,
+    90,
+    1,
+    1
+   ],
+   "verdict": "SUPPORTED"
+  },
+  {
+   "claim": "шард-индекс покрывает 91 без дублей",
+   "shards": 7,
+   "rows_total": 91,
+   "unique": 91,
+   "verdict": "SUPPORTED"
+  }
+ ],
+ "head_movement_since_2026_12_07": {
+  "captured": 91,
+  "moved": 89,
+  "movers_sample": [
+   {
+    "repo": ".github",
+    "inventory_sha_2026_12_07": "85957a7fa93f",
+    "live_sha": "ffc053e97b36",
+    "moved": true
+   },
+   {
+    "repo": "agryp",
+    "inventory_sha_2026_12_07": "ae463428d5d4",
+    "live_sha": "f9c8ff63ca5b",
+    "moved": true
+   },
+   {
+    "repo": "assembly-protocol",
+    "inventory_sha_2026_12_07": "bd15f70dec37",
+    "live_sha": "4e1583cd482d",
+    "moved": true
+   },
+   {
+    "repo": "cell-rs",
+    "inventory_sha_2026_12_07": "ac0bcb689bac",
+    "live_sha": "bbba6612a677",
+    "moved": true
+   },
+   {
+    "repo": "cell-swarm",
+    "inventory_sha_2026_12_07": "4e569802f789",
+    "live_sha": "eb694e848479",
+    "moved": true
+   },
+   {
+    "repo": "cell65-host",
+    "inventory_sha_2026_12_07": "cbb6ebf31d34",
+    "live_sha": "1fe1352bdffd",
+    "moved": true
+   },
+   {
+    "repo": "code",
+    "inventory_sha_2026_12_07": "811d25e86378",
+    "live_sha": "45c570b78263",
+    "moved": true
+   },
+   {
+    "repo": "combain-v2",
+    "inventory_sha_2026_12_07": "c0dccc25c041",
+    "live_sha": "1a5eb302a258",
+    "moved": true
+   },
+   {
+    "repo": "commons",
+    "inventory_sha_2026_12_07": "668e20f3df71",
+    "live_sha": "6d604d70978c",
+    "moved": true
+   },
+   {
+    "repo": "dogovor",
+    "inventory_sha_2026_12_07": "d3a2571f3779",
+    "live_sha": "6a25e5e2cb6b",
+    "moved": true
+   },
+   {
+    "repo": "domovenok",
+    "inventory_sha_2026_12_07": "2ceeb1c365d2",
+    "live_sha": "ba149967af8b",
+    "moved": true
+   },
+   {
+    "repo": "domovoy",
+    "inventory_sha_2026_12_07": "720c90ba81b9",
+    "live_sha": "c732315c5b9b",
+    "moved": true
+   },
+   {
+    "repo": "domovoy-ritual",
+    "inventory_sha_2026_12_07": "b3dbbb2009f3",
+    "live_sha": "86aa168b3611",
+    "moved": true
+   },
+   {
+    "repo": "domovoy-tweaker",
+    "inventory_sha_2026_12_07": "db457d8bfa64",
+    "live_sha": "7aa2a9044d94",
+    "moved": true
+   },
+   {
+    "repo": "door-zero",
+    "inventory_sha_2026_12_07": "d780246f96cb",
+    "live_sha": "97e37dfab624",
+    "moved": true
+   },
+   {
+    "repo": "edinyy-svod",
+    "inventory_sha_2026_12_07": "59790e3a0f37",
+    "live_sha": "b3dc8a70eafd",
+    "moved": true
+   },
+   {
+    "repo": "ekonomika",
+    "inventory_sha_2026_12_07": "55c8904194ad",
+    "live_sha": "4024477c3ed4",
+    "moved": true
+   },
+   {
+    "repo": "ekspozicii",
+    "inventory_sha_2026_12_07": "7b2c70c88084",
+    "live_sha": "2498e93d0904",
+    "moved": true
+   },
+   {
+    "repo": "factum",
+    "inventory_sha_2026_12_07": "d24dd518cb6a",
+    "live_sha": "befcea1e5cf1",
+    "moved": true
+   },
+   {
+    "repo": "fond-host",
+    "inventory_sha_2026_12_07": "9af863eb4820",
+    "live_sha": "26172f9c1ef1",
+    "moved": true
+   },
+   {
+    "repo": "free-man",
+    "inventory_sha_2026_12_07": "1bc639da3d8b",
+    "live_sha": "cb9ee8550977",
+    "moved": true
+   },
+   {
+    "repo": "genesis-v05",
+    "inventory_sha_2026_12_07": "722f7a11f81f",
+    "live_sha": "494d1ee64b44",
+    "moved": true
+   },
+   {
+    "repo": "github-doctrine",
+    "inventory_sha_2026_12_07": "2fa013ee59fc",
+    "live_sha": "909821942c18",
+    "moved": true
+   },
+   {
+    "repo": "github-runbook",
+    "inventory_sha_2026_12_07": "29d4b7e8d541",
+    "live_sha": "1be67e373d57",
+    "moved": true
+   },
+   {
+    "repo": "global-practice-atlas",
+    "inventory_sha_2026_12_07": "af69fdcdc410",
+    "live_sha": "a3f85650788e",
+    "moved": true
+   }
+  ]
+ },
+ "limitations": [
+  "сверка ролей (responsibility) — соответствие строк, не семантическая верификация каждой роли кодом (вне поверхности API-аудита)",
+  "karta.json прочитан с raw.githubusercontent (HEAD main на момент прогона)"
+ ]
+}
