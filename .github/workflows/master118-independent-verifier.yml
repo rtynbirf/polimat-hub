@@ -25,7 +25,7 @@ jobs:
           fetch-depth: 0
 
       - name: Download executor evidence
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           github-token: ${{ github.token }}
           repository: ${{ github.repository }}
