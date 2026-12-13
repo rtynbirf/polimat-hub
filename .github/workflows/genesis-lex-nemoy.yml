@@ -1,0 +1,63 @@
+name: GENESIS → Lex Naturae → Nemoy vertical slice
+on:
+  push:
+    paths:
+      - "execution/genesis-lex-nemoy/**"
+      - ".github/workflows/genesis-lex-nemoy.yml"
+  pull_request:
+    paths:
+      - "execution/genesis-lex-nemoy/**"
+      - ".github/workflows/genesis-lex-nemoy.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: genesis-lex-nemoy-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  vertical-slice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout polimat-hub
+        uses: actions/checkout@v4
+      - name: Checkout pinned GENESIS
+        uses: actions/checkout@v4
+        with:
+          repository: rtynbirf/genesis-v05
+          ref: 081837d518c7fbcbc7974dcbfcfb2794c13fce50
+          path: execution/genesis-lex-nemoy/upstream/genesis-v05
+          persist-credentials: false
+      - name: Checkout pinned Lex Naturae
+        uses: actions/checkout@v4
+        with:
+          repository: rtynbirf/lex-naturae
+          ref: fe021d0c40494b75e134180c37afaa512b245813
+          path: execution/genesis-lex-nemoy/upstream/lex-naturae
+          persist-credentials: false
+      - name: Checkout pinned Nemoy
+        uses: actions/checkout@v4
+        with:
+          repository: rtynbirf/nemoy-svidetel
+          ref: 7ffc1204cb056ff8e33f22c53f206eedbf5dbb1b
+          path: execution/genesis-lex-nemoy/upstream/nemoy-svidetel
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run real vertical slice and fresh-process recovery
+        env:
+          GENESIS_SHA: 081837d518c7fbcbc7974dcbfcfb2794c13fce50
+          LEX_SHA: fe021d0c40494b75e134180c37afaa512b245813
+          NEMOY_SHA: 7ffc1204cb056ff8e33f22c53f206eedbf5dbb1b
+        run: python3 execution/genesis-lex-nemoy/run_vertical_slice.py
+      - name: Upload trace artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: genesis-lex-nemoy-trace-${{ github.sha }}
+          path: execution/genesis-lex-nemoy/artifacts/
+          if-no-files-found: warn
+          retention-days: 90

@@ -65,6 +65,8 @@ class SvyazStrazhTests(unittest.TestCase):
         CW.api_fetch = self.f.api
         CW.web_fetch = self.f.web
         CW.issue_call = self.f.issue
+        # Freeze the clock to the fixture timestamp; transport is hermetic, time must be too.
+        CW.now = lambda: CW.parse_ts(NOW)
 
     # ---- helpers -------------------------------------------------------
     def chain(self, **over):
