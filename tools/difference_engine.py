@@ -8,16 +8,12 @@ Only Python's standard library is used.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
 from hashlib import sha256
 import json
 from typing import Any, Iterable
 
 
 CLOSURES = {"VERDICT_FACT", "VERDICT_DECISION", "QUESTION_REGISTERED"}
-MEMBRANE_RESULTS = {"ACCEPT_WITH_SCOPE", "HOLD_FOR_EVIDENCE", "REJECT_WITH_REASON", "UNKNOWN"}
-
-
 def canonical_bytes(value: Any) -> bytes:
     """Stable JSON encoding for integrity checks; not a signature or truth proof."""
     return json.dumps(
@@ -95,7 +91,7 @@ def membrane_verdict(checks: dict[str, bool | None]) -> tuple[str, list[str]]:
     """
     required = ("origin", "integrity", "evidence", "independence", "authority")
     failures = [name for name in required if checks.get(name) is False]
-    unknowns = [name for name in required if checks.get(name) is None]
+    unknowns = [name for name in required if checks.get(name) is not True and checks.get(name) is not False]
     if failures:
         return "REJECT_WITH_REASON", [f"{name}: failed" for name in failures]
     if unknowns:
@@ -105,11 +101,19 @@ def membrane_verdict(checks: dict[str, bool | None]) -> tuple[str, list[str]]:
 
 def append_event(ledger: list[dict[str, Any]], event: dict[str, Any]) -> dict[str, Any]:
     """Append a hash-linked event. Existing entries are never rewritten."""
+    valid, chain_errors = verify_ledger(ledger)
+    if not valid:
+        raise ValueError("; ".join(chain_errors))
     errors = validate_transition(event)
     if errors:
         raise ValueError("; ".join(errors))
+    transition_id = event["transition_id"]
+    if any(item.get("event", {}).get("transition_id") == transition_id for item in ledger):
+        raise ValueError(f"transition_id already exists: {transition_id}")
+    # Snapshot through canonical JSON so caller-side mutation cannot rewrite history.
+    snapshot = json.loads(canonical_bytes(event).decode("utf-8"))
     previous = ledger[-1]["event_hash"] if ledger else "GENESIS"
-    envelope = {"previous_hash": previous, "event": event}
+    envelope = {"previous_hash": previous, "event": snapshot}
     entry = {**envelope, "event_hash": content_hash(envelope)}
     ledger.append(entry)
     return entry
