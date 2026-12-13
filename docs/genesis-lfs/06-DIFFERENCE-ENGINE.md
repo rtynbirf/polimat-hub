@@ -1,6 +1,6 @@
 # 06 — Difference Engine: executable reference model
 
-**Status:** EXPERIMENTAL / reference validator. Not a production coordinator, truth engine, signature verifier, or replacement for Nemoy, Lex Naturae, Factum, or existing SSOTs.
+**Status:** EXPERIMENTAL / pure reference validator. Not a production coordinator, ledger, truth engine, signature verifier, or replacement for Nemoy, Lex Naturae, Factum, or existing SSOTs.
 
 ## Why this is a new synthesis
 
@@ -33,11 +33,9 @@ Five gates are represented: origin, integrity, evidence, independence, authority
 
 The function classifies supplied results; it does not perform cryptographic, semantic, legal, or organizational verification. A hash proves only byte linkage under the chosen encoding. It does not prove truth, authorship, authority, or independence.
 
-## Append-only ledger
+## Ownership boundary
 
-Each entry includes the previous event hash and a SHA-256 hash of canonical JSON. Append verifies the existing chain before extending it, rejects duplicate transition IDs, and snapshots the event so later caller-side mutation cannot rewrite the stored entry. Verification detects accidental or adversarial byte changes in the chain, subject to the limits of an unsigned local hash chain. It does not prevent an attacker from replacing the entire ledger and recomputing it; anchoring, signatures, key custody, and independent replicas are separate integration concerns.
-
-A projection may be rebuilt from the ledger. The projection is disposable; the event history is not rewritten.
+The repository already has an append-only witness ledger and independent dossier/chain verification in Nemoy. The Difference Engine therefore does **not** create or own a second ledger, hash chain, receipt, or projection. It validates the transition envelope before an adapter hands it to the existing owner. Nemoy remains the genealogy/witness owner; Lex Naturae remains the claim/evidence validation owner; Factum retains its own state and pulse mechanisms. Any adapter must map to their live schemas rather than copy or replace them.
 
 ## Question emergence
 
@@ -60,4 +58,4 @@ Run from repository root:
 python -m unittest discover -s tests -p 'test_difference_engine.py' -v
 ```
 
-14 tests cover three distinct closure types, required residue, question falsifier/derivation, exact membrane refusal, UNKNOWN and non-boolean handling, immutable event snapshots, duplicate-ID rejection, refusing to extend a broken chain, hash-chain integrity, and tamper detection.
+10 tests cover three distinct closure types, required residue, question falsifier/derivation, exact membrane refusal, UNKNOWN and non-boolean handling, and precise localization of missing input. Ledger integrity is delegated to Nemoy's existing verifier rather than reimplemented here.
