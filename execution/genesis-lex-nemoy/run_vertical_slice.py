@@ -86,7 +86,6 @@ def run():
         "scope": "controlled integration run vertical-slice-001",
         "scope_id": "genesis-lex-nemoy:vertical-slice-001",
         "status": "UNKNOWN",
-        "testable_question": "Can an independent rerun with the same pinned source and input reproduce the transformation digest?",
         "evidence": [{
             "description": "Raw GENESIS transformation output from this run",
             "method": "direct_observation",
@@ -94,6 +93,7 @@ def run():
             "protocol": "GENESIS-TRANSFORMATION-0.1",
             "raw_data_ref": "genesis-transformation.json",
             "raw_data_sha256": transform_sha,
+            "excerpt": "\"schema\": \"GENESIS-TRANSFORMATION-0.1\"",
         }],
     }
     claim_path = OUT / "lex-claim.json"
