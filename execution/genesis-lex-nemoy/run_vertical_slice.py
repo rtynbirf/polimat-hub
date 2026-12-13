@@ -52,9 +52,9 @@ def verify_recovery():
     return 0 if ok else 3
 
 def run():
-    genesis = load("genesis_engine_v02", ROOT / "upstream/genesis-v05/engine_v0_2.py")
-    lex = load("lex_naturae_integration", ROOT / "upstream/lex-naturae/lex_naturae.py")
-    nemoy = load("branch_reconciliation_integration", ROOT / "upstream/nemoy-svidetel/branch_reconciliation.py")
+    genesis = load("genesis_engine_v02", WORKDIR / "upstream/genesis-v05/engine_v0_2.py")
+    lex = load("lex_naturae_integration", WORKDIR / "upstream/lex-naturae/lex_naturae.py")
+    nemoy = load("branch_reconciliation_integration", WORKDIR / "upstream/nemoy-svidetel/branch_reconciliation.py")
 
     # 1. GENESIS: execute a real operator on a controlled input and verify its own event chain.
     rule = genesis.Rule("set", "integration_marker", {"meaning": "difference-preserved", "case": "vertical-slice-001"})
