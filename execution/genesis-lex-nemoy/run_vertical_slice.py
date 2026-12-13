@@ -8,8 +8,9 @@ from __future__ import annotations
 import argparse, hashlib, importlib.util, json, os, subprocess, sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "artifacts" / "genesis-lex-nemoy"
+WORKDIR = Path(__file__).resolve().parent
+ROOT = WORKDIR.parents[1]
+OUT = WORKDIR / "artifacts"
 OUT.mkdir(parents=True, exist_ok=True)
 
 def load(name: str, path: Path):
@@ -25,7 +26,7 @@ def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def verify_recovery():
-    nemoy = load("branch_reconciliation_recovery", ROOT / "upstream/nemoy-svidetel/branch_reconciliation.py")
+    nemoy = load("branch_reconciliation_recovery", WORKDIR / "upstream/nemoy-svidetel/branch_reconciliation.py")
     dossier_path = OUT / "nemoy-dossier.json"
     expected = json.loads((OUT / "expected.json").read_text())
     dossier = json.loads(dossier_path.read_text())
