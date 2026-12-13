@@ -93,7 +93,7 @@ def run():
             "protocol": "GENESIS-TRANSFORMATION-0.1",
             "raw_data_ref": "genesis-transformation.json",
             "raw_data_sha256": transform_sha,
-            "excerpt": "\"schema\": \"GENESIS-TRANSFORMATION-0.1\"",
+            "excerpt": "schema GENESIS TRANSFORMATION 0.1",
         }],
     }
     claim_path = OUT / "lex-claim.json"
