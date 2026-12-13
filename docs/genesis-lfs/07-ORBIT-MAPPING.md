@@ -107,3 +107,9 @@ Run sequence: GENESIS executes a controlled operator and verifies its native eve
 **Execution status:** GitHub created workflow runs `49046224737` (existing smoke guard) and `49046224937` (vertical slice), both with conclusion `action_required`. The Jobs API returned zero jobs for both runs. Therefore the harness has been committed to the PR but has **not yet executed** in GitHub Actions. No transition, Lex result, Nemoy finding, or recovery PASS is claimed until the workflow runs and its trace artifact is inspected.
 
 **Scope warning:** This is a controlled synthetic vertical slice that exercises real pinned code paths; it is not yet a production data path, nor proof of semantic correctness, authority, independent source authenticity, or cross-device recovery. Lex remains UNKNOWN by design.
+
+## House-law reconciliation — manifest gate remains open
+
+The repository's live `AGENTS.md` requires new files to be registered in SPDX/REUSE.toml, MANIFEST/portability.json and the Cell Swarm genome in the same commit. A recursive Git Trees API inspection of the PR head found no `REUSE.toml`, no `portability.json`, and no `swarm.json` in this repository. The current `cell-swarm/swarm.json` was inspected separately and has no `polimat-hub` cell entry to update. The existing `meta-manifest.yml` is a historical repository inventory (51 repos, dated 2026-11-10), not a file manifest. Therefore the newly added files are **not yet fully reconciled with the house's manifest requirements**. I did not invent schemas, add a competing manifest, or modify the Cell Swarm genome without an existing cell contract. This is a merge blocker, not a PASS.
+
+The house ritual v2.2 §1 and AGENTS.md product-completion law also require machine evidence on the current SHA, artifact cleanup, audit and runtime confirmation. Current workflow runs are `action_required` with zero jobs; these obligations remain open.
