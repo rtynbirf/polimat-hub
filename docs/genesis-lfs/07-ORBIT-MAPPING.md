@@ -92,3 +92,18 @@
 - `meta-manifest.yml` датирован 2026-11-10 и содержит totals.repos=51. Это исторический снимок, не актуальная инвентаризация; его нельзя использовать как SSOT для заявленного текущего флота из 91 репозитория. До обновления источника реестра любые выводы о полноте охвата помечаются UNKNOWN.
 - В списке файлов PR присутствуют также `dm/ledger.jsonl` и `dm/state.json`. Они требуют отдельной проверки происхождения и намеренности изменения перед merge; их нельзя автоматически считать частью GENESIS-LFS.
 - Этот аудит подтверждает только состояние API и метаданных файлов на указанном SHA. Он не подтверждает runtime-вызов GENESIS → Lex Naturae → Nemoy.
+
+## Executable vertical-slice harness (2026-12-13)
+
+Added `execution/genesis-lex-nemoy/run_vertical_slice.py` and `.github/workflows/genesis-lex-nemoy.yml`.
+
+The harness is designed to call the real upstream implementations at immutable refs:
+- GENESIS v0.5: `081837d518c7fbcbc7974dcbfcfb2794c13fce50`
+- Lex Naturae: `fe021d0c40494b75e134180c37afaa512b245813`
+- Nemoy Svidetel: `7ffc1204cb056ff8e33f22c53f206eedbf5dbb1b`
+
+Run sequence: GENESIS executes a controlled operator and verifies its native event chain; Lex Naturae checks a claim against the emitted artifact bytes and SHA-256 while deliberately retaining epistemic status UNKNOWN; Nemoy reconciles explicit parent/child branches carrying those exact artifact references, exports its native reproducibility dossier, and the IndependentChecker verifies detached statements. A separate Python process reloads the exported dossier and checks statement hashes, receipts and the expected dossier SHA-256. Trace outputs are configured as a CI artifact.
+
+**Execution status:** GitHub created workflow runs `49046224737` (existing smoke guard) and `49046224937` (vertical slice), both with conclusion `action_required`. The Jobs API returned zero jobs for both runs. Therefore the harness has been committed to the PR but has **not yet executed** in GitHub Actions. No transition, Lex result, Nemoy finding, or recovery PASS is claimed until the workflow runs and its trace artifact is inspected.
+
+**Scope warning:** This is a controlled synthetic vertical slice that exercises real pinned code paths; it is not yet a production data path, nor proof of semantic correctness, authority, independent source authenticity, or cross-device recovery. Lex remains UNKNOWN by design.
