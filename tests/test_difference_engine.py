@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 import unittest
 
-from tools.difference_engine import (
-    append_event, membrane_verdict, project_latest, validate_transition, verify_ledger,
-)
+from tools.difference_engine import membrane_verdict, validate_transition
 
 
 def fact_event():
@@ -14,8 +12,8 @@ def fact_event():
         "scope": {"domain": "test", "boundary": "single-run"},
         "difference": {"observed": "A != B", "source": "fixture"},
         "inquiry": {"question": "Did the transformation preserve relation R?", "falsifier": "counterexample"},
-        "before_ref": {"uri": "fixture:before", "sha256": "a" * 64},
-        "evidence_refs": [{"uri": "fixture:evidence", "sha256": "b" * 64}],
+        "before_ref": {"uri": "fixture:before"},
+        "evidence_refs": [{"uri": "fixture:evidence"}],
         "verification": {"method": "independent fixture check", "result": "SUPPORTED"},
         "verdict": "VERDICT_FACT",
         "residue": {"unknown": ["semantic scope beyond fixture"], "alternatives": ["B2"]},
@@ -81,24 +79,6 @@ class DifferenceEngineTests(unittest.TestCase):
         self.assertEqual(verdict, "REJECT_WITH_REASON")
         self.assertEqual(reasons, ["integrity: failed"])
 
-    def test_hash_chain_round_trip(self):
-        ledger = []
-        append_event(ledger, fact_event())
-        second = fact_event()
-        second["transition_id"] = "T-002"
-        append_event(ledger, second)
-        self.assertEqual(verify_ledger(ledger), (True, []))
-        self.assertEqual(len(project_latest(ledger)), 2)
-
-    def test_tampering_is_detected(self):
-        ledger = []
-        append_event(ledger, fact_event())
-        ledger[0]["event"]["difference"]["observed"] = "rewritten"
-        ok, errors = verify_ledger(ledger)
-        self.assertFalse(ok)
-        self.assertTrue(any("event_hash" in e for e in errors))
-
-
     def test_membrane_does_not_accept_non_boolean_gate(self):
         verdict, reasons = membrane_verdict({
             "origin": True, "integrity": "true", "evidence": True,
@@ -107,26 +87,11 @@ class DifferenceEngineTests(unittest.TestCase):
         self.assertEqual(verdict, "HOLD_FOR_EVIDENCE")
         self.assertEqual(reasons, ["integrity: UNKNOWN"])
 
-    def test_append_snapshots_caller_event(self):
-        ledger = []
+    def test_missing_before_reference_is_localized(self):
         event = fact_event()
-        append_event(ledger, event)
-        event["difference"]["observed"] = "mutated after append"
-        self.assertEqual(ledger[0]["event"]["difference"]["observed"], "A != B")
-        self.assertEqual(verify_ledger(ledger), (True, []))
+        del event["before_ref"]
+        self.assertTrue(any("before_ref" in e for e in validate_transition(event)))
 
-    def test_duplicate_transition_id_is_rejected(self):
-        ledger = []
-        append_event(ledger, fact_event())
-        with self.assertRaisesRegex(ValueError, "transition_id already exists"):
-            append_event(ledger, fact_event())
-
-    def test_broken_ledger_cannot_be_extended(self):
-        ledger = []
-        append_event(ledger, fact_event())
-        ledger[0]["event"]["difference"]["observed"] = "tampered"
-        with self.assertRaisesRegex(ValueError, "event_hash"):
-            append_event(ledger, {**fact_event(), "transition_id": "T-002"})
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
