@@ -65,6 +65,7 @@ def run():
         raise RuntimeError("GENESIS event ledger verification failed")
     transformation = {
         "schema": "GENESIS-TRANSFORMATION-0.1",
+        "evidence_note": "controlled transformation event chain",
         "upstream": {"repository": "rtynbirf/genesis-v05", "commit": os.environ["GENESIS_SHA"]},
         "operator_version": compiler.operator.version,
         "operator_sha256": compiler.operator.operator_hash,
@@ -93,7 +94,7 @@ def run():
             "protocol": "GENESIS-TRANSFORMATION-0.1",
             "raw_data_ref": "genesis-transformation.json",
             "raw_data_sha256": transform_sha,
-            "excerpt": "schema GENESIS TRANSFORMATION 0.1",
+            "excerpt": "controlled transformation event chain",
         }],
     }
     claim_path = OUT / "lex-claim.json"
