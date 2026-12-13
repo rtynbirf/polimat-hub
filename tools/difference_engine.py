@@ -1,28 +1,18 @@
 #!/usr/bin/env python3
-"""Reference validator for GENESIS · LFS Difference Engine.
+"""Reference contract validator for GENESIS · LFS Difference Engine.
 
-This module is deliberately a validator/projection, not a second source of truth.
-It does not decide whether a claim is true, whether a question is meaningful,
-or whether evidence is independent. Those judgments must arrive with provenance.
-Only Python's standard library is used.
+This module validates transition shape and classifies reported membrane checks.
+It is intentionally not a ledger, truth engine, signature verifier, or source of
+truth. Nemoy owns witness genealogy; Lex Naturae owns claim/evidence validation;
+Factum owns its own state/witness mechanisms.
 """
 from __future__ import annotations
 
-from hashlib import sha256
-import json
-from typing import Any, Iterable
+from typing import Any
 
 
 CLOSURES = {"VERDICT_FACT", "VERDICT_DECISION", "QUESTION_REGISTERED"}
-def canonical_bytes(value: Any) -> bytes:
-    """Stable JSON encoding for integrity checks; not a signature or truth proof."""
-    return json.dumps(
-        value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False
-    ).encode("utf-8")
-
-
-def content_hash(value: Any) -> str:
-    return sha256(canonical_bytes(value)).hexdigest()
+GATES = ("origin", "integrity", "evidence", "independence", "authority")
 
 
 def _nonempty(value: Any) -> bool:
@@ -36,7 +26,7 @@ def _nonempty(value: Any) -> bool:
 
 
 def validate_transition(event: dict[str, Any]) -> list[str]:
-    """Return exact field-level defects; an empty list means schema-shape valid only."""
+    """Return exact field-level defects; empty means shape-valid, not true."""
     errors: list[str] = []
     required = (
         "transition_id", "schema_version", "actor", "scope", "difference",
@@ -85,59 +75,14 @@ def validate_transition(event: dict[str, Any]) -> list[str]:
 
 
 def membrane_verdict(checks: dict[str, bool | None]) -> tuple[str, list[str]]:
-    """Classify supplied checks without pretending to perform them.
+    """Classify reported gate results; this function does not perform the checks.
 
-    True = reported pass, False = reported fail, None/missing = unknown.
+    True = reported pass, False = reported fail, missing/non-boolean = UNKNOWN.
     """
-    required = ("origin", "integrity", "evidence", "independence", "authority")
-    failures = [name for name in required if checks.get(name) is False]
-    unknowns = [name for name in required if checks.get(name) is not True and checks.get(name) is not False]
+    failures = [name for name in GATES if checks.get(name) is False]
+    unknowns = [name for name in GATES if checks.get(name) is not True and checks.get(name) is not False]
     if failures:
         return "REJECT_WITH_REASON", [f"{name}: failed" for name in failures]
     if unknowns:
         return "HOLD_FOR_EVIDENCE", [f"{name}: UNKNOWN" for name in unknowns]
     return "ACCEPT_WITH_SCOPE", []
-
-
-def append_event(ledger: list[dict[str, Any]], event: dict[str, Any]) -> dict[str, Any]:
-    """Append a hash-linked event. Existing entries are never rewritten."""
-    valid, chain_errors = verify_ledger(ledger)
-    if not valid:
-        raise ValueError("; ".join(chain_errors))
-    errors = validate_transition(event)
-    if errors:
-        raise ValueError("; ".join(errors))
-    transition_id = event["transition_id"]
-    if any(item.get("event", {}).get("transition_id") == transition_id for item in ledger):
-        raise ValueError(f"transition_id already exists: {transition_id}")
-    # Snapshot through canonical JSON so caller-side mutation cannot rewrite history.
-    snapshot = json.loads(canonical_bytes(event).decode("utf-8"))
-    previous = ledger[-1]["event_hash"] if ledger else "GENESIS"
-    envelope = {"previous_hash": previous, "event": snapshot}
-    entry = {**envelope, "event_hash": content_hash(envelope)}
-    ledger.append(entry)
-    return entry
-
-
-def verify_ledger(ledger: Iterable[dict[str, Any]]) -> tuple[bool, list[str]]:
-    """Verify chain linkage and bytes; says nothing about truth or signer identity."""
-    previous = "GENESIS"
-    errors: list[str] = []
-    for index, entry in enumerate(ledger):
-        if entry.get("previous_hash") != previous:
-            errors.append(f"entry[{index}].previous_hash: chain break")
-        envelope = {"previous_hash": entry.get("previous_hash"), "event": entry.get("event")}
-        expected = content_hash(envelope)
-        if entry.get("event_hash") != expected:
-            errors.append(f"entry[{index}].event_hash: content mismatch")
-        previous = entry.get("event_hash", "")
-    return not errors, errors
-
-
-def project_latest(ledger: Iterable[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    """Build a disposable projection; the append-only ledger remains authoritative."""
-    latest: dict[str, dict[str, Any]] = {}
-    for entry in ledger:
-        event = entry["event"]
-        latest[event["transition_id"]] = event
-    return latest
