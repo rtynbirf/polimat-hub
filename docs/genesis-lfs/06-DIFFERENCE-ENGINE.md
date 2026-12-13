@@ -35,7 +35,7 @@ The function classifies supplied results; it does not perform cryptographic, sem
 
 ## Append-only ledger
 
-Each entry includes the previous event hash and a SHA-256 hash of canonical JSON. Verification detects accidental or adversarial byte changes in the chain, subject to the limits of an unsigned local hash chain. It does not prevent an attacker from replacing the entire ledger and recomputing it; anchoring, signatures, key custody, and independent replicas are separate integration concerns.
+Each entry includes the previous event hash and a SHA-256 hash of canonical JSON. Append verifies the existing chain before extending it, rejects duplicate transition IDs, and snapshots the event so later caller-side mutation cannot rewrite the stored entry. Verification detects accidental or adversarial byte changes in the chain, subject to the limits of an unsigned local hash chain. It does not prevent an attacker from replacing the entire ledger and recomputing it; anchoring, signatures, key custody, and independent replicas are separate integration concerns.
 
 A projection may be rebuilt from the ledger. The projection is disposable; the event history is not rewritten.
 
@@ -60,4 +60,4 @@ Run from repository root:
 python -m unittest discover -s tests -p 'test_difference_engine.py' -v
 ```
 
-Tests cover three distinct closure types, required residue, question falsifier/derivation, exact membrane refusal, UNKNOWN handling, hash-chain integrity, and tamper detection.
+14 tests cover three distinct closure types, required residue, question falsifier/derivation, exact membrane refusal, UNKNOWN and non-boolean handling, immutable event snapshots, duplicate-ID rejection, refusing to extend a broken chain, hash-chain integrity, and tamper detection.
