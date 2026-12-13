@@ -113,3 +113,34 @@ Run sequence: GENESIS executes a controlled operator and verifies its native eve
 The repository's live `AGENTS.md` requires new files to be registered in SPDX/REUSE.toml, MANIFEST/portability.json and the Cell Swarm genome in the same commit. A recursive Git Trees API inspection of the PR head found no `REUSE.toml`, no `portability.json`, and no `swarm.json` in this repository. The current `cell-swarm/swarm.json` was inspected separately and has no `polimat-hub` cell entry to update. The existing `meta-manifest.yml` is a historical repository inventory (51 repos, dated 2026-11-10), not a file manifest. Therefore the newly added files are **not yet fully reconciled with the house's manifest requirements**. I did not invent schemas, add a competing manifest, or modify the Cell Swarm genome without an existing cell contract. This is a merge blocker, not a PASS.
 
 The house ritual v2.2 §1 and AGENTS.md product-completion law also require machine evidence on the current SHA, artifact cleanup, audit and runtime confirmation. Current workflow runs are `action_required` with zero jobs; these obligations remain open.
+
+## First executed vertical trace — 2026-12-13
+
+**Status: EXECUTED in GitHub Actions on commit `8856b8d89b8bda89e8c28bb7c7b79f973c43ef6d`.**
+
+- Vertical-slice workflow run: `49046626557` — SUCCESS.
+- Existing smoke guard run: `49046626574` — SUCCESS, including Difference Engine contract tests and the repaired deterministic СВЯЗЬ-СТРАЖ suite.
+- Pentad run: `49046626638` — SUCCESS.
+- House automaton run: `49046626617` — SUCCESS.
+- Trace artifact: `16646758498`; ZIP SHA-256 from GitHub artifact metadata: `3369587b8e899a7d3a4df99eb877f9bed1471a44266ac5c262f0407b09353ca5`.
+- Trace manifest: `GENESIS-LEX-NEMOY-TRACE-0.1`; pinned upstream refs are listed above.
+- GENESIS produced a transformation artifact; its native event chain verified. Transformation SHA-256: `ecb772820f6152f3109faada1ce602cf7277f3821505e7f43daba0d3b4890e23`.
+- Lex Naturae returned `valid=true` after checking the local artifact digest and quoted excerpt. Its epistemic status is deliberately `UNKNOWN`; this is not semantic truth verification.
+- Nemoy produced 3 DGF-NCG findings (CONTINUATION, MATCH, CROSSING), with detached statements and receipts. All three statement hashes were independently recalculated; the independent checker found the same finding IDs from the original branches.
+- Fresh-process recovery reloaded the exported dossier, checked all statement hashes and receipts, and reproduced dossier SHA-256 `796c76d1088d02a6ce6bb97d2e33a75f4a99aa4497ae874a9d4ff9dd7e8eecfd`.
+
+**Important boundary:** Nemoy findings and its reproducibility dossier were produced by the real pinned Nemoy engine in an isolated CI run. The harness did **not** append to the canonical production `WITNESS_LEDGER.jsonl`; no production witness ledger was modified. This proves an executable, independently recoverable vertical test trace, not yet durable production genealogy or semantic correctness.
+
+### Defects found and corrected by the run
+
+1. Adapter workspace-root calculation pointed at the wrong directory; corrected by using the workflow checkout workspace.
+2. Lex claim fixture supplied a testable-question field not permitted for observation claims and an excerpt too short for the Lex contract; removed the misplaced field and added a substantive exact artifact excerpt.
+3. Existing hermetic chain-watch tests depended on wall-clock time despite fixed 2026-12-09 fixtures; froze the clock in test setup so fixture freshness is deterministic. No expected verdicts were weakened.
+
+### Still open before merge or production rollout
+
+- Register new files under the house-required REUSE/SPDX and portability manifests; these files were not present in the polimat-hub tree, and the Cell Swarm genome has no polimat-hub entry. Do not invent schemas or silently skip this requirement.
+- Review unrelated `dm/ledger.jsonl` and `dm/state.json` modifications already present in the PR diff.
+- Design and review a trusted, least-privilege handoff that appends the approved detached finding to Nemoy's canonical ledger without granting the central hub broad write credentials.
+- Run a second recovery from a separately provisioned clone/environment, not merely a fresh process in the same runner.
+- Semantic proposition-level verification and human review remain outside this synthetic first slice.
