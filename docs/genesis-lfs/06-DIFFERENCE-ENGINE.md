@@ -31,7 +31,7 @@ Five gates are represented: origin, integrity, evidence, independence, authority
 - Any unknown gate without a failure → HOLD_FOR_EVIDENCE.
 - All five reported true → ACCEPT_WITH_SCOPE.
 
-The function classifies supplied results; it does not perform cryptographic, semantic, legal, or organizational verification. A hash proves only byte linkage under the chosen encoding. It does not prove truth, authorship, authority, or independence.
+The function classifies supplied results; it does not perform cryptographic, semantic, legal, or organizational verification. A reported PASS is not itself proof: the adapter must retain the exact verifier, evidence reference, scope, and verification result. A hash or receipt must never be treated as proof of truth, authorship, authority, or independence.
 
 ## Ownership boundary
 
