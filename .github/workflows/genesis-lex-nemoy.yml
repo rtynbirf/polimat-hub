@@ -1,5 +1,9 @@
 name: GENESIS → Lex Naturae → Nemoy vertical slice
 on:
+  push:
+    paths:
+      - "execution/genesis-lex-nemoy/**"
+      - ".github/workflows/genesis-lex-nemoy.yml"
   pull_request:
     paths:
       - "execution/genesis-lex-nemoy/**"
