@@ -57,7 +57,7 @@ This module is an executable contract probe in polimat-hub. It does not yet writ
 Run from repository root:
 
 ```bash
-python -m unittest tests.test_difference_engine -v
+python -m unittest discover -s tests -p 'test_difference_engine.py' -v
 ```
 
 Tests cover three distinct closure types, required residue, question falsifier/derivation, exact membrane refusal, UNKNOWN handling, hash-chain integrity, and tamper detection.
