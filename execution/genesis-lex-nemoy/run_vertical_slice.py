@@ -8,7 +8,7 @@ from __future__ import annotations
 import argparse, hashlib, importlib.util, json, os, subprocess, sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "artifacts" / "genesis-lex-nemoy"
 OUT.mkdir(parents=True, exist_ok=True)
 
