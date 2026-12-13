@@ -99,5 +99,34 @@ class DifferenceEngineTests(unittest.TestCase):
         self.assertTrue(any("event_hash" in e for e in errors))
 
 
+    def test_membrane_does_not_accept_non_boolean_gate(self):
+        verdict, reasons = membrane_verdict({
+            "origin": True, "integrity": "true", "evidence": True,
+            "independence": True, "authority": True,
+        })
+        self.assertEqual(verdict, "HOLD_FOR_EVIDENCE")
+        self.assertEqual(reasons, ["integrity: UNKNOWN"])
+
+    def test_append_snapshots_caller_event(self):
+        ledger = []
+        event = fact_event()
+        append_event(ledger, event)
+        event["difference"]["observed"] = "mutated after append"
+        self.assertEqual(ledger[0]["event"]["difference"]["observed"], "A != B")
+        self.assertEqual(verify_ledger(ledger), (True, []))
+
+    def test_duplicate_transition_id_is_rejected(self):
+        ledger = []
+        append_event(ledger, fact_event())
+        with self.assertRaisesRegex(ValueError, "transition_id already exists"):
+            append_event(ledger, fact_event())
+
+    def test_broken_ledger_cannot_be_extended(self):
+        ledger = []
+        append_event(ledger, fact_event())
+        ledger[0]["event"]["difference"]["observed"] = "tampered"
+        with self.assertRaisesRegex(ValueError, "event_hash"):
+            append_event(ledger, {**fact_event(), "transition_id": "T-002"})
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
