@@ -49,3 +49,11 @@
 
 ---
 REVE=РЕВО
+
+## Дополнение (тот же день, позже): честный красный pentad на merge-SHA разобран
+- На merge-SHA `4ab8d8a3` (push в rumu) pentad-workflow = failure из-за шага `notify-genome → cell-pushed → организм (М-15)` (пин в тот такт ещё не был догнан); сам job pentad — success. Дом дотикал штатно: коммит `d5b1d50d` «[pentad] тик: свидетельство записано, состояние пересчитано» на rumu.
+- На актуальном HEAD `d5b1d50d` красных прогонов нет; финальная зелёная — оракул dispatch `49578311920` (success, «пин тела rumu сверен»). Старые SHA не клеймить.
+- Деплой выкладки: `Deploy СИНГУЛЯР РУМУ to Pages` — **success** на head `4ab8d8a3` (живой сайт продлён merge'ем #253). Legacy `/pages/builds/latest` показывает errored 2026-11-06 — устаревший путь, актуальный деплой через Actions.
+
+---
+REVE=РЕВО
