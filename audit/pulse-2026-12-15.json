@@ -1,0 +1,917 @@
+{
+ "date": "2026-12-15",
+ "repos": [
+  {
+   "repo": "singulyar",
+   "private": false,
+   "size_kb": 841435,
+   "pushed_at": "2026-12-15",
+   "branches": 86,
+   "open_prs": 50,
+   "ci": "success",
+   "ci_workflow": "Workflow security lint (zizmor)"
+  },
+  {
+   "repo": "polimat-hub",
+   "private": false,
+   "size_kb": 109173,
+   "pushed_at": "2026-12-15",
+   "branches": 16,
+   "open_prs": 9,
+   "ci": "none",
+   "ci_workflow": "СМОУК-СТРАЖ"
+  },
+  {
+   "repo": "index",
+   "private": false,
+   "size_kb": 73339,
+   "pushed_at": "2026-12-15",
+   "branches": 7,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": "voice-atlas-llm",
+   "private": false,
+   "size_kb": 71182,
+   "pushed_at": "2026-12-15",
+   "branches": 7,
+   "open_prs": 6,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "polymath-core",
+   "private": false,
+   "size_kb": 55371,
+   "pushed_at": "2026-12-15",
+   "branches": 6,
+   "open_prs": 4,
+   "ci": "success",
+   "ci_workflow": "protocol-verify"
+  },
+  {
+   "repo": "rtynbirf",
+   "private": false,
+   "size_kb": 40032,
+   "pushed_at": "2026-12-15",
+   "branches": 5,
+   "open_prs": 2,
+   "ci": "success",
+   "ci_workflow": "СЕРДЦЕ ТАКТА · СТРАЖ СПЯЩИХ (правило 26)"
+  },
+  {
+   "repo": "ruvson",
+   "private": false,
+   "size_kb": 21206,
+   "pushed_at": "2026-12-15",
+   "branches": 5,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "pages build and deployment"
+  },
+  {
+   "repo": "domovoy",
+   "private": false,
+   "size_kb": 19308,
+   "pushed_at": "2026-12-15",
+   "branches": 5,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "pages build and deployment"
+  },
+  {
+   "repo": "H-PE11-PHOENIX",
+   "private": false,
+   "size_kb": 17972,
+   "pushed_at": "2026-12-15",
+   "branches": 3,
+   "open_prs": 1,
+   "ci": "success",
+   "ci_workflow": "protocol-verify"
+  },
+  {
+   "repo": "polimat-task174",
+   "private": false,
+   "size_kb": 15818,
+   "pushed_at": "2026-12-15",
+   "branches": 3,
+   "open_prs": 2,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "ekspozicii",
+   "private": false,
+   "size_kb": 15815,
+   "pushed_at": "2026-12-15",
+   "branches": 2,
+   "open_prs": 1,
+   "ci": "success",
+   "ci_workflow": "pages build and deployment"
+  },
+  {
+   "repo": "polymath-gen",
+   "private": false,
+   "size_kb": 14534,
+   "pushed_at": "2026-12-15",
+   "branches": 4,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "red-thread-debt-audit",
+   "private": false,
+   "size_kb": 13760,
+   "pushed_at": "2026-12-15",
+   "branches": 3,
+   "open_prs": 2,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "ekonomika",
+   "private": false,
+   "size_kb": 13557,
+   "pushed_at": "2026-12-15",
+   "branches": 8,
+   "open_prs": 6,
+   "ci": "success",
+   "ci_workflow": "pages build and deployment"
+  },
+  {
+   "repo": "revo",
+   "private": false,
+   "size_kb": 12927,
+   "pushed_at": "2026-12-15",
+   "branches": 8,
+   "open_prs": 6,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "markitdown",
+   "private": false,
+   "size_kb": 12024,
+   "pushed_at": "2026-12-15",
+   "branches": 2,
+   "open_prs": 0,
+   "ci": "none",
+   "ci_workflow": "Graph Update: pip in /packages/markitdown, /packages/markitdown-mcp, /packages/markitdown-ocr, /packages/markitdown-sample-plugin #1714909677"
+  },
+  {
+   "repo": "lean-canon",
+   "private": false,
+   "size_kb": 12020,
+   "pushed_at": "2026-12-15",
+   "branches": 7,
+   "open_prs": 5,
+   "ci": "success",
+   "ci_workflow": "pages build and deployment"
+  },
+  {
+   "repo": "rtynbirf.github.io",
+   "private": false,
+   "size_kb": 11868,
+   "pushed_at": "2026-12-15",
+   "branches": 6,
+   "open_prs": 5,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "polymath-os",
+   "private": false,
+   "size_kb": 9455,
+   "pushed_at": "2026-12-15",
+   "branches": 13,
+   "open_prs": 10,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "polymath-atlas",
+   "private": false,
+   "size_kb": 9255,
+   "pushed_at": "2026-12-15",
+   "branches": 5,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "uace-pml",
+   "private": false,
+   "size_kb": 8984,
+   "pushed_at": "2026-12-15",
+   "branches": 5,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "uace",
+   "private": false,
+   "size_kb": 8191,
+   "pushed_at": "2026-12-15",
+   "branches": 3,
+   "open_prs": 2,
+   "ci": "success",
+   "ci_workflow": "pages build and deployment"
+  },
+  {
+   "repo": "ruvson-rse2",
+   "private": false,
+   "size_kb": 7540,
+   "pushed_at": "2026-12-15",
+   "branches": 7,
+   "open_prs": 5,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "neutral-browser",
+   "private": false,
+   "size_kb": 7466,
+   "pushed_at": "2026-12-15",
+   "branches": 7,
+   "open_prs": 5,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "ruvson-lyrics",
+   "private": false,
+   "size_kb": 7420,
+   "pushed_at": "2026-12-15",
+   "branches": 6,
+   "open_prs": 4,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "commons",
+   "private": false,
+   "size_kb": 7352,
+   "pushed_at": "2026-12-15",
+   "branches": 4,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "polymath-tools-atlas",
+   "private": false,
+   "size_kb": 7232,
+   "pushed_at": "2026-12-15",
+   "branches": 6,
+   "open_prs": 4,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "release-vault",
+   "private": false,
+   "size_kb": 7108,
+   "pushed_at": "2026-12-15",
+   "branches": 7,
+   "open_prs": 6,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "language-through-the-ages",
+   "private": false,
+   "size_kb": 7077,
+   "pushed_at": "2026-12-15",
+   "branches": 4,
+   "open_prs": 2,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": ".github",
+   "private": false,
+   "size_kb": 6951,
+   "pushed_at": "2026-12-15",
+   "branches": 13,
+   "open_prs": 5,
+   "ci": "success",
+   "ci_workflow": "protocol-verify"
+  },
+  {
+   "repo": "domovoy-tweaker",
+   "private": false,
+   "size_kb": 6948,
+   "pushed_at": "2026-12-15",
+   "branches": 8,
+   "open_prs": 6,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "cell-swarm",
+   "private": false,
+   "size_kb": 6727,
+   "pushed_at": "2026-12-15",
+   "branches": 12,
+   "open_prs": 8,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "os-forge",
+   "private": false,
+   "size_kb": 6724,
+   "pushed_at": "2026-12-15",
+   "branches": 6,
+   "open_prs": 5,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "cell65-host",
+   "private": false,
+   "size_kb": 6707,
+   "pushed_at": "2026-12-15",
+   "branches": 6,
+   "open_prs": 2,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "repo-doctrine",
+   "private": false,
+   "size_kb": 6664,
+   "pushed_at": "2026-12-15",
+   "branches": 5,
+   "open_prs": 4,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": "karaoke-dream",
+   "private": false,
+   "size_kb": 6270,
+   "pushed_at": "2026-12-15",
+   "branches": 4,
+   "open_prs": 2,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "runtime-protocol",
+   "private": false,
+   "size_kb": 6080,
+   "pushed_at": "2026-12-15",
+   "branches": 5,
+   "open_prs": 1,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "global-video-platforms-registry",
+   "private": false,
+   "size_kb": 6008,
+   "pushed_at": "2026-12-15",
+   "branches": 8,
+   "open_prs": 6,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "polymath-atlas-v107",
+   "private": false,
+   "size_kb": 5883,
+   "pushed_at": "2026-12-15",
+   "branches": 6,
+   "open_prs": 5,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "web-evolution-1991-2026",
+   "private": false,
+   "size_kb": 5745,
+   "pushed_at": "2026-12-15",
+   "branches": 4,
+   "open_prs": 2,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": "nous",
+   "private": false,
+   "size_kb": 5640,
+   "pushed_at": "2026-12-15",
+   "branches": 3,
+   "open_prs": 2,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": "cell-rs",
+   "private": false,
+   "size_kb": 5640,
+   "pushed_at": "2026-12-15",
+   "branches": 6,
+   "open_prs": 4,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "universal-agent",
+   "private": false,
+   "size_kb": 5537,
+   "pushed_at": "2026-12-15",
+   "branches": 1,
+   "open_prs": 0,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "rent-mechanism-q43",
+   "private": false,
+   "size_kb": 5469,
+   "pushed_at": "2026-12-15",
+   "branches": 4,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "github-doctrine",
+   "private": false,
+   "size_kb": 5394,
+   "pushed_at": "2026-12-15",
+   "branches": 2,
+   "open_prs": 1,
+   "ci": "success",
+   "ci_workflow": "pages build and deployment"
+  },
+  {
+   "repo": "github-runbook",
+   "private": false,
+   "size_kb": 5187,
+   "pushed_at": "2026-12-15",
+   "branches": 2,
+   "open_prs": 0,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "singulyar-llm",
+   "private": false,
+   "size_kb": 4990,
+   "pushed_at": "2026-12-15",
+   "branches": 7,
+   "open_prs": 4,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "polymath-multiagent",
+   "private": false,
+   "size_kb": 4850,
+   "pushed_at": "2026-12-15",
+   "branches": 29,
+   "open_prs": 9,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "task-graph-propagator",
+   "private": false,
+   "size_kb": 4744,
+   "pushed_at": "2026-12-15",
+   "branches": 7,
+   "open_prs": 5,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "domovenok",
+   "private": false,
+   "size_kb": 4650,
+   "pushed_at": "2026-12-15",
+   "branches": 4,
+   "open_prs": 2,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "inv-automat",
+   "private": false,
+   "size_kb": 4533,
+   "pushed_at": "2026-12-15",
+   "branches": 5,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "pages build and deployment"
+  },
+  {
+   "repo": "agryp",
+   "private": false,
+   "size_kb": 4414,
+   "pushed_at": "2026-12-15",
+   "branches": 6,
+   "open_prs": 4,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "windows-chronicle",
+   "private": false,
+   "size_kb": 4382,
+   "pushed_at": "2026-12-15",
+   "branches": 5,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "invariant-manifest",
+   "private": false,
+   "size_kb": 4312,
+   "pushed_at": "2026-12-15",
+   "branches": 4,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "летопись-страж"
+  },
+  {
+   "repo": "POLYMATH-ATLAS-GESTALT-CANON",
+   "private": false,
+   "size_kb": 3951,
+   "pushed_at": "2026-12-15",
+   "branches": 4,
+   "open_prs": 2,
+   "ci": "success",
+   "ci_workflow": "pages build and deployment"
+  },
+  {
+   "repo": "edinyy-svod",
+   "private": false,
+   "size_kb": 3653,
+   "pushed_at": "2026-12-15",
+   "branches": 4,
+   "open_prs": 0,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": "karta",
+   "private": false,
+   "size_kb": 3647,
+   "pushed_at": "2026-12-15",
+   "branches": 8,
+   "open_prs": 6,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": "hologram",
+   "private": false,
+   "size_kb": 3580,
+   "pushed_at": "2026-12-15",
+   "branches": 6,
+   "open_prs": 4,
+   "ci": "success",
+   "ci_workflow": "protocol-verify"
+  },
+  {
+   "repo": "global-practice-atlas",
+   "private": false,
+   "size_kb": 3397,
+   "pushed_at": "2026-12-15",
+   "branches": 3,
+   "open_prs": 2,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": "polymath-stckg-core",
+   "private": false,
+   "size_kb": 3303,
+   "pushed_at": "2026-12-15",
+   "branches": 6,
+   "open_prs": 4,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "khozyain",
+   "private": false,
+   "size_kb": 3296,
+   "pushed_at": "2026-12-15",
+   "branches": 5,
+   "open_prs": 4,
+   "ci": "success",
+   "ci_workflow": "летопись-страж"
+  },
+  {
+   "repo": "lfs-core",
+   "private": false,
+   "size_kb": 3287,
+   "pushed_at": "2026-12-15",
+   "branches": 8,
+   "open_prs": 6,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": "combain-v2",
+   "private": false,
+   "size_kb": 3119,
+   "pushed_at": "2026-12-15",
+   "branches": 8,
+   "open_prs": 6,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "rumu",
+   "private": false,
+   "size_kb": 3104,
+   "pushed_at": "2026-12-15",
+   "branches": 5,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": "door-zero",
+   "private": false,
+   "size_kb": 2911,
+   "pushed_at": "2026-12-15",
+   "branches": 9,
+   "open_prs": 7,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": "assembly-protocol",
+   "private": false,
+   "size_kb": 2891,
+   "pushed_at": "2026-12-15",
+   "branches": 3,
+   "open_prs": 2,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": "lex-naturae",
+   "private": false,
+   "size_kb": 2874,
+   "pushed_at": "2026-12-15",
+   "branches": 3,
+   "open_prs": 2,
+   "ci": "success",
+   "ci_workflow": "летопись-страж"
+  },
+  {
+   "repo": "yazyk-skvoz-epohi",
+   "private": false,
+   "size_kb": 2854,
+   "pushed_at": "2026-12-15",
+   "branches": 5,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "pages build and deployment"
+  },
+  {
+   "repo": "kb",
+   "private": false,
+   "size_kb": 2839,
+   "pushed_at": "2026-12-15",
+   "branches": 4,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "Scorecard supply-chain security"
+  },
+  {
+   "repo": "domovoy-ritual",
+   "private": false,
+   "size_kb": 2809,
+   "pushed_at": "2026-12-15",
+   "branches": 4,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": "dogovor",
+   "private": false,
+   "size_kb": 2655,
+   "pushed_at": "2026-12-15",
+   "branches": 3,
+   "open_prs": 2,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": "polymat-hive",
+   "private": false,
+   "size_kb": 2627,
+   "pushed_at": "2026-12-15",
+   "branches": 3,
+   "open_prs": 1,
+   "ci": "skipped",
+   "ci_workflow": "Доктор гейтов — самозажив транзиентов (волна 7)"
+  },
+  {
+   "repo": "free-man",
+   "private": false,
+   "size_kb": 2621,
+   "pushed_at": "2026-12-15",
+   "branches": 7,
+   "open_prs": 4,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": "singulyar-a0-audit",
+   "private": false,
+   "size_kb": 2610,
+   "pushed_at": "2026-12-15",
+   "branches": 9,
+   "open_prs": 7,
+   "ci": "success",
+   "ci_workflow": "летопись-страж"
+  },
+  {
+   "repo": "fond-host",
+   "private": false,
+   "size_kb": 2563,
+   "pushed_at": "2026-12-15",
+   "branches": 8,
+   "open_prs": 6,
+   "ci": "success",
+   "ci_workflow": "Scorecard supply-chain security"
+  },
+  {
+   "repo": "linguistic-code",
+   "private": false,
+   "size_kb": 2554,
+   "pushed_at": "2026-12-15",
+   "branches": 4,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": "noosetka",
+   "private": false,
+   "size_kb": 2499,
+   "pushed_at": "2026-12-15",
+   "branches": 10,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "pages build and deployment"
+  },
+  {
+   "repo": "factum",
+   "private": false,
+   "size_kb": 2381,
+   "pushed_at": "2026-12-15",
+   "branches": 9,
+   "open_prs": 6,
+   "ci": "success",
+   "ci_workflow": "pentad"
+  },
+  {
+   "repo": "uace-polymat",
+   "private": false,
+   "size_kb": 2283,
+   "pushed_at": "2026-12-15",
+   "branches": 8,
+   "open_prs": 5,
+   "ci": "success",
+   "ci_workflow": "Push on main"
+  },
+  {
+   "repo": "relomat",
+   "private": false,
+   "size_kb": 2271,
+   "pushed_at": "2026-12-15",
+   "branches": 3,
+   "open_prs": 2,
+   "ci": "success",
+   "ci_workflow": "witness of the swarm"
+  },
+  {
+   "repo": "repo-seed",
+   "private": false,
+   "size_kb": 2223,
+   "pushed_at": "2026-12-15",
+   "branches": 6,
+   "open_prs": 5,
+   "ci": "success",
+   "ci_workflow": "летопись-страж"
+  },
+  {
+   "repo": "code",
+   "private": false,
+   "size_kb": 2107,
+   "pushed_at": "2026-12-15",
+   "branches": 2,
+   "open_prs": 1,
+   "ci": "success",
+   "ci_workflow": "protocol-verify"
+  },
+  {
+   "repo": "meta",
+   "private": false,
+   "size_kb": 2083,
+   "pushed_at": "2026-12-15",
+   "branches": 6,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "meta-map"
+  },
+  {
+   "repo": "nemoy-svidetel",
+   "private": false,
+   "size_kb": 1761,
+   "pushed_at": "2026-12-15",
+   "branches": 11,
+   "open_prs": 7,
+   "ci": "success",
+   "ci_workflow": "РЕВО АВТОПИЛОТ"
+  },
+  {
+   "repo": "phoenix-engine",
+   "private": false,
+   "size_kb": 1757,
+   "pushed_at": "2026-12-15",
+   "branches": 3,
+   "open_prs": 2,
+   "ci": "success",
+   "ci_workflow": "СМОУК-СТРАЖ"
+  },
+  {
+   "repo": "lex-domus",
+   "private": false,
+   "size_kb": 1692,
+   "pushed_at": "2026-12-15",
+   "branches": 2,
+   "open_prs": 0,
+   "ci": "success",
+   "ci_workflow": "СМОУК-СТРАЖ"
+  },
+  {
+   "repo": "meta-layer-kit",
+   "private": false,
+   "size_kb": 1670,
+   "pushed_at": "2026-12-15",
+   "branches": 4,
+   "open_prs": 2,
+   "ci": "success",
+   "ci_workflow": "СМОУК-СТРАЖ"
+  },
+  {
+   "repo": "disciplina-myshleniya",
+   "private": false,
+   "size_kb": 1440,
+   "pushed_at": "2026-12-15",
+   "branches": 7,
+   "open_prs": 5,
+   "ci": "success",
+   "ci_workflow": "дисциплина"
+  },
+  {
+   "repo": "genesis-v05",
+   "private": false,
+   "size_kb": 1217,
+   "pushed_at": "2026-12-15",
+   "branches": 6,
+   "open_prs": 3,
+   "ci": "success",
+   "ci_workflow": "genesis-v05-watch"
+  },
+  {
+   "repo": "mirror-vault",
+   "private": false,
+   "size_kb": 608,
+   "pushed_at": "2026-12-15",
+   "branches": 1,
+   "open_prs": 0,
+   "ci": "success",
+   "ci_workflow": "Account Inventory"
+  },
+  {
+   "repo": "svobodny-dom",
+   "private": false,
+   "size_kb": 477,
+   "pushed_at": "2026-12-15",
+   "branches": 2,
+   "open_prs": 1,
+   "ci": "success",
+   "ci_workflow": "dom-guard"
+  }
+ ],
+ "wounds": [],
+ "open_prs_total": 372
+}

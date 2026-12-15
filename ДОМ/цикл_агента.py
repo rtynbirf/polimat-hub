@@ -148,12 +148,23 @@ def queue_read(path=None):
                     pass
     latest = {}
     order = []
+    spec = {}
     for ev in events:
         i = ev.get("id")
         if i not in latest:
             order.append(i)
         latest[i] = ev
-    tasks = [latest[i] for i in order]
+        if ev.get("тип") == "задача":
+            spec[i] = ev
+    # Семантика такта 2026-12-15T22:22Z: переход (ВЗЯТ/ПЕРЕДАЛ/...) не несёт
+    # спецификацию — она живёт в событии-задаче. Итоговая карточка: поля
+    # спецификации из последнего события-задачи, статус — из последнего события.
+    tasks = []
+    for i in order:
+        base = dict(spec.get(i) or {})
+        base.update(latest[i])
+        base["статус"] = latest[i].get("статус")
+        tasks.append(base)
     return events, tasks
 
 
