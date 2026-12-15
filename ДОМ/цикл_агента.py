@@ -204,7 +204,7 @@ def step_copy_artifacts(args):
             return False, f"файл отсутствует или пуст: {p}"
         shutil.copy2(p, dest / name)
         copied.append(name)
-        sums.append(f"{_sha(p.read_bytes())}  {name}")
+        sums.append(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {name}")
     (dest / "SHA256SUMS.txt").write_text("\n".join(sums) + "\n", encoding="utf-8")
     return True, {"скопировано": copied, "каталог": str(dest.relative_to(ROOT))}
 
@@ -214,8 +214,9 @@ def step_api_comment(args):
     if not tok:
         return False, "нет токена в env (GH_TOKEN/GITHUB_TOKEN) — честный ПЕРЕДАЛ"
     issue = args.get("issue")
-    marker = args.get("маркер", f"дом-цикл")
-    body = (ДОМ / args["файл"]).read_text(encoding="utf-8")
+    marker = args.get("маркер", "дом-цикл")
+    body_path = Path(args["файл"])
+    body = body_path.read_text(encoding="utf-8") if body_path.is_absolute() else (ROOT / args["файл"]).read_text(encoding="utf-8")
     st, comments = api(f"https://api.github.com/repos/{REPO}/issues/{issue}/comments?per_page=100", tok)
     if isinstance(comments, list) and any(marker in (c.get("body") or "") for c in comments):
         return True, f"комментарий с маркером {marker!r} уже есть — дедупликация, шаг не повторяется"
@@ -231,6 +232,18 @@ def step_open_pr(args):
     if not tok:
         return False, "нет токена в env (GH_TOKEN/GITHUB_TOKEN) — честный ПЕРЕДАЛ"
     head, base = args.get("голова"), args.get("база", "main")
+    # находка такта 2026-12-15: ветка LAW-03 была на origin и удалена БЕЗ merge.
+    # Дверь дома восстанавливается самим циклом: если головы нет на origin,
+    # а локальная ветка есть — цикл сам возвращает её в мир, потом открывает PR.
+    rc, out = run(["git", "ls-remote", "origin", f"refs/heads/{head}"])
+    if not out.strip():
+        rc2, _ = run(["git", "rev-parse", "--verify", f"refs/heads/{head}"])
+        if rc2 != 0:
+            return False, f"ветка {head} не найдена ни на origin, ни локально — честный ПЕРЕДАЛ"
+        url = f"https://x-access-token:{tok}@github.com/{REPO}.git"
+        rc3, out3 = run(["git", "push", url, f"refs/heads/{head}:refs/heads/{head}"], timeout=180)
+        if rc3 != 0:
+            return False, f"ветка {head} отсутствует на origin, пуш не прошёл: {out3.strip()[-200:]}"
     st, pulls = api(f"https://api.github.com/repos/{REPO}/pulls?state=open&per_page=100", tok)
     if isinstance(pulls, list):
         for p in pulls:
@@ -311,7 +324,7 @@ def обход():
             head = pulse.read_text(encoding="utf-8")[:40]
             year = head.split("·")[-1].strip()[:10]
             d0 = datetime.strptime(year, "%Y-%m-%d")
-            st["ПУЛЬС_возраст_дней"] = (datetime.utcnow() - d0).days
+            st["ПУЛЬС_возраст_дней"] = (datetime.now(timezone.utc).replace(tzinfo=None) - d0).days
         except Exception:
             st["ПУЛЬС_возраст_дней"] = None
     else:
