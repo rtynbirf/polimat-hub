@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
   "guard": "СВЯЗЬ-СТРАЖ",
-  "generated_at": "2026-12-15T09:48:08Z",
+  "generated_at": "2026-12-15T09:55:50Z",
   "watch_repo": "rtynbirf/polimat-hub",
-  "watch_head": "990c7d9ee9b1f79ecc9bc8e321003ea91524c439",
-  "chain_ok": false,
-  "overall": "BROKEN",
+  "watch_head": "9fce64182a47925b8219e4adea9f07014ed7e8dd",
+  "chain_ok": true,
+  "overall": "DEGRADED",
   "chains": [
     {
       "id": "singulyar-site",
@@ -19,7 +19,7 @@
           "git_blob_sha": "327de8dce5577b5b2c30ae59be887f3b1a990aa7",
           "ts_mode": "file_commit_date",
           "ts": "2026-12-12T10:18:10Z",
-          "age_hours": 71.5,
+          "age_hours": 71.63,
           "state": "INTACT",
           "reason": "artifact fresh and consistent"
         },
@@ -77,7 +77,7 @@
           "git_blob_sha": "685cb8e2c21e1d82b4ae47f093f6fd1a3e12fc23",
           "ts_mode": "internal_field:generated_at",
           "ts": "2026-12-15T09:39:20Z",
-          "age_hours": 0.15,
+          "age_hours": 0.27,
           "live_public_repos": 91,
           "artifact_count": 91,
           "reason": "count consistent with live API (91)",
@@ -114,35 +114,15 @@
           "repo": "rtynbirf/rtynbirf.github.io",
           "branch": "main",
           "environment": "github-pages",
-          "deployed_sha": "69e9fbb829468c998166a92b437c2510033957a2",
-          "deployed_at": "2026-12-15T07:44:12Z",
+          "deployed_sha": "eed7a73758c9424fdb3439253cec702ce01ccaf7",
+          "deployed_at": "2026-12-15T09:53:24Z",
           "deploy_status": "success",
           "head_sha": "eed7a73758c9424fdb3439253cec702ce01ccaf7",
-          "probes": [
-            {
-              "path": "numbers.json",
-              "live_sha256": "c3c89fa92d9dc135",
-              "repo_sha256": "aad1ba50a1296dce",
-              "state": "MISMATCH"
-            },
-            {
-              "path": "index.html",
-              "live_sha256": "686050ff1ab2e82e",
-              "repo_sha256": "686050ff1ab2e82e",
-              "state": "MATCH"
-            },
-            {
-              "path": "svyaz/index.html",
-              "live_sha256": "5e7789566868e946",
-              "repo_sha256": "5e7789566868e946",
-              "state": "MATCH"
-            }
-          ],
-          "state": "BROKEN",
-          "reason": "published runtime diverges from HEAD content: numbers.json"
+          "state": "INTACT",
+          "reason": "deployed commit == source branch HEAD, deploy success"
         }
       ],
-      "verdict": "BROKEN"
+      "verdict": "INTACT"
     },
     {
       "id": "karta-projection",
@@ -156,7 +136,7 @@
           "git_blob_sha": "1d8860037f30b27d6f06c1e33d7a988c88c88e3e",
           "ts_mode": "internal_field:generated_at",
           "ts": "2026-12-15T09:45:42Z",
-          "age_hours": 0.04,
+          "age_hours": 0.17,
           "live_public_repos": 91,
           "artifact_count": 91,
           "reason": "count consistent with live API (91)",
@@ -182,7 +162,6 @@
     }
   ],
   "sirena": {
-    "action": "updated",
-    "issue": 146
+    "action": "none"
   }
 }
