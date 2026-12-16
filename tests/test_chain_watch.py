@@ -20,6 +20,8 @@ CW = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CW)
 
 NOW = "2026-12-09T12:00:00Z"
+_NOW_DT = __import__("datetime").datetime(2026, 12, 9, 12, 0, 0,
+                                          tzinfo=__import__("datetime").timezone.utc)
 
 
 class FakeTransport:
@@ -65,6 +67,15 @@ class SvyazStrazhTests(unittest.TestCase):
         CW.api_fetch = self.f.api
         CW.web_fetch = self.f.web
         CW.issue_call = self.f.issue
+        # Урок 2026-12-13 (СМОУК-СТРАЖ красный на main с 11.12, P0 «красные CI»
+        # issue #118): NOW был захардкожен в фикстурах, а инструмент меряет
+        # свежесть реальными часами — 11.12 фикстуры состарились за
+        # max_age_hours:24 и 6 тестов легли («STALE» != «INTACT»).
+        # Герметичность: время инструмента заморожено на NOW — тест не зависит
+        # от календаря, ассерты не тронуты.
+        self._orig_now = CW.now
+        CW.now = lambda: _NOW_DT
+        self.addCleanup(setattr, CW, "now", self._orig_now)
 
     # ---- helpers -------------------------------------------------------
     def chain(self, **over):

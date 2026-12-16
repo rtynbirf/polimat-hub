@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>SUCP 0.2 — Архитектурный анализ и решение по интеграции</title>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+@page { size: 720px 1020px; margin: 0; }
+:root {
+  --navy:   #1a365d;
+  --navy2:  #2a5298;
+  --blue3:  #4a7ac7;
+  --pale:   #dce6f5;
+  --soft:   #f5f8fc;
+  --stripe: #f0f4fa;
+  --ink:    #1e2430;
+  --body:   #2a3547;
+  --muted:  #5a6a7e;
+  --line:   #d5e0ee;
+  --err:    #b2544c;
+  --f-sans: 'PT Sans', 'Liberation Sans', sans-serif;
+  --f-mono: 'PT Mono', 'DejaVu Sans Mono', monospace;
+}
+html, body {
+  margin: 0; padding: 0;
+  width: 720px;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: 'PT Sans', 'Liberation Sans', sans-serif;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+@media screen {
+  html { height: auto; display: flex; justify-content: center; background: #e8edf4; }
+  body { margin: 18px auto; transform-origin: top center; box-shadow: 0 2px 24px rgba(26,54,93,.18); }
+}
+p, td, li { line-break: strict; text-align: justify; }
+
+/* ============ COVER ============ */
+.cover { position: relative; width: 720px; height: 1020px; break-after: page; overflow: hidden; background: #ffffff; border: none; outline: none; box-shadow: none; }
+.cov-bg { position: absolute; inset: 0; overflow: hidden; z-index: 1;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(26,54,93,.035) 0, rgba(26,54,93,.035) 1px, transparent 1px, transparent 50px),
+    repeating-linear-gradient(90deg, rgba(26,54,93,.035) 0, rgba(26,54,93,.035) 1px, transparent 1px, transparent 50px);
+}
+.cov-struct { position: absolute; inset: 0; z-index: 2; }
+.cov-line { position: absolute; left: 82px; top: 102px; height: 816px; width: 6px; background: var(--navy); }
+.cov-content { position: absolute; inset: 0; z-index: 3; }
+.cov-kicker { position: absolute; top: 148px; left: 160px; max-width: 470px; font-size: 12.5px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.cov-title { position: absolute; top: 246px; left: 160px; max-width: 500px; font-size: 57px; line-height: 1.12; font-weight: 700; color: var(--navy); letter-spacing: .5px; }
+.cov-sub { position: absolute; top: 428px; left: 160px; max-width: 480px; font-size: 18px; line-height: 1.4; color: var(--navy2); font-weight: 700; }
+.cov-sub .en { display: block; font-weight: 400; font-size: 14.5px; color: var(--muted); margin-top: 5px; letter-spacing: .4px; }
+.cov-summary { position: absolute; top: 530px; left: 160px; max-width: 455px; font-size: 15px; line-height: 1.68; color: var(--body); }
+.cov-meta { position: absolute; top: 742px; left: 160px; font-family: 'PT Mono', 'DejaVu Sans Mono', monospace; font-size: 11.5px; line-height: 2.05; color: var(--muted); }
+.cov-meta b { color: var(--navy); font-weight: 400; }
+.cov-footer { position: absolute; top: 936px; left: 160px; right: 60px; display: flex; justify-content: space-between; font-family: 'PT Mono', 'DejaVu Sans Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+
+/* ============ FLOW CONTENT ============ */
+.main-content { padding: 56px 62px 46px 62px; }
+.part-header { break-after: avoid; break-inside: avoid; margin-top: 26px; margin-bottom: 16px; }
+.part-header.first { margin-top: 0; }
+.part-tag { font-size: 11px; letter-spacing: 2.6px; text-transform: uppercase; color: var(--navy2); font-weight: 700; margin-bottom: 7px; font-family: 'PT Mono', 'DejaVu Sans Mono', monospace; }
+.part-title { font-size: 25px; line-height: 1.2; font-weight: 700; color: var(--navy); margin: 0 0 10px 0; }
+.part-header::after { content: ''; display: block; width: 64px; height: 3px; background: var(--navy); margin-bottom: 12px; }
+h3 { font-size: 16.5px; font-weight: 700; color: var(--navy); margin: 18px 0 8px 0; break-after: avoid; }
+p { font-size: 14px; line-height: 1.62; margin: 0 0 10px 0; color: var(--body); }
+p.lead { font-size: 14.5px; }
+.note { font-size: 12.5px; color: var(--muted); }
+b { color: var(--ink); }
+
+.quote { break-inside: avoid; border-left: 4px solid var(--navy2); background: var(--soft); padding: 14px 18px; margin: 14px 0; font-size: 15px; line-height: 1.6; color: var(--navy); font-weight: 700; }
+.quote small { display: block; margin-top: 8px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; margin: 12px 0 4px 0; }
+.chip { flex: 0 1 auto; min-width: 60px; max-width: 100%; overflow-wrap: break-word; font-size: 12px; line-height: 1.45; color: var(--navy); background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; text-align: left; }
+
+.card { break-inside: avoid; background: var(--soft); border: 1px solid var(--line); border-left: 3px solid var(--navy); border-radius: 6px; padding: 13px 16px 11px 16px; margin: 0 0 12px 0; }
+.card-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin-bottom: 7px; }
+.num { flex-shrink: 0; font-family: 'PT Mono', 'DejaVu Sans Mono', monospace; font-size: 11px; color: #ffffff; background: var(--navy); border-radius: 3px; padding: 2px 7px; letter-spacing: 1px; }
+.card-title { font-size: 15px; font-weight: 700; color: var(--navy); flex: 1 1 auto; min-width: 160px; }
+.verdict { flex-shrink: 0; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; border-radius: 3px; padding: 3px 8px; }
+.v-hole { color: #ffffff; background: var(--navy2); }
+.v-fund { color: #ffffff; background: var(--err); }
+.v-scope { color: var(--muted); background: transparent; border: 1px solid var(--line); }
+.card p { font-size: 13px; line-height: 1.56; margin: 0; color: var(--body); }
+.card p b { color: var(--navy); }
+
+table { width: 100%; border-collapse: collapse; margin: 12px 0 14px 0; font-size: 12.5px; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { background: var(--navy); color: #ffffff; font-size: 11px; letter-spacing: .8px; text-transform: uppercase; text-align: left; padding: 8px 10px; font-weight: 700; }
+td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5; color: var(--body); text-align: left; }
+tbody tr:nth-child(even) td { background: var(--stripe); }
+td.mono, .mono { font-family: 'PT Mono', 'DejaVu Sans Mono', monospace; font-size: 11.5px; }
+td.k { color: var(--navy); font-weight: 700; }
+.table-keep { break-inside: avoid; }
+table.keep { break-inside: avoid; }
+
+pre.tree { break-inside: avoid; background: #0d1b2e; color: #cfe0f5; font-family: 'PT Mono', 'DejaVu Sans Mono', monospace; font-size: 11.5px; line-height: 1.52; padding: 16px 18px; border-radius: 6px; margin: 12px 0 10px 0; white-space: pre; overflow-wrap: normal; }
+pre.tree .hl { color: #9fc3f2; font-weight: 700; }
+
+.stack { margin: 14px 0 6px 0; }
+.layer { break-inside: avoid; display: flex; align-items: stretch; margin-bottom: 5px; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+.layer-name { flex: 0 0 240px; min-width: 0; padding: 9px 12px; font-size: 12px; font-weight: 700; letter-spacing: .6px; color: var(--navy); background: rgba(26,54,93,.055); display: flex; align-items: center; }
+.layer-desc { flex: 1 1 auto; min-width: 0; padding: 9px 12px; font-size: 11.5px; color: var(--muted); display: flex; align-items: center; background: #ffffff; }
+.layer.l2 .layer-name { background: rgba(26,54,93,.10); }
+.layer.l3 .layer-name { background: rgba(26,54,93,.145); }
+.layer.l4 .layer-name { background: rgba(26,54,93,.19); }
+.layer.l5 .layer-name { background: rgba(26,54,93,.235); }
+.layer.l6 .layer-name { background: rgba(26,54,93,.28); color: #ffffff; }
+.layer.l6 .layer-desc { background: rgba(26,54,93,.06); }
+.layer.final { border: none; background: var(--navy); }
+.layer.final .layer-name { background: transparent; color: #ffffff; font-size: 12.5px; }
+.layer.final .layer-desc { background: transparent; color: var(--pale); }
+
+ol.eight { margin: 10px 0 12px 0; padding-left: 0; list-style: none; counter-reset: eight; }
+ol.eight li { break-inside: avoid; counter-increment: eight; font-size: 13.5px; line-height: 1.55; color: var(--body); padding: 7px 0 7px 40px; position: relative; border-bottom: 1px solid var(--stripe); text-align: left; }
+ol.eight li::before { content: counter(eight, decimal-leading-zero); position: absolute; left: 0; top: 7px; font-family: 'PT Mono', 'DejaVu Sans Mono', monospace; font-size: 12px; color: var(--navy2); font-weight: 700; }
+
+.rec { break-inside: avoid; background: var(--pale); border-radius: 6px; padding: 16px 18px; margin: 14px 0; }
+.rec .tagline { font-family: 'PT Mono', 'DejaVu Sans Mono', monospace; font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--navy2); margin-bottom: 8px; font-weight: 700; }
+.rec p { font-size: 13.5px; color: var(--ink); margin-bottom: 8px; }
+.rec p:last-child { margin-bottom: 0; }
+
+/* ============ ENDING ============ */
+.ending { position: relative; width: 720px; height: 1020px; break-before: page; overflow: hidden; background: #ffffff; }
+.end-inner { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 70px; text-align: center; }
+.end-kicker { font-family: 'PT Mono', 'DejaVu Sans Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 34px; }
+.end-chain { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 36px; }
+.end-chain .w { font-size: 27px; font-weight: 700; color: var(--navy); letter-spacing: 2px; }
+.end-chain .neq { font-family: 'PT Mono', 'DejaVu Sans Mono', monospace; font-size: 16px; color: var(--blue3); }
+.end-note { font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 440px; text-align: center; margin-bottom: 40px; }
+.end-final { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 10px; font-size: 16.5px; line-height: 1.6; color: var(--navy); font-weight: 700; max-width: 500px; text-align: center; }
+.end-footer { position: absolute; bottom: 64px; left: 70px; right: 70px; display: flex; justify-content: space-between; font-family: 'PT Mono', 'DejaVu Sans Mono', monospace; font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div class="cover">
+  <div class="cov-bg"></div>
+  <div class="cov-struct"><div class="cov-line"></div></div>
+  <div class="cov-content">
+    <div class="cov-kicker">Архитектурный анализ и решение по интеграции</div>
+    <div class="cov-title">КОММУНИКАТОР<br>ЧЕЛОВЕКА</div>
+    <div class="cov-sub">SUCP 0.2 — Security, Identity &amp; Continuity Architecture
+      <span class="en">Анализ полноты принципиальной схемы SUCP 0.1 и архитектурное решение по интеграции</span>
+    </div>
+    <div class="cov-summary">Документ фиксирует границу текущей архитектуры: двадцать четыре направления, отсутствующие в принципиальной схеме, и отделяет осознанный scope от архитектурных дыр. На его основе принято решение: восемь приобретений фундамента, единый контракт доказательств EvidenceRecord, целевая слоистая архитектура и план интеграции A–F. Артефакт готовится для потомков — без неоднозначностей, с явной структурой.</div>
+    <div class="cov-meta">
+      Объект: <b>SINGULYAR LINK 0.7.0 / SUCP 0.1 → RFC SUCP 0.2</b><br>
+      Репозиторий: <b>github.com/rtynbirf/singulyar</b><br>
+      Статус: <b>архитектурное решение · план этапов A–F</b>
+    </div>
+    <div class="cov-footer"><span>Security · Identity · Continuity</span><span>Декабрь 2026</span></div>
+  </div>
+</div>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="main-content">
+
+<!-- ======== INTRO ======== -->
+<div class="part-header first">
+  <div class="part-tag">Вводная часть</div>
+  <div class="part-title">О документе и принципе отбора</div>
+  </div>
+<p class="lead">Основание этого документа — полная принципиальная схема «Коммуникатора Человека» (SINGULYAR LINK 0.7.0 / SUCP 0.1, репозиторий <span class="mono">github.com/rtynbirf/singulyar</span>, рабочая ветка <span class="mono">fix/sucp-durable-transport-journal</span>, PR #244 «Durable Transport Journal»). Схема определяет устройство, обеспечивающее непрерывность человеческого действия между независимыми людьми: человек формирует сообщение, устройство сохраняет его идентичность, криптография защищает содержание, транспорт доставляет его адресату, получатель проверяет происхождение и целостность, результат сохраняется как свидетельство, человек явно подтверждает понимание, отправитель получает проверяемое подтверждение, а после аварии история восстанавливается без подмены фактов.</p>
+<p class="lead" style="text-align:center; font-weight:700; color:#1a365d; font-size:15px;">Сохранено ≠ отправлено ≠ передано ≠ принято ≠ понято ≠ согласие</p>
+<p class="note" style="text-align:center; margin-top:-4px;">Это разные события, разные доказательства и разные состояния — главный принцип всей архитектуры.</p>
+<p>Проведённый анализ полноты дал принципиальный результат. Часть пробелов схемы — это осознанный, явно зафиксированный техдолг, и это правильная практика. Но значительная часть измерений отсутствует в схеме <b>как измерение вообще</b>: не «не доделано», а не упомянуто даже как задача. Из двадцати четырёх рассмотренных направлений выделено восемь действительно важных архитектурных приобретений, каждое из которых закрывает конкретную угрозу или усиливает целостность системы.</p>
+<div class="quote">«Не добавлять функцию ради соответствия отраслевому стандарту. Заимствовать механизм, если он закрывает конкретную угрозу, сохраняет человеческую идентичность, повышает надёжность или обеспечивает непрерывность действия.»
+  <small>Исходный принцип отбора. Мы не копируем Signal, Matrix, WhatsApp или другие системы — мы исследуем, какие проверенные механизмы решают наши задачи, и интегрируем их в собственную архитектуру.</small>
+</div>
+<p>Документ состоит из двух половин. Части I–IV — анализ полноты: зафиксированный техдолг, двадцать четыре отсутствующих направления, сводка «дыра или scope» и три главных несоответствия. Часть V — архитектурное решение: что входит в фундамент SUCP, что встраивается в существующие механизмы, что заимствуется из других платформ, что остаётся за границей первой версии, как выглядит целевая архитектура и каков план интеграции.</p>
+
+<!-- ======== PART I ======== -->
+<div class="part-header">
+  <div class="part-tag">Часть I</div>
+  <div class="part-title">Что явно отложено — осознанный scope</div>
+  </div>
+<p>Это не «пробелы» — это осознанный объём первого контура, названный в самой схеме. Зафиксированный техдолг управляем; молчаливый — нет. Поэтому он перечисляется первым и отдельно: ротация и отзыв ключей; восстановление после потери устройства; прозрачность изменений ключей (key transparency); полноценное управление несколькими устройствами; forward secrecy (<span class="mono">forwardSecrecy: false</span>); логическая дедупликация на Relay по паре <span class="mono">(conversation_id, logical_message_id)</span>; recovery pending ACK после SIGKILL; сквозная приёмка RECEIVED/UNDERSTOOD во всех браузерах; два физических устройства; независимый криптографический аудит; многопроцессная координация Relay, зашифрованные бэкапы и глобальные квоты.</p>
+<div class="chip-row">
+  <div class="chip">Ротация и отзыв ключей</div>
+  <div class="chip">Восстановление после потери устройства</div>
+  <div class="chip">Key transparency</div>
+  <div class="chip">Несколько устройств</div>
+  <div class="chip">Forward secrecy — false</div>
+  <div class="chip">Дедупликация Relay по (conversation_id, logical_message_id)</div>
+  <div class="chip">Recovery pending ACK после SIGKILL</div>
+  <div class="chip">Сквозная приёмка RECEIVED/UNDERSTOOD</div>
+  <div class="chip">Два физических устройства</div>
+  <div class="chip">Независимый криптографический аудит</div>
+  <div class="chip">Многопроцессный Relay, бэкапы, квоты</div>
+</div>
+<p class="note">Известный техдолг назван — и это хорошо. Дальше речь о другом: о том, чего в схеме нет даже как задачи.</p>
+
+<!-- ======== PART II ======== -->
+<div class="part-header">
+  <div class="part-tag">Часть II · Анализ полноты</div>
+  <div class="part-title">Двадцать четыре отсутствующих направления</div>
+  </div>
+<p>Ниже — измерения, которых в принципиальной схеме нет вообще. Для каждого направления фиксируется суть пробела и вердикт: архитектурная <b>дыра</b> (без неё устройство не выполняет заявленных гарантий) или <b>scope</b> (осознанная граница первой версии, которую нужно явно зафиксировать). Сводка вынесена в таблицу Части III.</p>
+
+<div class="card"><div class="card-top"><span class="num">01</span><span class="card-title">Групповая коммуникация (multi-party)</span><span class="verdict v-scope">Scope</span></div>
+<p>Схема строго двухточечная: «Человек A» ↔ «Человек B». Нет групп, каналов и тредов; нет группового согласования ключей (MLS, sender keys, treeKEM); нет модели «кто кому в группе что подтвердил» — RECEIVED и UNDERSTOOD в группе семантически другие (получено кем? понято кем?); нет модерации, ролей, приглашений. Для «Коммуникатора Человека» это либо осознанное «только 1:1», либо дыра — сейчас об этом нет ни слова.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">02</span><span class="card-title">Discovery и адресация</span><span class="verdict v-hole">Дыра</span></div>
+<p>Как Alice узнаёт, какое устройство Bob'а — актуальное? В схеме есть Relay с «регистрацией соединений», но нет каталога и директории (кто такой <span class="mono">bob@…</span>?), разрешения имени в набор устройств, модели «Bob сменил устройство — как Alice это узнала?», contact discovery (по номеру, по username, по QR — что именно?). Без этого «отправить сообщение» означает «отправить в известный заранее fingerprint»: для демо годится, для устройства — нет.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">03</span><span class="card-title">Церемония установления доверия</span><span class="verdict v-hole">Дыра</span></div>
+<p>Fingerprint binding упомянут, но <b>как человек сравнивает fingerprint?</b> Нет out-of-band верификации (QR, safety numbers, короткий код), TOFU-политики и её последствий, UX смены ключа контакта («ключ изменился — это Bob или MITM?»), модели «доверие к аккаунту против доверия к устройству». Это ровно та дыра, через которую входит MITM, и она не закрыта даже концептуально.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">04</span><span class="card-title">Порядок и причинность сообщений</span><span class="verdict v-hole">Дыра</span></div>
+<p>Четыре идентификатора — отлично, но они различают <b>идентичность</b> и не задают <b>порядок</b>: это разные вещи. Нет механизма упорядочивания (Lamport, vector clocks, hash chain), причинной связи (<span class="mono">reply_to</span>, <span class="mono">supersedes</span>, <span class="mono">edits</span>), обработки конкурентных сообщений от двух устройств одного человека, семантики «это сообщение пришло раньше, хотя доставлено позже».</p></div>
+
+<div class="card"><div class="card-top"><span class="num">05</span><span class="card-title">Push-уведомления</span><span class="verdict v-hole">Дыра</span></div>
+<p>Как Bob узнаёт о сообщении, если приложение закрыто? Нет Web Push / APNs / FCM, модели «Relay будит устройство», privacy-последствий push (метаданные у Google/Apple), push без раскрытия содержания. Для реального мессенджера это критично, а для «устройства непрерывности действия» — тем более: человек должен <b>узнать</b>, что ему написали.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">06</span><span class="card-title">Вложения и медиа</span><span class="verdict v-scope">Scope · противоречие</span></div>
+<p>В Human Interface «медиа» упомянуто, но архитектурно отсутствует: blob-хранилище (где лежат файлы?), chunking и шифрование больших объектов, отдельный ключ на вложение против ключа сессии, дедупликация blob'ов без раскрытия содержания, квоты и TTL для blob'ов на Relay. Сейчас схема — про текстовый конверт; медиа — отдельная подсистема, которой нет. Заявленное в UI «медиа» противоречит архитектуре.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">07</span><span class="card-title">Удаление и «право быть забытым»</span><span class="verdict v-hole">Дыра</span></div>
+<p>Нет семантики <span class="mono">delete</span>: удаление у себя против удаления у собеседника и везде; что происходит с RECEIVED и UNDERSTOOD после удаления; как удаление согласуется с «история восстанавливается без подмены фактов» — не подмена ли это?; secure deletion ключей и ciphertext. Это философски сложный вопрос именно для модели, в которой свидетельства нельзя подменить.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">08</span><span class="card-title">Редактирование, реакции, ответы-треды</span><span class="verdict v-scope">Scope</span></div>
+<p>Современный коммуникатор без этого немыслим. Нет <span class="mono">edit</span> как отдельного события со ссылкой на <span class="mono">logical_message_id</span>, реакций как подписанных событий, тредов и их связи с родительским сообщением, модели «отредактированное сообщение — это тот же <span class="mono">logical_message_id</span> или новое?».</p></div>
+
+<div class="card"><div class="card-top"><span class="num">09</span><span class="card-title">Присутствие и доступность (presence)</span><span class="verdict v-scope">Scope</span></div>
+<p>Нет online/offline/last seen, «печатает…», модели приватности presence (кто видит, кто нет), связи presence с Relay: это метаданные, которые Relay видит.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">10</span><span class="card-title">Спам, злоупотребления, rate limiting</span><span class="verdict v-hole">Дыра</span></div>
+<p>Нет политики «кто может мне писать», блок-листов и репортов, rate limiting на Relay (упомянуты «квоты», но без модели), proof-of-work / captcha для новых контактов, модели Sybil-атак на идентичность.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">11</span><span class="card-title">Контактная книга и управление контактами</span><span class="verdict v-scope">Scope</span></div>
+<p>Нет адресной книги, групп контактов, никнеймов и их связи с fingerprint, модели «контакт сменил устройство — обновить или предупредить?». Напрямую связано с discovery.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">12</span><span class="card-title">Резервное копирование и миграция</span><span class="verdict v-hole">Дыра</span></div>
+<p>Нет экспорта и импорта истории, бэкапа ключей (без него «восстановление после потери устройства» невозможно в принципе), миграции между устройствами, модели «что считается достаточным бэкапом для восстановления свидетельств».</p></div>
+
+<div class="card"><div class="card-top"><span class="num">13</span><span class="card-title">Удалённое стирание (remote wipe)</span><span class="verdict v-hole">Дыра</span></div>
+<p>При потере устройства: как отозвать ключи и стереть локальные данные? Нет ни протокола, ни UX. Это прямо связано с «отзывом потерянного устройства», который отложен, но <b>механизма стирания</b> нет даже в наброске.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">14</span><span class="card-title">Модель угроз (threat model)</span><span class="verdict v-fund">Фундаментальная дыра</span></div>
+<p>Нет явного артефакта «от кого защищаемся»: Relay-оператор (любопытный / злонамеренный)? Сетевой противник (активный / пассивный)? Компрометация устройства (malware, XSS)? Coercion00a0— принуждение владельца? Государственный актор? Без этого нельзя обосновать ни <span class="mono">forwardSecrecy: false</span>, ни выбор примитивов, ни границы E2EE. Это фундамент, которого в документе нет.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">15</span><span class="card-title">Версионирование протокола и согласование возможностей</span><span class="verdict v-hole">Дыра</span></div>
+<p><span class="mono">SUCP 0.1</span> — как устройства договариваются о версии? Нет capability negotiation, обратной совместимости, модели «старое устройство + новое устройство», миграции формата конверта.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">16</span><span class="card-title">Федерация Relay</span><span class="verdict v-scope">Scope</span></div>
+<p>Один Relay или много? Нет модели федерации (как в Matrix/XMPP), ответа на недоступность Relay, поиска устройств через разные Relay, экономической модели (кто платит за Relay и почему).</p></div>
+
+<div class="card"><div class="card-top"><span class="num">17</span><span class="card-title">Таксономия ошибок и пользовательских состояний</span><span class="verdict v-hole">Дыра</span></div>
+<p>Состояния Outbox (CREATED…RETIRED) есть, но нет пользовательской таксономии («не доставлено», «доставлено, но не прочитано», «прочитано, но не понято», «ошибка ключа», «ключ изменился»), семантики retry с точки зрения человека, модели «что видит человек, когда что-то пошло не так».</p></div>
+
+<div class="card"><div class="card-top"><span class="num">18</span><span class="card-title">Поиск по зашифрованной локальной истории</span><span class="verdict v-scope">Scope</span></div>
+<p>Локальная история есть, но нет индексации для поиска, поиска без раскрытия Relay, модели «поиск по свидетельствам» — найти все UNDERSTOOD по теме.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">19</span><span class="card-title">Аудио- и видеозвонки</span><span class="verdict v-scope">Scope</span></div>
+<p>«Коммуникатор» — это только текст? Если да — допустимо, но это стоит зафиксировать. Если нет — целая подсистема (signaling, media encryption, SRTP/WebRTC media) отсутствует.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">20</span><span class="card-title">Юридические и комплаенс-аспекты</span><span class="verdict v-hole">Дыра</span></div>
+<p>Нет политики хранения метаданных на Relay, ответа на lawful intercept и subpoena, GDPR-модели (право на удаление, экспорт данных), модели «что Relay может отдать по запросу». Для устройства, претендующего на «непрерывность человеческого действия», это не мелочь.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">21</span><span class="card-title">Формальная верификация и модель проверки</span><span class="verdict v-hole">Дыра</span></div>
+<p>CI есть, но нет fuzzing-стратегии для парсера конвертов, model checking протокола (TLA+, ProVerif, Tamarin), property-based тестов для crash recovery, формальной спецификации состояний Outbox и Inbox. Для криптопротокола это стандарт индустрии.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">22</span><span class="card-title">Операционные SLO и мониторинг</span><span class="verdict v-hole">Дыра</span></div>
+<p>«Эксплуатационные журналы» упомянуты, но нет SLO (latency, delivery rate, ACK rate), алертинга, метрик для обнаружения атак (replay, MITM-попытки), dashboards для оператора Relay.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">23</span><span class="card-title">Доступность и локализация (accessibility, l10n)</span><span class="verdict v-scope">Scope</span></div>
+<p>Ни слова. Для «человеческого интерфейса» это не опция.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">24</span><span class="card-title">Экономическая модель</span><span class="verdict v-hole">Дыра</span></div>
+<p>Кто платит за Relay, TURN, хранение? Без этого «устройство» не живёт дольше демо.</p></div>
+
+<!-- ======== PART III ======== -->
+<div class="part-header">
+  <div class="part-tag">Часть III</div>
+  <div class="part-title">Сводка: что из этого — дыра, а что — scope</div>
+  </div>
+<p>Двадцать четыре направления сводятся в одну таблицу. Вердикт определяет способ работы с направлением: дыра закрывается контрактом и входит в план интеграции; scope фиксируется явной границей и подключается по мере развития продукта.</p>
+<table class="keep">
+<thead><tr><th style="width:32%;">Отсутствует</th><th style="width:22%;">Дыра или scope?</th><th style="width:46%;">Основание</th></tr></thead>
+<tbody>
+<tr><td class="k">Группы</td><td>Скорее scope</td><td>Но нужно явно сказать «только 1:1»</td></tr>
+<tr><td class="k">Discovery / адресация</td><td>Дыра</td><td>Без неё нет «отправить незнакомцу»</td></tr>
+<tr><td class="k">Церемония доверия</td><td>Дыра</td><td>Без неё MITM не закрыт даже концептуально</td></tr>
+<tr><td class="k">Порядок / причинность</td><td>Дыра</td><td>4 ID не заменяют порядок</td></tr>
+<tr><td class="k">Push</td><td>Дыра</td><td>Критично для реального использования</td></tr>
+<tr><td class="k">Медиа</td><td>Scope</td><td>Но «медиа» уже заявлено в UI — противоречие</td></tr>
+<tr><td class="k">Удаление</td><td>Дыра</td><td>Конфликтует с «не подменять факты»</td></tr>
+<tr><td class="k">Edit / react / threads</td><td>Scope</td><td>Нужно зафиксировать</td></tr>
+<tr><td class="k">Presence</td><td>Scope</td><td>Но влияет на метаданные Relay</td></tr>
+<tr><td class="k">Спам / rate limit</td><td>Дыра</td><td>Для публичного Relay</td></tr>
+<tr><td class="k">Контакты</td><td>Scope</td><td>Связано с discovery</td></tr>
+<tr><td class="k">Бэкап / миграция</td><td>Дыра</td><td>Без него recovery невозможен</td></tr>
+</tbody>
+</table>
+<table class="keep">
+<thead><tr><th style="width:32%;">Отсутствует</th><th style="width:22%;">Дыра или scope?</th><th style="width:46%;">Основание</th></tr></thead>
+<tbody>
+<tr><td class="k">Remote wipe</td><td>Дыра</td><td>Связана с отзывом устройства</td></tr>
+<tr><td class="k">Threat model</td><td>Фундаментальная дыра</td><td>Без неё нельзя обосновать решения</td></tr>
+<tr><td class="k">Версионирование</td><td>Дыра</td><td>Критично для 0.1 → 0.2</td></tr>
+<tr><td class="k">Федерация Relay</td><td>Scope</td><td>Но влияет на «независимость»</td></tr>
+<tr><td class="k">Таксономия ошибок</td><td>Дыра</td><td>Для UX</td></tr>
+<tr><td class="k">Поиск</td><td>Scope</td><td>Локальный индекс свидетельств</td></tr>
+<tr><td class="k">Звонки</td><td>Scope</td><td>Отдельная подсистема</td></tr>
+<tr><td class="k">Юридика / комплаенс</td><td>Дыра</td><td>Для эксплуатации</td></tr>
+<tr><td class="k">Формальная верификация</td><td>Дыра</td><td>Стандарт индустрии для криптопротокола</td></tr>
+<tr><td class="k">SLO / мониторинг</td><td>Дыра</td><td>Для эксплуатации</td></tr>
+<tr><td class="k">Accessibility / l10n</td><td>Scope</td><td>Обязательна для человеческого интерфейса</td></tr>
+<tr><td class="k">Экономика</td><td>Дыра</td><td>Для устойчивости</td></tr>
+</tbody>
+</table>
+
+<!-- ======== PART IV ======== -->
+<div class="part-header">
+  <div class="part-tag">Часть IV</div>
+  <div class="part-title">Главное, чего нет — и это самое важное</div>
+  </div>
+<p>Три несоответствия стоят выше всех двадцати четырёх направлений, потому что они определяют, можно ли вообще обосновывать решения в этой архитектуре.</p>
+<div class="card"><div class="card-top"><span class="num">1</span><span class="card-title">Явная граница scope</span></div>
+<p>В документе не сказано: «это устройство 1:1, текстовое, без групп, без звонков, без push, с одним Relay, для двух верифицированных вручную устройств». Из-за этого каждый читатель достраивает своё — и получает разные ожидания. Граница scope — это не сокращение амбиций, а инструмент: он делает каждое «нет» явным и проверяемым.</p></div>
+<div class="card"><div class="card-top"><span class="num">2</span><span class="card-title">Threat model</span></div>
+<p>Без него <span class="mono">forwardSecrecy: false</span> — это не «недоделка», а <b>необоснованное решение</b>. С ним — это осознанный компромисс: «защищаемся от Relay, не от компрометации устройства; FS отложен до X». Разница между этими двумя формулировками — разница между инженерией и надеждой.</p></div>
+<div class="card"><div class="card-top"><span class="num">3</span><span class="card-title">Церемония доверия</span></div>
+<p>Проект строит устройство, где «нельзя незаметно подменить отправителя» (заявленный критерий готовности), но не описано, <b>как человек впервые убеждается</b>, что говорит с Bob'ом. Это несоответствие между заявленной гарантией и описанным механизмом — именно через него входит MITM.</p></div>
+<p>Эти три элемента предшествуют любой реализации: они переводят список недостатков в инженерные контракты. Поэтому всё, что выбрано для интеграции в Части V, начинается с threat model, границы scope и церемонии доверия.</p>
+
+<!-- ======== PART V ======== -->
+<div class="part-header">
+  <div class="part-tag">Часть V</div>
+  <div class="part-title">Архитектурное решение: что действительно интегрировать в SUCP</div>
+  </div>
+<p class="lead">Здесь зафиксировано принципиальное различие: не нужен ещё один список недостатков, который превращается в двадцать четыре дополнительных проекта. Необходимо изучить лучшие работающие инженерные практики, отделить универсальные решения от избыточных для нашей архитектуры и взять только то, что действительно повышает возможности коммуникатора. Результат разделён на три уровня: что необходимо интегрировать в фундамент SUCP; что необходимо встроить в устройство коммуникатора следующим слоем; что пока следует оставить за границами первой версии.</p>
+
+<h3>5.1. Что необходимо взять в фундамент SUCP</h3>
+<p>Это не факультативные функции. Они определяют, можно ли вообще доверять устройству. Все пять направлений имеют приоритет P0.</p>
+
+<div class="card"><div class="card-top"><span class="num">01 · P0</span><span class="card-title">Современная криптографическая эволюция сессии</span></div>
+<p>Заимствовать принципы Signal PQXDH и Double Ratchet: эфемерные ключи и forward secrecy; регулярное обновление ключевого материала; ограничение последствий компрометации; защиту от повторного использования ключей; постквантовый переход как отдельный криптографический рубеж. Ed25519 остаётся для подписей и идентичности — не путать его с механизмом согласования секретов. Источники: спецификации Signal (Double Ratchet, PQXDH).</p></div>
+
+<div class="card"><div class="card-top"><span class="num">02 · P0</span><span class="card-title">Иерархия идентичности и церемония доверия</span></div>
+<p>Взять практики Matrix cross-signing и Signal fingerprint verification. Интегрировать: постоянную идентичность человека; отдельную криптографическую идентичность каждого устройства; подпись устройства ключом идентичности владельца; QR-код и safety number для первоначальной проверки; предупреждение при смене ключа; отзыв потерянного устройства. Важное правило: <b>новый ключ устройства не должен автоматически становиться доверенным только потому, что его объявил Relay</b>.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">03 · P0</span><span class="card-title">Key Transparency — прозрачность истории идентичности</span></div>
+<p>Заимствовать концепцию Certificate Transparency, применив её к идентичностям устройств: append-only журнал изменений ключей; Merkle tree; inclusion proofs; consistency proofs; обнаружение ситуации, когда Relay показывает разным людям разные ключи одного контакта. Это особенно хорошо сочетается с Nemoy: история изменения доверия становится проверяемой генеалогией, а не просто текущим значением fingerprint. Важное ограничение: Merkle tree сама по себе не предотвращает split-view — нужны независимые проверки и сопоставление подписанных tree heads.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">04 · P0</span><span class="card-title">Причинность и упорядочивание событий</span></div>
+<p>Дополнить существующие идентификаторы причинной моделью: монотонный <span class="mono">sender_sequence</span>; <span class="mono">causal_parent</span>; <span class="mono">reply_to</span>; <span class="mono">supersedes</span>; подписанная связь событий; обнаружение пропусков и конфликтующих ветвей; reconciliation после восстановления. Для нескольких устройств одного человека предусмотреть vector clocks или эквивалентную модель причинности. Не путать временную метку, идентификатор события и причинный порядок — это три разных свойства.</p></div>
+
+<div class="card"><div class="card-top"><span class="num">05 · P0</span><span class="card-title">Threat Model — формальная модель угроз</span></div>
+<p>Применить STRIDE и LINDDUN. Отдельно моделировать: злонамеренный Relay; активного сетевого противника; компрометацию устройства; подмену идентичности; повтор событий; потерю ключей; утечку метаданных; принуждение человека. Для каждой угрозы фиксируется цепочка: актив → нарушитель → граница доверия → атака → защита → тест → остаточный риск.</p></div>
+
+<h3>5.2. Что необходимо встроить в существующие механизмы</h3>
+<p>Здесь особенно важно не создавать параллельные подсистемы. Нужно расширять уже существующие SUCP, EHC, Inbox/Outbox и Nemoy.</p>
+<table class="keep">
+<thead><tr><th style="width:22%;">Механизм</th><th style="width:34%;">Что взять из мировой практики</th><th style="width:44%;">Что интегрировать</th></tr></thead>
+<tbody>
+<tr><td class="k">Надёжность</td><td>Transactional Outbox / Inbox</td><td>Атомарные фиксации, replay, идемпотентность</td></tr>
+<tr><td class="k">ACK</td><td>Durable messaging</td><td>Привязка ACK к событию и попытке передачи</td></tr>
+<tr><td class="k">Версионирование</td><td>Capability negotiation</td><td>Версия протокола, совместимость, downgrade protection</td></tr>
+<tr><td class="k">Проверка</td><td>Formal methods</td><td>Property-based tests, crash testing, модель состояний</td></tr>
+<tr><td class="k">Обновления</td><td>TUF — The Update Framework</td><td>Подписанные обновления, ротация ключей, защита от rollback</td></tr>
+<tr><td class="k">Хранение</td><td>Secure storage</td><td>Защищённые ключи, резервирование, восстановление</td></tr>
+<tr><td class="k">Relay</td><td>Zero-trust delivery</td><td>Relay не определяет истинность и понимание сообщения</td></tr>
+<tr><td class="k">Безопасность</td><td>OWASP MASVS + MASTG</td><td>Проверки хранения, криптографии, сети и приватности</td></tr>
+</tbody>
+</table>
+<p>Два направления стоит выделить особо. <b>TUF</b> — это не протокол сообщений, а проверенная архитектура доверенного обновления программного обеспечения: разделение ролей, пороговые подписи, последовательная ротация корневых ключей и защита от rollback пригодятся для обновлений самого коммуникатора. <b>OWASP MASVS + MASTG</b> — вместо самостоятельного чек-листа безопасности браузерного и мобильного клиента использовать существующую систему проверок хранения, криптографии, авторизации, сети, платформы и приватности.</p>
+
+<p><b>Особое решение: модель доказательств.</b> Объединяются три существующих направления — SUCP (передача и идентичность событий), EHC (проверка и человеческая приёмка), Nemoy (происхождение, история изменений и свидетельства) — и вводится единый объект доказательства:</p>
+<pre class="tree"><span class="hl">EvidenceRecord</span>
+│
+├── logical_event_id
+├── event_type
+├── actor_identity
+├── device_identity
+├── causal_parent
+├── payload_commitment
+├── signature
+├── protocol_version
+│
+├── transport
+│   ├── attempt_id
+│   ├── transport_event_id
+│   └── transport_ack
+│
+├── receiver
+│   ├── signature_verification
+│   ├── durable_inbox_commit
+│   └── received_receipt
+│
+├── human
+│   ├── understood_receipt
+│   └── explicit_consent
+│
+└── provenance
+    ├── previous_evidence
+    ├── contradictions
+    └── verification_result</pre>
+<p class="note">Это целевая схема контракта, а не утверждение, что все эти поля уже существуют в коде. Она позволяет сохранить главное: транспортное подтверждение не подменяет человеческое понимание, а понимание не подменяет согласие.</p>
+
+<h3>5.3. Что необходимо взять из других коммуникационных платформ</h3>
+<p>Здесь важно выбирать не отдельные функции, а архитектурные механизмы.</p>
+<div class="card"><div class="card-top"><span class="num">MLS</span><span class="card-title">Групповые коммуникации</span></div>
+<p>RFC 9420 — стандарт группового управления ключами с Forward Secrecy и Post-Compromise Security. Решение: сейчас не внедрять в основной 1:1 контур. Заложить интерфейсы <span class="mono">GroupIdentity</span>, <span class="mono">MembershipChange</span>, <span class="mono">GroupEpoch</span>, чтобы впоследствии подключить MLS без переписывания SUCP.</p></div>
+<div class="card"><div class="card-top"><span class="num">PUSH</span><span class="card-title">Web Push / APNs / FCM</span></div>
+<p>Решение: интегрировать позднее как канал пробуждения устройства, не как канал доставки доверенных свидетельств. Push должен сообщать о наличии работы, а не содержать открытый текст, UNDERSTOOD или криптографическое доказательство. W3C отдельно указывает, что push-службы видят метаданные времени, частоты и размера сообщений.</p></div>
+<div class="card"><div class="card-top"><span class="num">BLOB</span><span class="card-title">Вложения и медиа</span></div>
+<p>Решение: отдельный Blob Transport. Нужны chunking, независимые ключи объектов, проверка хешей, возобновляемая передача, квоты и сроки хранения. Не смешивать передачу больших файлов с жизненным циклом человеческой квитанции.</p></div>
+<div class="card"><div class="card-top"><span class="num">BACKUP</span><span class="card-title">Backup / Device Recovery</span></div>
+<p>Решение: самостоятельный механизм восстановления идентичности и свидетельств. Не просто экспорт SQLite, а проверяемое восстановление: ключевого материала; списка доверенных устройств; журнала свидетельств; состояния очередей; истории отзыва и ротации. Ключи и данные должны иметь разные политики резервирования.</p></div>
+
+<h3>5.4. Что не следует сейчас интегрировать</h3>
+<p>В проведённой оценке двадцать четыре направления, но далеко не все должны стать частью ближайшего релиза.</p>
+<table class="keep">
+<thead><tr><th style="width:38%;">Направление</th><th style="width:62%;">Решение</th></tr></thead>
+<tbody>
+<tr><td class="k">Группы и каналы</td><td>Отдельный будущий профиль MLS</td></tr>
+<tr><td class="k">Аудио- и видеозвонки</td><td>Отдельная подсистема</td></tr>
+<tr><td class="k">Реакции и редактирование</td><td>Позднее, как новые подписанные события</td></tr>
+<tr><td class="k">Presence</td><td>Позднее, с приватностью метаданных</td></tr>
+<tr><td class="k">Поиск</td><td>Локальный индекс свидетельств</td></tr>
+<tr><td class="k">Федерация Relay</td><td>После стабилизации единого Relay</td></tr>
+<tr><td class="k">Экономическая модель</td><td>При подготовке эксплуатации</td></tr>
+<tr><td class="k">Контактная книга</td><td>После определения модели идентичности</td></tr>
+<tr><td class="k">Удаление</td><td>Сейчас определить семантику; реализацию развивать отдельно</td></tr>
+<tr><td class="k">Юридическое соответствие</td><td>Обязательный эксплуатационный трек</td></tr>
+</tbody>
+</table>
+<p>Отдельно о праве на удаление: нельзя просто сказать, что журнал неизменяем и поэтому удаление невозможно. Нужно разделить удаление локального содержимого, отзыв доступа, уничтожение ключей и сохранение минимальных проверяемых доказательств. Правовые основания и сроки хранения должны быть определены отдельно.</p>
+
+<h3>5.5. Как должна выглядеть интегрированная архитектура</h3>
+<p>Криптография, передача, смысл и человеческая приёмка остаются разными слоями, но работают по единому контракту.</p>
+<div class="stack">
+  <div class="layer"><div class="layer-name">ЧЕЛОВЕК</div><div class="layer-desc">намерение · действие · понимание · согласие</div></div>
+  <div class="layer l2"><div class="layer-name">HUMAN INTERFACE</div><div class="layer-desc">Trust UX · Accessibility · Identity verification</div></div>
+  <div class="layer l3"><div class="layer-name">SEMANTIC / EVIDENCE CORE</div><div class="layer-desc">смысл · происхождение · причинность · доказательства</div></div>
+  <div class="layer l4"><div class="layer-name">IDENTITY CORE</div><div class="layer-desc">Ed25519 · Device Identity · Key Transparency · Rotation</div></div>
+  <div class="layer l5"><div class="layer-name">CRYPTO CORE</div><div class="layer-desc">Key Agreement · Ratchet · FS · PQ transition</div></div>
+  <div class="layer l6"><div class="layer-name">SUCP TRANSPORT</div><div class="layer-desc">Envelope · Relay · ACK · Deduplication</div></div>
+  <div class="layer"><div class="layer-name">DURABLE CORE</div><div class="layer-desc">Inbox · Outbox · SQLite · Recovery · Event Journal</div></div>
+  <div class="layer l2"><div class="layer-name">VERIFICATION AND GOVERNANCE</div><div class="layer-desc">EHC · Nemoy · Threat Model · Formal Verification · Audit</div></div>
+  <div class="layer final"><div class="layer-name">ПОДТВЕРЖДЁННАЯ НЕПРЕРЫВНОСТЬ ДЕЙСТВИЯ</div><div class="layer-desc">отправитель и получатель восстанавливают согласованную историю без подмены фактов</div></div>
+</div>
+
+<h3>5.6. План интеграции по приоритетам</h3>
+<p>Шесть последовательных этапов.</p>
+<table class="keep">
+<thead><tr><th style="width:12%;">Этап</th><th style="width:66%;">Результат</th><th style="width:22%;">Приоритет</th></tr></thead>
+<tbody>
+<tr><td class="k mono">A</td><td>Threat Model + явные границы доверия</td><td>P0</td></tr>
+<tr><td class="k mono">B</td><td>Identity Lifecycle + Trust Ceremony + Key Transparency</td><td>P0</td></tr>
+<tr><td class="k mono">C</td><td>Forward Secrecy + криптографическая эволюция сессии</td><td>P0</td></tr>
+<tr><td class="k mono">D</td><td>Causal Event Model + Protocol Versioning</td><td>P0</td></tr>
+<tr><td class="k mono">E</td><td>Crash Recovery + Formal Verification + Security Testing</td><td>P0</td></tr>
+<tr><td class="k mono">F</td><td>Discovery + Backup + Push + Blob Transport</td><td>P1</td></tr>
+</tbody>
+</table>
+<p class="note">При этом текущую работу PR #246 не нужно бросать: исправление долговременного ACK — часть этапа E и остаётся необходимым.</p>
+
+<h3>5.7. Что реально внести в GitHub</h3>
+<p>Не создавать двадцать четыре новых репозитория и не раздувать SUCP. Сначала необходимо сопоставить новые механизмы с существующими контрактами <span class="mono">singulyar</span>, <span class="mono">nemoy-svidetel</span>, <span class="mono">invariant-manifest</span>, <span class="mono">hologram</span> и <span class="mono">cell-swarm</span>. Предлагается следующий пакет архитектурных изменений:</p>
+<table class="keep">
+<thead><tr><th style="width:46%;">Артефакт</th><th style="width:54%;">Содержание</th></tr></thead>
+<tbody>
+<tr><td class="k mono">SUCP-THREAT-MODEL.md</td><td>Акторы, активы, угрозы, доверие</td></tr>
+<tr><td class="k mono">SUCP-IDENTITY-LIFECYCLE.md</td><td>Идентичность, ключи, устройства, отзыв</td></tr>
+<tr><td class="k mono">SUCP-TRUST-CEREMONY.md</td><td>QR, fingerprints, cross-signing</td></tr>
+<tr><td class="k mono">SUCP-CAUSAL-EVENT-MODEL.md</td><td>Порядок, причинность, reconciliation</td></tr>
+<tr><td class="k mono">SUCP-CRYPTO-ROADMAP.md</td><td>FS, ratchet, PQ migration</td></tr>
+<tr><td class="k mono">SUCP-PROTOCOL-EVOLUTION.md</td><td>Версии, capabilities, downgrade protection</td></tr>
+<tr><td class="k mono">SUCP-SECURITY-VERIFICATION.md</td><td>TLA+/ProVerif, fuzzing, crash testing</td></tr>
+<tr><td class="k mono">SUCP-RECOVERY-AND-PRIVACY.md</td><td>Backup, deletion, recovery, metadata</td></tr>
+</tbody>
+</table>
+<p class="note">Это не восемь независимых проектов. Это восемь контрактов одного устройства.</p>
+
+<h3>5.8. Окончательный вывод</h3>
+<p>Из рассмотренных двадцати четырёх направлений выделены <b>восемь действительно важных архитектурных приобретений</b>:</p>
+<ol class="eight">
+<li>Forward Secrecy и эволюция криптографических сессий.</li>
+<li>Иерархия человеческой и аппаратной идентичности.</li>
+<li>Key Transparency.</li>
+<li>Формальная модель угроз.</li>
+<li>Причинная модель событий.</li>
+<li>Восстановление и проверяемое резервирование.</li>
+<li>Формальная верификация протокола.</li>
+<li>Версионирование и безопасная эволюция протокола.</li>
+</ol>
+<p>Остальные механизмы подключаются по мере развития продукта.</p>
+<div class="rec">
+  <div class="tagline">Принципиальное решение</div>
+  <p>SUCP отвечает не только за доставку сообщения, но и за сохранение проверяемой идентичности каждого события на всём пути его существования. При этом SUCP не объявляет самостоятельно, что человек понял сообщение: это устанавливается отдельным человеческим действием и подтверждается отдельным свидетельством. Именно такое разделение позволяет объединить лучшие инженерные практики с исходной концепцией устройства.</p>
+</div>
+<div class="rec">
+  <div class="tagline">Рекомендация · следующий шаг</div>
+  <p>Создать архитектурный RFC «SUCP 0.2 — Security, Identity &amp; Continuity Architecture», предварительно сверив каждый новый контракт с фактическим кодом и существующими репозиториями. Не менять криптографические примитивы вслепую и не внедрять новый протокол до анализа совместимости.</p>
+  <p><b>Главный критерий отбора</b> — механизм должен усиливать целостность всей системы, а не просто добавлять ещё одну функцию.</p>
+</div>
+
+</div><!-- /main-content -->
+
+<!-- ================= ENDING ================= -->
+<div class="ending">
+  <div class="end-inner">
+    <div class="end-kicker">Главный принцип архитектуры</div>
+    <div class="end-chain">
+      <div class="w">СОХРАНЕНО</div><div class="neq">≠</div>
+      <div class="w">ОТПРАВЛЕНО</div><div class="neq">≠</div>
+      <div class="w">ПЕРЕДАНО</div><div class="neq">≠</div>
+      <div class="w">ПРИНЯТО</div><div class="neq">≠</div>
+      <div class="w">ПОНЯТО</div><div class="neq">≠</div>
+      <div class="w">СОГЛАСИЕ</div>
+    </div>
+    <div class="end-note">Это разные события, разные доказательства и разные состояния. Один факт не заменяет другой.</div>
+    <div class="end-final">Теперь строим не просто транспорт сообщений, а полноценное устройство непрерывности человеческого действия.</div>
+    <div class="end-footer"><span>SUCP 0.2 · RFC</span><span>github.com/rtynbirf/singulyar</span></div>
+  </div>
+</div>
+
+</body>
+</html>

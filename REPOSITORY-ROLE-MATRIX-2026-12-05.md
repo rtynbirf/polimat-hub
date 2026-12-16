@@ -37,7 +37,7 @@
 | 30 | `runtime-protocol` | RUNTIME / cell model | Исполняемая модель динамики клетки и фаз | KEEP; contract для клеток |
 | 31 | `web-evolution-1991-2026` | EXPOSITION / web history | Автономная веб-экспозиция | KEEP; самостоятельный артефакт с источниками |
 | 32 | `language-through-the-ages` | EXPOSITION / legacy edition | Предыдущая редакция темы языка, сохранённая как исторический оригинал | LEGACY; не удалять, ссылки и provenance сохранить |
-| 33 | `universal-agent` | RUNTIME / historical | Исторический универсальный агент | ARCHIVED; сохранить историю, не считать активным runtime |
+| 33 | `universal-agent` | RUNTIME / historical | Исторический универсальный агент | UNARCHIVED 2026-12-15 (решение владельца): история сохранена; мозг с 0.6.0 слит в `polymath-multiagent/universal`; тело восстановлено во флоте (Actions включены, CI зелёный, канон-блок в AGENTS.md) |
 | 34 | `edinyy-svod` | GOVERNANCE / human constitution | Конституция Хозяина и процедура изменения канона | KEEP; human-owned constitutional source |
 | 35 | `release-vault` | CONTROL PLANE / release storage | Шифрованное хранение релизных ассетов | KEEP; не заменяет Git mirror |
 | 36 | `cell-rs` | RUNTIME / Rust primitive | Rust-клетка для reconcile/hash-chain | KEEP; общий контракт с runtime-protocol через тест-векторы |
@@ -101,7 +101,7 @@
 
 - GitHub inventory: 91 repositories.
 - Матрица: 91 unique repository names.
-- Active/archived: 90 active + 1 archived (`universal-agent`).
+- Active/archived: 91 active + 0 archived (`universal-agent` распакован решением владельца 2026-12-15, evidence: polimat-hub slice 11, R-021).
 - Fork: `markitdown` (fork status is independent of active/archived).
 - Known derived books: `github-doctrine`, `ekonomika`, `uace`, `lean-canon`, `domovoy`, `ekspozicii`, `ruvson`, `polymath-core`.
 - Explicit boundary reviews: `uace-pml` ↔ `uace-polymat` (two modules, exact ownership/overlap); `polymath-multiagent` ↔ `polymat-hive`; `free-man` ↔ `cell65-host` ↔ `svobodny-dom`. Documented lineage: `language-through-the-ages` → `yazyk-skvoz-epohi` v21; `polymath-atlas`/v107 → Gestalt canon; both previous generations retained.

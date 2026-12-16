@@ -1,66 +1,102 @@
-# PULSE · 2026-11-09
+# PULSE · 2026-12-15
 
 > Сгенерировано Единым Сердцем (tools/pulse_heart.py). Числа из API, не руками.
 
-- Репозиториев: **42** (публичных 27, приватных 15)
-- Открытых PR: **1**
-- РАНЫ (красные CI): **1** — universal-agent (ci 2026-11-09)
-- Тяжеловесы >512 МБ: **1** — singulyar (1054 МБ)
+- Репозиториев: **91** (публичных 91, приватных 0)
+- Открытых PR: **372**
+- РАНЫ (красные CI): **0** — нет
+- Тяжеловесы >512 МБ: **1** — singulyar (821 МБ)
 
 | Репо | Т | Ветки | PR | CI | Вес КБ | Пуш |
 |---|---|---|---|---|---|---|
-| singulyar | пуб | 3 | 0 | ✅ main-drift-watch | 1079570 | 2026-11-09 |
-| voice-atlas-llm | пуб | 1 | 0 | ✅ CI | 99237 | 2026-11-09 |
-| polimat-hub | прив | 1 | 0 | — pulse-heart | 96447 | 2026-11-09 |
-| ruvson-lyrics | прив | 1 | 0 | ✅ CI | 35718 | 2026-11-09 |
-| H-PE11-PHOENIX | прив | 1 | 0 | ✅ guardian-tripwire | 14627 | 2026-11-09 |
-| polymath-gen | пуб | 1 | 0 | ✅ ci | 8691 | 2026-11-09 |
-| red-thread-debt-audit | прив | 1 | 0 | ✅ guardian-tripwire | 8418 | 2026-11-09 |
-| polimat-task174 | прив | 1 | 0 | ✅ guardian-tripwire | 8100 | 2026-11-09 |
-| rtynbirf.github.io | пуб | 1 | 0 | ✅ Deploy корневого сайта | 6891 | 2026-11-09 |
-| revo | пуб | 1 | 0 | ✅ CI | 6758 | 2026-11-09 |
-| markitdown | пуб | 1 | 0 | ✅ pre-commit | 6651 | 2026-11-09 |
-| uace-pml | прив | 1 | 0 | ✅ validate-contracts | 4708 | 2026-11-09 |
-| commons | пуб | 1 | 0 | ✅ scorecard | 4088 | 2026-11-09 |
-| global-video-platforms-registry | пуб | 1 | 0 | ✅ validate | 3461 | 2026-11-09 |
-| language-through-the-ages | прив | 1 | 0 | ✅ ci | 3373 | 2026-11-09 |
-| polymath-os | пуб | 3 | 1 | ✅ LLM Integration | 3091 | 2026-11-09 |
-| rtynbirf | пуб | 2 | 0 | ✅ generate snake | 3049 | 2026-11-09 |
-| cell65-host | пуб | 1 | 0 | ✅ ci | 2888 | 2026-11-09 |
-| domovoy-tweaker | пуб | 2 | 0 | ✅ CI | 2741 | 2026-11-09 |
-| polymath-atlas-v107 | пуб | 1 | 0 | ✅ anchors-verify (якоря-ин | 2453 | 2026-11-09 |
-| edinyy-svod | прив | 1 | 0 | ✅ wave3-portability | 2342 | 2026-11-09 |
-| agryp | пуб | 1 | 0 | ✅ doctrine | 2342 | 2026-11-09 |
-| cell-swarm | пуб | 1 | 0 | ✅ genome-reconcile | 2306 | 2026-11-09 |
-| os-forge | пуб | 1 | 0 | ✅ FORGE-DAG | 2229 | 2026-11-09 |
-| .github | пуб | 1 | 0 | ✅ account-facade | 2156 | 2026-11-09 |
-| karaoke-dream | пуб | 1 | 0 | ✅ CI | 1998 | 2026-11-09 |
-| cell-rs | пуб | 1 | 0 | ✅ metabolism | 1974 | 2026-11-09 |
-| nous | прив | 1 | 0 | ✅ ci | 1839 | 2026-11-09 |
-| github-runbook | прив | 1 | 0 | ✅ ci | 1717 | 2026-11-09 |
-| polymath-tools-atlas | пуб | 1 | 0 | ✅ validate | 1514 | 2026-11-09 |
-| neutral-browser | пуб | 1 | 0 | ✅ П43 supply-chain — cargo | 1453 | 2026-11-09 |
-| web-evolution-1991-2026 | прив | 1 | 0 | ✅ guardian-tripwire | 1105 | 2026-11-09 |
-| ruvson-rse2 | пуб | 1 | 0 | ✅ CI | 978 | 2026-11-09 |
-| runtime-protocol | пуб | 1 | 0 | ✅ metabolism | 874 | 2026-11-09 |
-| rumu | пуб | 1 | 0 | —  | 722 | 2026-11-08 |
-| singulyar-llm | пуб | 1 | 0 | ✅ weights-integrity | 704 | 2026-11-09 |
-| release-vault | пуб | 1 | 0 | ✅ vault-integrity — сверка | 689 | 2026-11-09 |
-| rent-mechanism-q43 | прив | 1 | 0 | ✅ guardian-tripwire | 587 | 2026-11-09 |
-| universal-agent | пуб | 1 | 0 | 🔴 ci | 579 | 2026-11-09 |
-| repo-doctrine | прив | 1 | 0 | ✅ guardian-tripwire | 348 | 2026-11-09 |
-| windows-chronicle | прив | 1 | 0 | ✅ guardian-tripwire | 264 | 2026-11-09 |
-| task-graph-propagator | прив | 1 | 0 | ✅ guardian-tripwire | 73 | 2026-11-09 |
-- OSV-сенсор ×41: манифестов 9 · пакетов 6 (≈диапазонов 6 · unpinned 14 — яма Я-06) · OSV-хитов 0 · GH-алертов open 1 (critical 0) · расхождений 0 · 2026-11-09T20:53:18Z
-- Свобода флота (П-67): 6/24 = 25% free (polymath-os docs/LIBERATION_ROADMAP.md:97) · живой check_freedom.py 2026-11-10: 119 находок (Tier 1 ×4, Tier 2 ×115, Tier 3 ×0) · sovereignty_drill по крону «0 3 * * 1», success 2026-11-09 10:51
-- Пломбы (П-27): конвейер tools/seal_all.sh издан (full/incr, атомарный MANIFEST, --drill restore-верификация) · пломб-бандлов в vault/: 47 (bundles-2026-11-08 ×37 сверены 1:1, MANIFEST.sha256 37 строк) · Ф1-счётчик считает скрипт
-- Stale-сенсор ×51/51 (опись meta-manifest.yml): тишина >90д — 0 · >180д — 0 · архив 1 (rumu) · старейшие: .github:0д agryp:0д cell-rs:0д · API-ошибок 0 · 2026-11-10T16:50:09Z
-- Дом-автомат ×51 репо: notifications 1 (до 1, done 0) · свежих красных CI 0 · открытых карт 21 · вердикт: ДОЛГИ ДОМА · 2026-11-10T17:08:53Z
-- Дом-автомат ×51 репо: notifications 0 (до 0, done 0) · свежих красных CI 0 · открытых карт 6 · вердикт: ДОМ ЧИСТ · 2026-11-10T17:11:40Z
-
-<!-- RITUAL:BEGIN -->
-- РИТУАЛ (закон дома №13, canon repo-doctrine/25): автомат 2026-11-10T17:58:38Z · вердикт **РАБОТА ПРОДОЛЖАЕТСЯ**
-- Открытых issues флота: 0 легитимных (трекеры/очередь/решение-Хозяина) · убрано следом за прогон: 0
-- Нотификации: unread -1 (своих ci_activity подметено 0; наследные чужие не тронуты — У-5)
-- Красных последних прогонов: 7 в 5 клетках (каждый несёт пломбу или ждёт свою волну) — repo-doctrine:1, polimat-hub:2, polymath-os:1, yazyk-skvoz-epohi:2, edinyy-svod:1
-<!-- RITUAL:END -->
+| singulyar | пуб | 86 | 50 | ✅ Workflow security lint ( | 841435 | 2026-12-15 |
+| polimat-hub | пуб | 16 | 9 | — СМОУК-СТРАЖ | 109173 | 2026-12-15 |
+| index | пуб | 7 | 3 | ✅ witness of the swarm | 73339 | 2026-12-15 |
+| voice-atlas-llm | пуб | 7 | 6 | skipped Доктор гейтов — самозажи | 71182 | 2026-12-15 |
+| polymath-core | пуб | 6 | 4 | ✅ protocol-verify | 55371 | 2026-12-15 |
+| rtynbirf | пуб | 5 | 2 | ✅ СЕРДЦЕ ТАКТА · СТРАЖ СПЯ | 40032 | 2026-12-15 |
+| ruvson | пуб | 5 | 3 | ✅ pages build and deployme | 21206 | 2026-12-15 |
+| domovoy | пуб | 5 | 3 | ✅ pages build and deployme | 19308 | 2026-12-15 |
+| H-PE11-PHOENIX | пуб | 3 | 1 | ✅ protocol-verify | 17972 | 2026-12-15 |
+| polimat-task174 | пуб | 3 | 2 | ✅ Push on main | 15818 | 2026-12-15 |
+| ekspozicii | пуб | 2 | 1 | ✅ pages build and deployme | 15815 | 2026-12-15 |
+| polymath-gen | пуб | 4 | 3 | ✅ Push on main | 14534 | 2026-12-15 |
+| red-thread-debt-audit | пуб | 3 | 2 | ✅ Push on main | 13760 | 2026-12-15 |
+| ekonomika | пуб | 8 | 6 | ✅ pages build and deployme | 13557 | 2026-12-15 |
+| revo | пуб | 8 | 6 | skipped Доктор гейтов — самозажи | 12927 | 2026-12-15 |
+| markitdown | пуб | 2 | 0 | — Graph Update: pip in /pa | 12024 | 2026-12-15 |
+| lean-canon | пуб | 7 | 5 | ✅ pages build and deployme | 12020 | 2026-12-15 |
+| rtynbirf.github.io | пуб | 6 | 5 | skipped Доктор гейтов — самозажи | 11868 | 2026-12-15 |
+| polymath-os | пуб | 13 | 10 | skipped Доктор гейтов — самозажи | 9455 | 2026-12-15 |
+| polymath-atlas | пуб | 5 | 3 | ✅ Push on main | 9255 | 2026-12-15 |
+| uace-pml | пуб | 5 | 3 | ✅ Push on main | 8984 | 2026-12-15 |
+| uace | пуб | 3 | 2 | ✅ pages build and deployme | 8191 | 2026-12-15 |
+| ruvson-rse2 | пуб | 7 | 5 | ✅ Push on main | 7540 | 2026-12-15 |
+| neutral-browser | пуб | 7 | 5 | skipped Доктор гейтов — самозажи | 7466 | 2026-12-15 |
+| ruvson-lyrics | пуб | 6 | 4 | skipped Доктор гейтов — самозажи | 7420 | 2026-12-15 |
+| commons | пуб | 4 | 3 | ✅ Push on main | 7352 | 2026-12-15 |
+| polymath-tools-atlas | пуб | 6 | 4 | ✅ Push on main | 7232 | 2026-12-15 |
+| release-vault | пуб | 7 | 6 | skipped Доктор гейтов — самозажи | 7108 | 2026-12-15 |
+| language-through-the-ages | пуб | 4 | 2 | ✅ witness of the swarm | 7077 | 2026-12-15 |
+| .github | пуб | 13 | 5 | ✅ protocol-verify | 6951 | 2026-12-15 |
+| domovoy-tweaker | пуб | 8 | 6 | skipped Доктор гейтов — самозажи | 6948 | 2026-12-15 |
+| cell-swarm | пуб | 12 | 8 | skipped Доктор гейтов — самозажи | 6727 | 2026-12-15 |
+| os-forge | пуб | 6 | 5 | ✅ Push on main | 6724 | 2026-12-15 |
+| cell65-host | пуб | 6 | 2 | skipped Доктор гейтов — самозажи | 6707 | 2026-12-15 |
+| repo-doctrine | пуб | 5 | 4 | ✅ witness of the swarm | 6664 | 2026-12-15 |
+| karaoke-dream | пуб | 4 | 2 | skipped Доктор гейтов — самозажи | 6270 | 2026-12-15 |
+| runtime-protocol | пуб | 5 | 1 | skipped Доктор гейтов — самозажи | 6080 | 2026-12-15 |
+| global-video-platforms-registry | пуб | 8 | 6 | ✅ Push on main | 6008 | 2026-12-15 |
+| polymath-atlas-v107 | пуб | 6 | 5 | ✅ Push on main | 5883 | 2026-12-15 |
+| web-evolution-1991-2026 | пуб | 4 | 2 | ✅ witness of the swarm | 5745 | 2026-12-15 |
+| nous | пуб | 3 | 2 | ✅ witness of the swarm | 5640 | 2026-12-15 |
+| cell-rs | пуб | 6 | 4 | skipped Доктор гейтов — самозажи | 5640 | 2026-12-15 |
+| universal-agent | пуб | 1 | 0 | skipped Доктор гейтов — самозажи | 5537 | 2026-12-15 |
+| rent-mechanism-q43 | пуб | 4 | 3 | ✅ Push on main | 5469 | 2026-12-15 |
+| github-doctrine | пуб | 2 | 1 | ✅ pages build and deployme | 5394 | 2026-12-15 |
+| github-runbook | пуб | 2 | 0 | ✅ Push on main | 5187 | 2026-12-15 |
+| singulyar-llm | пуб | 7 | 4 | ✅ Push on main | 4990 | 2026-12-15 |
+| polymath-multiagent | пуб | 29 | 9 | ✅ Push on main | 4850 | 2026-12-15 |
+| task-graph-propagator | пуб | 7 | 5 | ✅ Push on main | 4744 | 2026-12-15 |
+| domovenok | пуб | 4 | 2 | ✅ Push on main | 4650 | 2026-12-15 |
+| inv-automat | пуб | 5 | 3 | ✅ pages build and deployme | 4533 | 2026-12-15 |
+| agryp | пуб | 6 | 4 | skipped Доктор гейтов — самозажи | 4414 | 2026-12-15 |
+| windows-chronicle | пуб | 5 | 3 | ✅ Push on main | 4382 | 2026-12-15 |
+| invariant-manifest | пуб | 4 | 3 | ✅ летопись-страж | 4312 | 2026-12-15 |
+| POLYMATH-ATLAS-GESTALT-CANON | пуб | 4 | 2 | ✅ pages build and deployme | 3951 | 2026-12-15 |
+| edinyy-svod | пуб | 4 | 0 | ✅ witness of the swarm | 3653 | 2026-12-15 |
+| karta | пуб | 8 | 6 | ✅ witness of the swarm | 3647 | 2026-12-15 |
+| hologram | пуб | 6 | 4 | ✅ protocol-verify | 3580 | 2026-12-15 |
+| global-practice-atlas | пуб | 3 | 2 | ✅ witness of the swarm | 3397 | 2026-12-15 |
+| polymath-stckg-core | пуб | 6 | 4 | ✅ Push on main | 3303 | 2026-12-15 |
+| khozyain | пуб | 5 | 4 | ✅ летопись-страж | 3296 | 2026-12-15 |
+| lfs-core | пуб | 8 | 6 | ✅ witness of the swarm | 3287 | 2026-12-15 |
+| combain-v2 | пуб | 8 | 6 | skipped Доктор гейтов — самозажи | 3119 | 2026-12-15 |
+| rumu | пуб | 5 | 3 | ✅ witness of the swarm | 3104 | 2026-12-15 |
+| door-zero | пуб | 9 | 7 | ✅ witness of the swarm | 2911 | 2026-12-15 |
+| assembly-protocol | пуб | 3 | 2 | ✅ witness of the swarm | 2891 | 2026-12-15 |
+| lex-naturae | пуб | 3 | 2 | ✅ летопись-страж | 2874 | 2026-12-15 |
+| yazyk-skvoz-epohi | пуб | 5 | 3 | ✅ pages build and deployme | 2854 | 2026-12-15 |
+| kb | пуб | 4 | 3 | ✅ Scorecard supply-chain s | 2839 | 2026-12-15 |
+| domovoy-ritual | пуб | 4 | 3 | ✅ witness of the swarm | 2809 | 2026-12-15 |
+| dogovor | пуб | 3 | 2 | ✅ witness of the swarm | 2655 | 2026-12-15 |
+| polymat-hive | пуб | 3 | 1 | skipped Доктор гейтов — самозажи | 2627 | 2026-12-15 |
+| free-man | пуб | 7 | 4 | ✅ witness of the swarm | 2621 | 2026-12-15 |
+| singulyar-a0-audit | пуб | 9 | 7 | ✅ летопись-страж | 2610 | 2026-12-15 |
+| fond-host | пуб | 8 | 6 | ✅ Scorecard supply-chain s | 2563 | 2026-12-15 |
+| linguistic-code | пуб | 4 | 3 | ✅ witness of the swarm | 2554 | 2026-12-15 |
+| noosetka | пуб | 10 | 3 | ✅ pages build and deployme | 2499 | 2026-12-15 |
+| factum | пуб | 9 | 6 | ✅ pentad | 2381 | 2026-12-15 |
+| uace-polymat | пуб | 8 | 5 | ✅ Push on main | 2283 | 2026-12-15 |
+| relomat | пуб | 3 | 2 | ✅ witness of the swarm | 2271 | 2026-12-15 |
+| repo-seed | пуб | 6 | 5 | ✅ летопись-страж | 2223 | 2026-12-15 |
+| code | пуб | 2 | 1 | ✅ protocol-verify | 2107 | 2026-12-15 |
+| meta | пуб | 6 | 3 | ✅ meta-map | 2083 | 2026-12-15 |
+| nemoy-svidetel | пуб | 11 | 7 | ✅ РЕВО АВТОПИЛОТ | 1761 | 2026-12-15 |
+| phoenix-engine | пуб | 3 | 2 | ✅ СМОУК-СТРАЖ | 1757 | 2026-12-15 |
+| lex-domus | пуб | 2 | 0 | ✅ СМОУК-СТРАЖ | 1692 | 2026-12-15 |
+| meta-layer-kit | пуб | 4 | 2 | ✅ СМОУК-СТРАЖ | 1670 | 2026-12-15 |
+| disciplina-myshleniya | пуб | 7 | 5 | ✅ дисциплина | 1440 | 2026-12-15 |
+| genesis-v05 | пуб | 6 | 3 | ✅ genesis-v05-watch | 1217 | 2026-12-15 |
+| mirror-vault | пуб | 1 | 0 | ✅ Account Inventory | 608 | 2026-12-15 |
+| svobodny-dom | пуб | 2 | 1 | ✅ dom-guard | 477 | 2026-12-15 |
