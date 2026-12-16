@@ -1,0 +1,77 @@
+{
+  "task": "LAW-03",
+  "title": "Publish coverage and drift gate",
+  "executed_at": "2026-12-13",
+  "executor": "агент Z.ai (канал владельца: owner-PAT, llm-auditor-канал)",
+  "issue": "https://github.com/rtynbirf/polimat-hub/issues/118",
+  "what_was_built": [
+    "rtynbirf/.github tools/law_coverage.py — перепись всех тел по listings-API (owner/public), два уровня покрытия: reference (иглы PRODUCT-COMPLETION-LAW / REPOSITORY_LAW / «закон завершённого результата») и block (канонический PRODUCT-COMPLETION-LAW:BEGIN/END); drift-детектор (LOST_REFERENCE, UNCOVERED_NEW, LOST_BLOCK, REPO_GONE, UNARCHIVED_UNCOVERED, CROSS_CHECK_MISMATCH = честный красный exit 1); сирена [ЗАКОН-СТРАЖ] с дедупликацией (порт chain_watch); перекрёстная сверка независимым каналом public+raw.githubusercontent.com в каждом прогоне; UNKNOWN ≠ FALSE (INACCESSIBLE/UNKNOWN_NET/UNKNOWN_PRIVATE пишутся, красного не поднимают; verdict BLIND при полном слепом тике)",
+    "law/coverage-latest.json — опубликованные coverage-числа + per-repo снапшот с provenance (branch + blob SHA каждого AGENTS.md, listing-режим, время)",
+    "law/COVERAGE.md — человеческий отчёт: числа, журнал дрейфа, красная зона, независимый канал, остаточные границы",
+    ".github/workflows/law-drift-gate.yml — cron 04:23 UTC ежедневно + workflow_dispatch + push на поверхность закона (AGENTS.md, REPOSITORY_LAW.md, tools/law_coverage.py, law/**); пломба снапшота детерминированная (коммит → rebase → свой тик при конфликте → tripwire маркеров до push → ретрай гонки до 3 попыток); zizmor-hardened (checkout SHA-pinned v7.0.1, persist-credentials: false, permissions только нужные)",
+    "tests/test_law_coverage.py — 43 чистых теста (BOM, analyze_text, classify, все события diff_states, отсутствие ложного красного от UNKNOWN, verdict DRIFT/CLEAN/BLIND, сходимость totals, MD-числа); зарегистрированы в СМОУК-СТРАЖЕ"
+  ],
+  "coverage_numbers": {
+    "reference": "90/90 живых",
+    "block": "82/90 живых",
+    "total": 91,
+    "live": 90,
+    "archived_exceptions": ["rtynbirf/universal-agent (EXCEPTION_ARCHIVED, по конструкции)"],
+    "block_gap_repos": [
+      "rtynbirf/POLYMATH-ATLAS-GESTALT-CANON",
+      "rtynbirf/cell-rs",
+      "rtynbirf/edinyy-svod",
+      "rtynbirf/github-runbook",
+      "rtynbirf/karaoke-dream",
+      "rtynbirf/markitdown",
+      "rtynbirf/polymat-hive",
+      "rtynbirf/polymath-tools-atlas"
+    ],
+    "block_gap_cause": "след идемпотентной раскатки LAW-02 (уже ссылающиеся пропускались) — опубликовано числом, красным не является, довыравнивание отдельной задачей"
+  },
+  "independent_verification": {
+    "channels": [
+      "owner-affiliation listing + contents API (сессия исполнителя)",
+      "public listing + contents API (CI-прогон раннера)",
+      "public listing + raw.githubusercontent.com (перекрёстная сверка в каждом прогоне — другой сервер и код-путь)"
+    ],
+    "result": "три канала согласны байт в байт: 91/90/1, ref 90/90, block 82/90, xcheck MATCH",
+    "raw_census_crosscheck": "scripts/raw_census_118.py (независимый код-путь вне инструмента) дал идентичные числа 90/90 · 82/90"
+  },
+  "prs": [
+    {"repo": "rtynbirf/.github", "number": 36, "merge": "ecf672971e082271dfb72e56346493d089df6dbd", "method": "squash", "content": "инструмент + снапшот + workflow + 43 теста"},
+    {"repo": "rtynbirf/.github", "number": 37, "merge": "6bc1946f158d", "method": "squash", "content": "ремонт пломбы: конфликт-маркеры вычищены с main, порядок детерминирован, tripwire"},
+    {"repo": "rtynbirf/.github", "number": 38, "merge": null, "method": "closed", "content": "закрыт как подменённый (ветка от устаревшей базы)"},
+    {"repo": "rtynbirf/.github", "number": 39, "merge": "cc9be3157ee6", "method": "squash", "content": "ретрай гонки пломб (push non-FF больше не красный шум)"}
+  ],
+  "tests_and_ci": {
+    "unittest": "43/43 OK локально (Python 3.12)",
+    "СМОУК-СТРАЖ": "success на всех PR и push-прогонах (43 теста в комплекте)",
+    "другие проверки PR": "zizmor, protocol/verify, strazh, pentad, avtomat, dom-avtomat, CodeQL, Analyze (Python) — success",
+    "workflow_runs": [
+      {"id": 49160752468, "result": "failure", "lesson": "пломба на PR-ветке: rebase конфликтен, push exit 128 → пломба только на main"},
+      {"id": 49161344373, "result": "success", "lesson": "первый плановый прогон: перепись CLEAN, xcheck MATCH"},
+      {"id": 49162297875, "result": "failure", "lesson": "гонка пломб: победитель d736fa3, проигравший push non-FF → ретрай"},
+      {"id": 49162347017, "result": "success", "lesson": "dispatch-прогон запломбировал чистый снапшот d736fa3"}
+    ]
+  },
+  "defects_found_and_fixed_during_execution": [
+    "пломба срабатывала на push PR-ветки → rebase конфликтен, detached HEAD, push exit 128 — исправлено: пломба только на main (guard github.ref + branches фильтр)",
+    "гонка двух прогонов через 30с: autostash-pop внёс конфликт-маркеры в файлы, маска «пломба уже стоит» закоммитила их на main (тик 60b88b8) — исправлено: ремонт #37 (чистый снапшот + детерминированная пломба + tripwire ДО push)",
+    "потеря гонки пломб: победитель запломбировал, проигравший получил push non-FF красным шумом — исправлено: ретрай до 3 попыток #39"
+  ],
+  "residual_risks": [
+    "сверка маркерами-подстроками, не семантический разбор текста AGENTS.md",
+    "block-level gap 8/90 живых тел с собственной секцией закона без канонического блока (публикуется, не красный)",
+    "независимый канал не видит приватные тела (сегодня 0; появятся — UNKNOWN_PRIVATE)",
+    "полностью слепой тик даёт verdict BLIND + exit 0 (UNKNOWN не поднимает красный сам) — зафиксировано в law/COVERAGE.md",
+    "динамический red-team — SYS-01 (вне объёма LAW-03)"
+  ],
+  "main_state_after_execution": {
+    "snapshot_generated_at": "2026-12-13T20:52:55Z",
+    "verdict": "CLEAN",
+    "markers_in_files": 0,
+    "sirena": "none (дрейфа нет — тикет не открывался)",
+    "next_scheduled_run": "ежедневно 04:23 UTC + при любом изменении поверхности закона"
+  }
+}

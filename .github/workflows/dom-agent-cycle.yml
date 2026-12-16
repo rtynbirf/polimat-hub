@@ -1,0 +1,32 @@
+# ДОМ-цикл агента: алгоритм сессии как автомат (закон дома №23).
+# Такт 3 раза в сутки. Без внешних actions — дом клонирует себя сам
+# (ДОМ/цикл_агента.py самодостаточен: clone → selftest → прогон → тик).
+# Гоняется параллельно с локальной сменой дома: concurrency + rebase-ретрай.
+name: dom-agent-cycle
+on:
+  schedule:
+    - cron: "37 5,13,19 * * *"   # UTC: 05:37 / 13:37 / 19:37
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+concurrency:
+  group: dom-agent-cycle
+  cancel-in-progress: false
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Цикл агента дома (самоклонирование, без внешних actions)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ДОМ_ИСПОЛНИТЕЛЬ: dom-agent-cycle-actions
+        run: |
+          git clone --quiet "https://x-access-token:${GH_TOKEN}@github.com/rtynbirf/polimat-hub.git" дом
+          cd дом
+          git config user.name "дом-цикл"
+          git config user.email "dom-cycle@users.noreply.github.com"
+          python3 ДОМ/цикл_агента.py --selftest
+          python3 ДОМ/цикл_агента.py --прогон --максимум 2
