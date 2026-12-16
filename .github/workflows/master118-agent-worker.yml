@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout trusted base
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ inputs.target_branch }}
           persist-credentials: false
@@ -160,7 +160,7 @@ jobs:
             "$PR_NUMBER" "$PR_URL" "$BRANCH" "$TARGET_BRANCH" > .agent-evidence/pr.json
       - name: Upload reproducible evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: master118-${{ inputs.task_id }}-evidence-${{ github.run_id }}
           path: .agent-evidence/
