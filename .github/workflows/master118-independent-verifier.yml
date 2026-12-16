@@ -218,7 +218,7 @@ jobs:
 
       - name: Upload verifier receipt
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: master118-verifier-receipt-${{ github.event.workflow_run.id }}
           path: verifier-evidence/
