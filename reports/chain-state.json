@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "guard": "СВЯЗЬ-СТРАЖ",
-  "generated_at": "2026-12-18T16:29:03Z",
+  "generated_at": "2026-12-18T20:47:32Z",
   "watch_repo": "rtynbirf/polimat-hub",
-  "watch_head": "2b01c3fadf7e3ed00fe4eee5aad7ce563771dd98",
+  "watch_head": "411e6bd6c9d2ef7aaf086ef4402048010c1dc106",
   "chain_ok": true,
   "overall": "UNKNOWN",
   "chains": [
@@ -19,7 +19,7 @@
           "git_blob_sha": "327de8dce5577b5b2c30ae59be887f3b1a990aa7",
           "ts_mode": "file_commit_date",
           "ts": "2026-12-12T10:18:10Z",
-          "age_hours": 150.18,
+          "age_hours": 154.49,
           "state": "INTACT",
           "reason": "artifact fresh and consistent"
         },
@@ -68,7 +68,7 @@
           "git_blob_sha": "685cb8e2c21e1d82b4ae47f093f6fd1a3e12fc23",
           "ts_mode": "internal_field:generated_at",
           "ts": "2026-12-15T09:39:20Z",
-          "age_hours": 78.83,
+          "age_hours": 83.14,
           "live_public_repos": 91,
           "artifact_count": 91,
           "reason": "count consistent with live API (91)",
@@ -105,10 +105,10 @@
           "repo": "rtynbirf/rtynbirf.github.io",
           "branch": "main",
           "environment": "github-pages",
-          "deployed_sha": "fcae9fc5b5c16037be08e38316d2cd2429cf52b8",
-          "deployed_at": "2026-12-18T15:08:56Z",
+          "deployed_sha": "766012b39508602f069c3f424f5a6374d5d38105",
+          "deployed_at": "2026-12-18T19:52:31Z",
           "deploy_status": "success",
-          "head_sha": "f65f96c459a653dbc034ba9eed280df55d263e87",
+          "head_sha": "e8036e79c49bd7442bc1fb03a2f97bc106187360",
           "probes": [
             {
               "path": "numbers.json",
@@ -129,9 +129,9 @@
               "state": "MATCH"
             }
           ],
-          "head_ahead_by": 2,
+          "head_ahead_by": 1,
           "state": "DEGRADED",
-          "reason": "deployed SHA fcae9fc5b5 behind HEAD f65f96c459 (by 2 commits), but served content matches HEAD — deploy lag on non-served/low-value commits"
+          "reason": "deployed SHA 766012b395 behind HEAD e8036e79c4 (by 1 commits), but served content matches HEAD — deploy lag on non-served/low-value commits"
         }
       ],
       "verdict": "DEGRADED"
@@ -148,7 +148,7 @@
           "git_blob_sha": "6a205a0c421aa9a29915adb55213fee2f6754c2d",
           "ts_mode": "internal_field:generated_at",
           "ts": "2026-12-18T11:39:59Z",
-          "age_hours": 4.82,
+          "age_hours": 9.13,
           "live_public_repos": 91,
           "artifact_count": null,
           "state": "UNKNOWN",
