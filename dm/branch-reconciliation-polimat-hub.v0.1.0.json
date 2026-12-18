@@ -92,5 +92,242 @@
     "pr_verification": "read-only; must fail if chain.ok is false",
     "stateful_tick": "main only; requires successful verify job",
     "current_expected_result": "verify fails closed on pre-existing TAMPERED chain; tick skipped"
+  },
+  "root_cause": {
+    "status": "CONFIRMED",
+    "merge_commit": "5298bd1cd9350437cfdac049a099a31bdc53af0a",
+    "merge_message": "Merge remote-tracking branch 'origin/main' into fix/semantic-core-primary-purpose-2026-12-06",
+    "conflict_paths": [
+      "dm/ledger.jsonl",
+      "dm/state.json"
+    ],
+    "parents": [
+      {
+        "sha": "cb3d864fbb31413d1d24b8a43685bc1c728d107d",
+        "role": "local feature branch",
+        "ledger_blob_sha": "8e7321d55824cc4a44b1a15e624279a29f36ca5f",
+        "physical_records": 33,
+        "terminal_sequence": 33,
+        "terminal_hash": "79e7566cddc908eaa1078b6164dcba8a6c935dd9ab7f0797fc832ccea4a8c466",
+        "tail": [
+          {
+            "data": {
+              "archived": false,
+              "default_branch": "main",
+              "pushed_at": "2026-12-05T22:06:40Z",
+              "size": 108539
+            },
+            "h": "1d462473d634a9d31eded1509ef598a1df88d3accdec6d8dbcfcc5b3dfe3c6d0",
+            "n": 32,
+            "note": "мир изменился — автомат сработал",
+            "prev": "245062c75091c6b60c7dbcfa9aee7d3dcdd9df52e486a25cfb76b0e673e44d73",
+            "src": "https://api.github.com/repos/rtynbirf/polimat-hub",
+            "t": "2026-12-05T22:06:48Z",
+            "type": "наблюдение"
+          },
+          {
+            "data": {
+              "archived": false,
+              "default_branch": "main",
+              "pushed_at": "2026-12-05T22:06:56Z",
+              "size": 108539
+            },
+            "h": "79e7566cddc908eaa1078b6164dcba8a6c935dd9ab7f0797fc832ccea4a8c466",
+            "n": 33,
+            "note": "мир изменился — автомат сработал",
+            "prev": "1d462473d634a9d31eded1509ef598a1df88d3accdec6d8dbcfcc5b3dfe3c6d0",
+            "src": "https://api.github.com/repos/rtynbirf/polimat-hub",
+            "t": "2026-12-05T22:07:08Z",
+            "type": "наблюдение"
+          }
+        ]
+      },
+      {
+        "sha": "fc3e2e70568feaf09c9c35654bd91147206b5367",
+        "role": "origin/main remote-tracking branch",
+        "ledger_blob_sha": "95a55769b4c71586c7ff7d318863531b14e0ba5a",
+        "physical_records": 39,
+        "terminal_sequence": 39,
+        "terminal_hash": "d469cf70344803bea506b1aa798ddd036caee4037e8ac2f9bef73744247ed7de",
+        "tail": [
+          {
+            "data": {
+              "archived": false,
+              "default_branch": "main",
+              "pushed_at": "2026-12-06T20:01:41Z",
+              "size": 108512
+            },
+            "h": "d2a335c34424006b95ca2d80ab2b3f8f667c4a40b491307e3142668fb61cbe76",
+            "n": 32,
+            "note": "мир изменился — автомат сработал",
+            "prev": "245062c75091c6b60c7dbcfa9aee7d3dcdd9df52e486a25cfb76b0e673e44d73",
+            "src": "https://api.github.com/repos/rtynbirf/polimat-hub",
+            "t": "2026-12-06T20:01:44Z",
+            "type": "наблюдение"
+          },
+          {
+            "data": {
+              "archived": false,
+              "default_branch": "main",
+              "pushed_at": "2026-12-06T20:02:08Z",
+              "size": 108512
+            },
+            "h": "31048bab3a46eef3b85e5c2efc6f898ce576a109d244072e612c6a1203dd1055",
+            "n": 33,
+            "note": "мир изменился — автомат сработал",
+            "prev": "d2a335c34424006b95ca2d80ab2b3f8f667c4a40b491307e3142668fb61cbe76",
+            "src": "https://api.github.com/repos/rtynbirf/polimat-hub",
+            "t": "2026-12-06T20:02:09Z",
+            "type": "наблюдение"
+          },
+          {
+            "data": {
+              "archived": false,
+              "default_branch": "main",
+              "pushed_at": "2026-12-06T20:11:55Z",
+              "size": 108512
+            },
+            "h": "b6a3fdc11378c81111b68dfe87dc8e3445265180080047054843eeb55bbf820a",
+            "n": 34,
+            "note": "мир изменился — автомат сработал",
+            "prev": "31048bab3a46eef3b85e5c2efc6f898ce576a109d244072e612c6a1203dd1055",
+            "src": "https://api.github.com/repos/rtynbirf/polimat-hub",
+            "t": "2026-12-06T20:12:05Z",
+            "type": "наблюдение"
+          },
+          {
+            "data": {
+              "archived": false,
+              "default_branch": "main",
+              "pushed_at": "2026-12-06T20:12:08Z",
+              "size": 108512
+            },
+            "h": "75db8eae6c68c1c52e7d317cd6705ca69fe2ada238ea1a7807149bcd6fe0b71d",
+            "n": 35,
+            "note": "мир изменился — автомат сработал",
+            "prev": "b6a3fdc11378c81111b68dfe87dc8e3445265180080047054843eeb55bbf820a",
+            "src": "https://api.github.com/repos/rtynbirf/polimat-hub",
+            "t": "2026-12-06T20:12:17Z",
+            "type": "наблюдение"
+          },
+          {
+            "data": {
+              "archived": false,
+              "default_branch": "main",
+              "pushed_at": "2026-12-06T20:13:11Z",
+              "size": 108512
+            },
+            "h": "f899e04b1f16a9df87fb323b4742106e5462b188508be66c1c1f7158717bc5d4",
+            "n": 36,
+            "note": "мир изменился — автомат сработал",
+            "prev": "75db8eae6c68c1c52e7d317cd6705ca69fe2ada238ea1a7807149bcd6fe0b71d",
+            "src": "https://api.github.com/repos/rtynbirf/polimat-hub",
+            "t": "2026-12-06T20:13:18Z",
+            "type": "наблюдение"
+          },
+          {
+            "data": {
+              "archived": false,
+              "default_branch": "main",
+              "pushed_at": "2026-12-06T20:14:48Z",
+              "size": 108512
+            },
+            "h": "7368342d98d53be7a2430d97887a4361c14d1cc338ade007c571a6faf7fa9ef2",
+            "n": 37,
+            "note": "мир изменился — автомат сработал",
+            "prev": "f899e04b1f16a9df87fb323b4742106e5462b188508be66c1c1f7158717bc5d4",
+            "src": "https://api.github.com/repos/rtynbirf/polimat-hub",
+            "t": "2026-12-06T20:14:56Z",
+            "type": "наблюдение"
+          },
+          {
+            "data": {
+              "archived": false,
+              "default_branch": "main",
+              "pushed_at": "2026-12-06T20:15:02Z",
+              "size": 108512
+            },
+            "h": "45b455bc6e425dd74ce8b5bd9176e6e689d1d5abbce858231ac002da8c72b3c7",
+            "n": 38,
+            "note": "мир изменился — автомат сработал",
+            "prev": "7368342d98d53be7a2430d97887a4361c14d1cc338ade007c571a6faf7fa9ef2",
+            "src": "https://api.github.com/repos/rtynbirf/polimat-hub",
+            "t": "2026-12-06T20:15:11Z",
+            "type": "наблюдение"
+          },
+          {
+            "data": {
+              "archived": false,
+              "default_branch": "main",
+              "pushed_at": "2026-12-06T20:54:51Z",
+              "size": 108512
+            },
+            "h": "d469cf70344803bea506b1aa798ddd036caee4037e8ac2f9bef73744247ed7de",
+            "n": 39,
+            "note": "мир изменился — автомат сработал",
+            "prev": "45b455bc6e425dd74ce8b5bd9176e6e689d1d5abbce858231ac002da8c72b3c7",
+            "src": "https://api.github.com/repos/rtynbirf/polimat-hub",
+            "t": "2026-12-06T20:54:57Z",
+            "type": "наблюдение"
+          }
+        ]
+      }
+    ],
+    "common_prefix_records": 31,
+    "divergence_sequence": 32,
+    "merge_result": {
+      "ledger_blob_sha": "1671d4100fc70e5afc49254a9eeb585c1d3ef242",
+      "physical_records": 41,
+      "prefix_matching_origin_main": 39,
+      "appended_feature_tail": [
+        {
+          "data": {
+            "archived": false,
+            "default_branch": "main",
+            "pushed_at": "2026-12-05T22:06:40Z",
+            "size": 108539
+          },
+          "h": "1d462473d634a9d31eded1509ef598a1df88d3accdec6d8dbcfcc5b3dfe3c6d0",
+          "n": 32,
+          "note": "мир изменился — автомат сработал",
+          "prev": "245062c75091c6b60c7dbcfa9aee7d3dcdd9df52e486a25cfb76b0e673e44d73",
+          "src": "https://api.github.com/repos/rtynbirf/polimat-hub",
+          "t": "2026-12-05T22:06:48Z",
+          "type": "наблюдение"
+        },
+        {
+          "data": {
+            "archived": false,
+            "default_branch": "main",
+            "pushed_at": "2026-12-05T22:06:56Z",
+            "size": 108539
+          },
+          "h": "79e7566cddc908eaa1078b6164dcba8a6c935dd9ab7f0797fc832ccea4a8c466",
+          "n": 33,
+          "note": "мир изменился — автомат сработал",
+          "prev": "1d462473d634a9d31eded1509ef598a1df88d3accdec6d8dbcfcc5b3dfe3c6d0",
+          "src": "https://api.github.com/repos/rtynbirf/polimat-hub",
+          "t": "2026-12-05T22:07:08Z",
+          "type": "наблюдение"
+        }
+      ]
+    },
+    "current_main": {
+      "physical_records": 166,
+      "prefix_matching_merge_result": 41,
+      "first_invalid_physical_entry": 40,
+      "first_invalid_sequence": 32
+    },
+    "explanation": "The merge conflict was resolved by retaining the 39-record origin/main ledger and appending the 2-record divergent feature-branch tail (n=32,n=33). The branches shared only 31 records; the two tails were concurrent observations, not one linear sequence. This created duplicate sequence numbers at physical entries 40 and 41 and broke the hash chain.",
+    "repair_plan": {
+      "status": "PROPOSED_NOT_EXECUTED",
+      "requirements": [
+        "preserve current main ledger and state as immutable evidence",
+        "reconstruct both valid parent chains from their exact commits",
+        "represent both divergent tails as separate branches or an explicit reconciliation event",
+        "do not silently choose, concatenate, or rewrite either tail",
+        "require human review before adopting a new canonical ledger"
+      ]
+    }
   }
 }

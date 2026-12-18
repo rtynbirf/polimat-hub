@@ -83,3 +83,18 @@ The Pentad workflow now:
 4. skips tick on PR branches and on any TAMPERED ledger.
 
 Expected current behavior: the read-only verifier reports TAMPERED and fails closed; the tick job is skipped. Do not repair or rewrite the main ledger until the first bad entries' provenance is reconstructed and the repair is explicitly reviewed.
+
+
+## Root cause reconstruction — Pentad R-018
+
+Exact commit history establishes the failure mechanism:
+- Local feature parent `cb3d864`: 33 ledger records.
+- `origin/main` parent `fc3e2e7`: 39 ledger records.
+- Common prefix: 31 records; both branches independently emitted sequence 32 onward.
+- Merge commit [`5298bd1`](https://github.com/rtynbirf/polimat-hub/commit/5298bd1cd9350437cfdac049a099a31bdc53af0a) explicitly lists conflicts in `dm/ledger.jsonl` and `dm/state.json`. The merge result matches the 39-record origin/main chain, then appends the 2-record feature tail (n=32,n=33), producing 41 physical entries. Current main preserves this exact 41-entry prefix; chain verification first fails at physical entry 40.
+
+This is a concurrency/reconciliation design failure: a linear append-only hash chain was merged by concatenating divergent tails. It is not evidence of malicious activity. The correct future mechanism must preserve both branch tails as parallel histories or explicit reconciliation evidence, never silently linearize them.
+
+The repair plan is **proposed, not executed**. Preserve current main ledger/state, reconstruct both parent chains, create a branch-aware reconciliation artifact, and obtain human review before selecting a canonical continuation. The new PR #152 workflow verifies read-only and gates all stateful writes on a valid chain. It correctly fails with `n=40, head=d469cf70344803be, flags=[TAMPERED]`; tick is skipped.
+
+**Time-sensitive:** the old main workflow still has its Wednesday 21:49 UTC schedule. Next scheduled tick is 2026-12-23 21:49 UTC. PR #152 is draft and has not changed main; review is needed before that tick if the fail-closed protection is to become active.

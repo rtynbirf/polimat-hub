@@ -112,3 +112,11 @@
 - Rechecked base `main`: `dm/ledger.jsonl` has 166 physical entries; `verify_chain` stops at entry 40. The entry at physical index 40 stores `n=32`; the next stores `n=33`; physical index 42 resumes at `n=42`. `dm/state.json` reports `chain.ok=false`, `n=40`, `flags=[TAMPERED]`, `state=ОСТАНОВ`. This is pre-existing on main and already tracked by R-018.
 - PR #151 added one branch-only observation n=167 after the 166-entry main prefix. The new clean handoff PR #152 preserves #151 as a second parent and records its tail in a reconciliation manifest, but keeps main's dm ledger/state as the canonical tree. No event is silently rewritten or adopted.
 - Pentad workflow is changed to read-only verify and to permit a stateful tick only on main **after** a successful chain verification. With current TAMPERED base, verify must fail and tick must skip. This is intentional fail-closed behavior, not a CI defect.
+
+
+### Root cause confirmed — Pentad R-018 / merge 5298bd1
+- Historical parent ledgers were reconstructed from exact commits: local feature branch `cb3d864` had 33 records; `origin/main` `fc3e2e7` had 39; their common prefix was 31 records, so both diverged at sequence 32.
+- Merge commit [`5298bd1`](https://github.com/rtynbirf/polimat-hub/commit/5298bd1cd9350437cfdac049a099a31bdc53af0a) explicitly reports conflicts in `dm/ledger.jsonl` and `dm/state.json`. Its resulting 41-record ledger matches the 39-record origin/main chain for 39 entries, then appends the 2-record feature tail (n=32, n=33). Current main preserves this 41-entry prefix.
+- This is a branch-history merge error, not evidence of malicious modification. A linear hash chain was treated as if divergent branch tails could be concatenated. The first invalid physical entry is 40.
+- Repair is not executed. The old ledger/state remain immutable evidence. Proposed repair must model both tails as parallel branches and require human review. The new Pentad workflow fails closed on invalid chain and skips tick.
+- **Operational deadline:** main's existing scheduled Pentad tick is `49 21 * * 3` (next scheduled tick: 2026-12-23 21:49 UTC). The fail-closed workflow is only in draft PR #152 and is not active on main until reviewed/merged.
