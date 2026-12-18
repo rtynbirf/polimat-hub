@@ -1,0 +1,96 @@
+{
+  "schema": "polimat-hub.pentad.branch-reconciliation",
+  "version": "0.1.0",
+  "status": "PARALLEL_BRANCH_OBSERVATION_PRESERVED_NOT_ADOPTED",
+  "base": {
+    "branch": "main",
+    "commit": "89b03c8388d59be15d227dbb457e4694e00d1527",
+    "ledger_blob_sha": "5ad5b97a8f2b3a1aa4bf94722b3a66ca11538577",
+    "state_blob_sha": "cff6028c657cab9d39501b3a879e62c4118ff44b",
+    "physical_records": 166,
+    "chain_ok": false,
+    "chain_n": 40,
+    "flags": [
+      "TAMPERED"
+    ],
+    "first_invalid_physical_entry": 40,
+    "first_invalid_entry": {
+      "data": {
+        "archived": false,
+        "default_branch": "main",
+        "pushed_at": "2026-12-05T22:06:40Z",
+        "size": 108539
+      },
+      "h": "1d462473d634a9d31eded1509ef598a1df88d3accdec6d8dbcfcc5b3dfe3c6d0",
+      "n": 32,
+      "note": "мир изменился — автомат сработал",
+      "prev": "245062c75091c6b60c7dbcfa9aee7d3dcdd9df52e486a25cfb76b0e673e44d73",
+      "src": "https://api.github.com/repos/rtynbirf/polimat-hub",
+      "t": "2026-12-05T22:06:48Z",
+      "type": "наблюдение"
+    },
+    "following_entry": {
+      "data": {
+        "archived": false,
+        "default_branch": "main",
+        "pushed_at": "2026-12-05T22:06:56Z",
+        "size": 108539
+      },
+      "h": "79e7566cddc908eaa1078b6164dcba8a6c935dd9ab7f0797fc832ccea4a8c466",
+      "n": 33,
+      "note": "мир изменился — автомат сработал",
+      "prev": "1d462473d634a9d31eded1509ef598a1df88d3accdec6d8dbcfcc5b3dfe3c6d0",
+      "src": "https://api.github.com/repos/rtynbirf/polimat-hub",
+      "t": "2026-12-05T22:07:08Z",
+      "type": "наблюдение"
+    }
+  },
+  "parallel": {
+    "branch": "docs/handoff-genesis-aaps-20261218",
+    "commit": "2227bc7a6c70ba51543c719ec226992485fb1506",
+    "ledger_blob_sha": "3348ed2ec64503f6b6abf96a922b7bf11be20dea",
+    "state_blob_sha": "81c1c7085683b372de5cdf246901b6ebec99b246",
+    "physical_records": 167,
+    "common_prefix_records": 166,
+    "branch_tail_records": 1,
+    "branch_tail": [
+      {
+        "data": {
+          "archived": false,
+          "default_branch": "main",
+          "pushed_at": "2026-12-18T20:49:08Z",
+          "size": 109872
+        },
+        "h": "4ae8ae67c32bdb22b72962099636d9ceefa0b74e8d0ae0a3934b5527c716d289",
+        "n": 167,
+        "note": "мир изменился — автомат сработал",
+        "prev": "fc66ae4993cc70ed963b24c9210df346de80ea34540770a66841d40592d5b762",
+        "src": "https://api.github.com/repos/rtynbirf/polimat-hub",
+        "t": "2026-12-18T20:49:21Z",
+        "type": "наблюдение"
+      }
+    ],
+    "state_chain": {
+      "ok": false,
+      "n": 40,
+      "head": "d469cf70344803be"
+    },
+    "full_history_preserved_as_second_parent": true
+  },
+  "merge": {
+    "target": "main",
+    "parents": [
+      "89b03c8388d59be15d227dbb457e4694e00d1527",
+      "2227bc7a6c70ba51543c719ec226992485fb1506"
+    ],
+    "canonical_dm_tree_source": "main",
+    "parallel_tail_adopted": false,
+    "ledger_rewritten": false,
+    "state_rewritten": false
+  },
+  "policy": {
+    "pr_verification": "read-only; must fail if chain.ok is false",
+    "stateful_tick": "main only; requires successful verify job",
+    "current_expected_result": "verify fails closed on pre-existing TAMPERED chain; tick skipped"
+  }
+}

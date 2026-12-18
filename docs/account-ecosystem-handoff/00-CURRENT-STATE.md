@@ -93,3 +93,22 @@
 - **Догон 5 high-алертов dependabot исполнен и верифицирован:** ws GHSA-37g9-w4hg-h9qr — singulyar#254 MERGED squash `43a8b62ec1` (ws 8.22.2→8.23.2 ×4 LINK + server лочфайл сведён с манифестом); DEP#1/#2/#3/#6/#7 state=fixed (fixed_at 2026-12-15T17:01Z); открытых dep-алертов singulyar = 0 (OBSERVED).
 - **INIT-S-001 пилот §7 исполнен:** singulyar#255 MERGED squash `cf8bc35b5e68` — карточки §4 (хаб ·00 KEEP; ЛАДОМ ·31 KEEP + риски CSP/вес; EMERGENT prototype KEEP-UNKNOWN, 0 входящих в дереве); живая сверка счётчиков: HTML 102 (+3 к ТЗ-снимку), реестр 53, маршруты 52/52, вне-реестровых 50, удалённых 0. Вердикт §7: reconciled — ВЫПОЛНЕН; карточки 3/102; трассировка/карта/ADR не начаты → ACTIVE. CI head `01fb2b0a670d` 15/15, oracle success (M-11 OBSERVED). Пин генома сведён штатно (genome-drift mode=fix run `49599725630` success).
 - **Ключ-носитель:** токен из сессии истёк (401) → владелец выдал живой ghp_-ключ; discipline носителя — территория владельца (табу-запрет на тему ключа соблюдён: секреты не печатались).
+
+
+## 8. Срез 15 (2026-12-18) — INIT-GEN-001 и интеграция AAPS × GENESIS
+
+- По прямому мандату создана новая каноническая инициатива [INIT-GEN-001](https://github.com/rtynbirf/rtynbirf/pull/24); PR пока draft. В реестре зафиксированы роль-границы GENESIS, COMMONS, TaskGraph, Polymath OS, global-practice-atlas, polymath-gen, polymath-multiagent и polymat-hive.
+- Пользовательский вход [Singulyar index.html](https://github.com/rtynbirf/singulyar/blob/main/index.html) (blob `44208e87`) подтверждает offline-first/CSP `connect-src 'self'`, локальные ресурсы и отдельную детскую дверь «А ПОЧЕМУ?» ·777. Это входная поверхность, а не доказательство runtime-готовности всего флота.
+- [GENESIS integration PR #104](https://github.com/rtynbirf/genesis-v05/pull/104) — draft, HEAD `89a933efb8f5b10c23cbb1e905384c582f8199c9`, mergeable=true, не слит. Старый #98 закрыт как superseded; обе исходные ветви сохранены родителями интеграционного коммита.
+- На точном HEAD `89a933e` применимые CI workflow завершились SUCCESS: Genesis watch 50384931164; WTIE tests 50384938552; AAPS read-only integration 50384938646; target blueprint 50384938538; source drift 50384938526; production validation 50384938521; Pentad PR verification 50384938531; agent PR gate 50384938580.
+- AAPS snapshot: 3 продукта; 24 gate records (20 PASS, 4 NOT_STARTED); 111 evidence references; 88 уникальных evidence files; 0 missing/empty files. Purpose Charter и Audience Profile — `NEEDS_HUMAN_REVIEW`, не утверждены.
+- Source coverage: 1,585 registry positions; 215 review candidates / 215 first-pass assessments; 213 first-pass semantic assessments source positions, 1,372 ещё не оценены. Проверка 1,585 immutable source entries не означает семантическую оценку всех 1,585.
+- Pentad branch reconciliation: общий префикс 249, затем 3 и 10 параллельных записей; обе истории сохранены. Stateful Pentad writer теперь работает только на `main`; PR получает read-only verify.
+- Полный аудит 91 репозитория не выполнен. В этой сессии изучены центральные governance/runtime/knowledge/media роли и Singulyar entry point; остальным телам не приписывается проверенная готовность.
+- Следующий шаг: человеческая проверка позиций 2 и 3; затем строго по порядку позиция 4 (DACE). Контрольная анимационная сцена ещё не произведена.
+
+
+### Pentad integrity follow-up (R-018 / 2026-12-18)
+- Rechecked base `main`: `dm/ledger.jsonl` has 166 physical entries; `verify_chain` stops at entry 40. The entry at physical index 40 stores `n=32`; the next stores `n=33`; physical index 42 resumes at `n=42`. `dm/state.json` reports `chain.ok=false`, `n=40`, `flags=[TAMPERED]`, `state=ОСТАНОВ`. This is pre-existing on main and already tracked by R-018.
+- PR #151 added one branch-only observation n=167 after the 166-entry main prefix. The new clean handoff PR #152 preserves #151 as a second parent and records its tail in a reconciliation manifest, but keeps main's dm ledger/state as the canonical tree. No event is silently rewritten or adopted.
+- Pentad workflow is changed to read-only verify and to permit a stateful tick only on main **after** a successful chain verification. With current TAMPERED base, verify must fail and tick must skip. This is intentional fail-closed behavior, not a CI defect.
