@@ -329,5 +329,32 @@
         "require human review before adopting a new canonical ledger"
       ]
     }
+  },
+  "verification": {
+    "pr_run": {
+      "id": 50386607248,
+      "event": "pull_request",
+      "conclusion": "failure",
+      "url": "https://github.com/rtynbirf/polimat-hub/actions/runs/50386607248",
+      "failure": "FAIL-CLOSED: chain.ok=false at n=40; head=d469cf70344803be; flags=[TAMPERED]"
+    },
+    "push_run": {
+      "id": 50386601258,
+      "event": "push",
+      "conclusion": "failure",
+      "url": "https://github.com/rtynbirf/polimat-hub/actions/runs/50386601258",
+      "failure": "same pre-existing TAMPERED chain"
+    },
+    "tick_job": "SKIPPED as required because verify failed",
+    "smoke_guard": {
+      "id": 50386607143,
+      "conclusion": "success",
+      "url": "https://github.com/rtynbirf/polimat-hub/actions/runs/50386607143"
+    },
+    "domain_automaton": {
+      "id": 50386601402,
+      "conclusion": "success",
+      "url": "https://github.com/rtynbirf/polimat-hub/actions/runs/50386601402"
+    }
   }
 }

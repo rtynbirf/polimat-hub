@@ -120,3 +120,9 @@
 - This is a branch-history merge error, not evidence of malicious modification. A linear hash chain was treated as if divergent branch tails could be concatenated. The first invalid physical entry is 40.
 - Repair is not executed. The old ledger/state remain immutable evidence. Proposed repair must model both tails as parallel branches and require human review. The new Pentad workflow fails closed on invalid chain and skips tick.
 - **Operational deadline:** main's existing scheduled Pentad tick is `49 21 * * 3` (next scheduled tick: 2026-12-23 21:49 UTC). The fail-closed workflow is only in draft PR #152 and is not active on main until reviewed/merged.
+
+
+### Fail-closed CI result observed (PR #152, 2026-12-18)
+- [Pentad PR verification #50386607248](https://github.com/rtynbirf/polimat-hub/actions/runs/50386607248) failed at the intended guard: `chain.ok=false`, `n=40`, `head=d469cf70344803be`, `flags=[TAMPERED]`.
+- The stateful tick job was **SKIPPED**. [Smoke guard #50386607143](https://github.com/rtynbirf/polimat-hub/actions/runs/50386607143) and [domain automaton #50386601402](https://github.com/rtynbirf/polimat-hub/actions/runs/50386601402) passed.
+- This proves the guard is active in PR #152; it does not change main. Main still has the old scheduled workflow until PR review/merge.

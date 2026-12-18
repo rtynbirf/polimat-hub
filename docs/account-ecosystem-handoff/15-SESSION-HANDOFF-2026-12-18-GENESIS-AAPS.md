@@ -98,3 +98,10 @@ This is a concurrency/reconciliation design failure: a linear append-only hash c
 The repair plan is **proposed, not executed**. Preserve current main ledger/state, reconstruct both parent chains, create a branch-aware reconciliation artifact, and obtain human review before selecting a canonical continuation. The new PR #152 workflow verifies read-only and gates all stateful writes on a valid chain. It correctly fails with `n=40, head=d469cf70344803be, flags=[TAMPERED]`; tick is skipped.
 
 **Time-sensitive:** the old main workflow still has its Wednesday 21:49 UTC schedule. Next scheduled tick is 2026-12-23 21:49 UTC. PR #152 is draft and has not changed main; review is needed before that tick if the fail-closed protection is to become active.
+
+
+## Fail-closed CI evidence (observed)
+
+- [Pentad PR verification #50386607248](https://github.com/rtynbirf/polimat-hub/actions/runs/50386607248) failed exactly at the explicit integrity guard: `chain.ok=false`, `n=40`, `head=d469cf70344803be`, `flags=[TAMPERED]`.
+- The stateful tick job was skipped, as required. [Smoke guard #50386607143](https://github.com/rtynbirf/polimat-hub/actions/runs/50386607143) and [domain automaton #50386601402](https://github.com/rtynbirf/polimat-hub/actions/runs/50386601402) passed.
+- This is an expected fail-closed result, not a new regression. PR #152 remains draft; main is unchanged and still needs review before its next scheduled tick.
