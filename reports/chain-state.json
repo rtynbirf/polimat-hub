@@ -1,15 +1,9 @@
 {
   "schema_version": "1.0",
   "guard": "СВЯЗЬ-СТРАЖ",
-<<<<<<< Updated upstream
-  "generated_at": "2026-12-20T18:48:09Z",
+  "generated_at": "2026-12-20T23:49:19Z",
   "watch_repo": "rtynbirf/polimat-hub",
-  "watch_head": "af1805a0f0f9f8043fd7af4ba4af09814ef9b80d",
-=======
-  "generated_at": "2026-12-20T22:14:55Z",
-  "watch_repo": "rtynbirf/polimat-hub",
-  "watch_head": "3bde7976a31e9d909e90fd080feae8ea97c9d600",
->>>>>>> Stashed changes
+  "watch_head": "99ff3318cbe6abdc86e5d5c540b72f0229811425",
   "chain_ok": false,
   "overall": "BROKEN",
   "chains": [
@@ -25,11 +19,7 @@
           "git_blob_sha": "327de8dce5577b5b2c30ae59be887f3b1a990aa7",
           "ts_mode": "file_commit_date",
           "ts": "2026-12-12T10:18:10Z",
-<<<<<<< Updated upstream
-          "age_hours": 200.5,
-=======
-          "age_hours": 203.94,
->>>>>>> Stashed changes
+          "age_hours": 205.52,
           "state": "INTACT",
           "reason": "artifact fresh and consistent"
         },
@@ -57,11 +47,7 @@
           "branch": "rumu",
           "environment": "github-pages",
           "deployed_sha": "af8148f2fa07f5f6e5983ccecdf88935beb21f17",
-<<<<<<< Updated upstream
-          "deployed_at": "2026-12-20T17:33:27Z",
-=======
           "deployed_at": "2026-12-20T20:45:25Z",
->>>>>>> Stashed changes
           "deploy_status": "success",
           "head_sha": "af8148f2fa07f5f6e5983ccecdf88935beb21f17",
           "state": "INTACT",
@@ -82,11 +68,7 @@
           "git_blob_sha": "685cb8e2c21e1d82b4ae47f093f6fd1a3e12fc23",
           "ts_mode": "internal_field:generated_at",
           "ts": "2026-12-15T09:39:20Z",
-<<<<<<< Updated upstream
-          "age_hours": 129.15,
-=======
-          "age_hours": 132.59,
->>>>>>> Stashed changes
+          "age_hours": 134.17,
           "live_public_repos": 92,
           "artifact_count": 91,
           "state": "BROKEN",
@@ -123,17 +105,10 @@
           "repo": "rtynbirf/rtynbirf.github.io",
           "branch": "main",
           "environment": "github-pages",
-<<<<<<< Updated upstream
-          "deployed_sha": "cee3120c3dfbfc164708c3316430cf9b85db6bd9",
-          "deployed_at": "2026-12-20T15:53:10Z",
+          "deployed_sha": "be84c0127d90a4a760bb0ca4ba329a83e09e65ed",
+          "deployed_at": "2026-12-20T23:05:56Z",
           "deploy_status": "success",
-          "head_sha": "9123fd3f5a2ce0c5261cbf994706803dfad1a550",
-=======
-          "deployed_sha": "43092682d0b6e079efd24fe592f754390fb759a9",
-          "deployed_at": "2026-12-20T19:44:13Z",
-          "deploy_status": "success",
-          "head_sha": "e240f2f619f1261cb6e63399e407cd30cc4dd020",
->>>>>>> Stashed changes
+          "head_sha": "326a7d4fe9bdacd9313d002c4316d656cdcd310e",
           "probes": [
             {
               "path": "numbers.json",
@@ -156,11 +131,7 @@
           ],
           "head_ahead_by": 2,
           "state": "DEGRADED",
-<<<<<<< Updated upstream
-          "reason": "deployed SHA cee3120c3d behind HEAD 9123fd3f5a (by 2 commits), but served content matches HEAD — deploy lag on non-served/low-value commits"
-=======
-          "reason": "deployed SHA 43092682d0 behind HEAD e240f2f619 (by 2 commits), but served content matches HEAD — deploy lag on non-served/low-value commits"
->>>>>>> Stashed changes
+          "reason": "deployed SHA be84c0127d behind HEAD 326a7d4fe9 (by 2 commits), but served content matches HEAD — deploy lag on non-served/low-value commits"
         }
       ],
       "verdict": "BROKEN"
@@ -177,11 +148,7 @@
           "git_blob_sha": "b5a8fcae256393658210bad5742007d365edd66f",
           "ts_mode": "internal_field:generated_at",
           "ts": "2026-12-20T11:14:45Z",
-<<<<<<< Updated upstream
-          "age_hours": 7.56,
-=======
-          "age_hours": 11.0,
->>>>>>> Stashed changes
+          "age_hours": 12.58,
           "live_public_repos": 92,
           "artifact_count": null,
           "state": "UNKNOWN",
@@ -207,11 +174,7 @@
     }
   ],
   "sirena": {
-<<<<<<< Updated upstream
-    "action": "opened",
-=======
     "action": "unchanged",
->>>>>>> Stashed changes
     "issue": 154
   }
 }
