@@ -97,6 +97,14 @@
 | 90 | `svobodny-dom` | PRODUCT / browser suite | Integrated browser-autonomy package | DERIVED PRODUCT; dependencies/pins to free-man + other organs |
 | 91 | `phoenix-engine` | CONTROL PLANE / visualization | Живой атлас-граф/временная карта Универсума | KEEP; visual projection, not source of truth |
 
+## Внешние разрешённые орбиты инициатив (не входят в инвентарь 91 репозитория)
+
+Эти репозитории не принадлежат аккаунту `rtynbirf` и не включаются в счётчик 91. Они перечисляются отдельно только для фиксации явно разрешённой межрепозиторной ответственности.
+
+| Репозиторий | Инициатива | Домен | Каноническая ответственность | Граница |
+|---|---|---|---|---|
+| `genesis-engine-project/genesis` | `INIT-GEN-001` | RUNTIME / reliability engineering | Самостоятельная инженерная орбита: durable DAG execution, retry authorization/fencing, side-effect intent/reconciliation, supervised continuation и recovery | AUTHORIZED владельцем 2026-12-23; не создаёт второй продуктовый контур, pipeline или SSOT; интеграция в `rtynbirf/genesis-v05` — через проверяемые интерфейсы и штатный review |
+
 ## Проверки полноты этой матрицы
 
 - GitHub inventory: 91 repositories.
