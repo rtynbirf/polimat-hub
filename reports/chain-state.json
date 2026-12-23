@@ -1,15 +1,9 @@
 {
   "schema_version": "1.0",
   "guard": "СВЯЗЬ-СТРАЖ",
-<<<<<<< Updated upstream
-  "generated_at": "2026-12-22T21:40:06Z",
+  "generated_at": "2026-12-23T02:53:13Z",
   "watch_repo": "rtynbirf/polimat-hub",
-  "watch_head": "c54b2807ad293d4947e5c82191e0abd3bb035a87",
-=======
-  "generated_at": "2026-12-23T01:12:55Z",
-  "watch_repo": "rtynbirf/polimat-hub",
-  "watch_head": "76e5f8121cb10f23e9cc00f980a09d851d8e9231",
->>>>>>> Stashed changes
+  "watch_head": "bfd4257bcf5cb3e53ba14970da35c39fef497f62",
   "chain_ok": false,
   "overall": "STALE",
   "chains": [
@@ -25,11 +19,7 @@
           "git_blob_sha": "327de8dce5577b5b2c30ae59be887f3b1a990aa7",
           "ts_mode": "file_commit_date",
           "ts": "2026-12-12T10:18:10Z",
-<<<<<<< Updated upstream
-          "age_hours": 251.36,
-=======
-          "age_hours": 254.91,
->>>>>>> Stashed changes
+          "age_hours": 256.58,
           "state": "INTACT",
           "reason": "artifact fresh and consistent"
         },
@@ -57,11 +47,7 @@
           "branch": "rumu",
           "environment": "github-pages",
           "deployed_sha": "97bccb8faa60e6dfaed286bbf7dc6e82e417eb69",
-<<<<<<< Updated upstream
-          "deployed_at": "2026-12-22T17:32:58Z",
-=======
           "deployed_at": "2026-12-22T22:27:55Z",
->>>>>>> Stashed changes
           "deploy_status": "success",
           "head_sha": "97bccb8faa60e6dfaed286bbf7dc6e82e417eb69",
           "state": "INTACT",
@@ -82,15 +68,9 @@
           "git_blob_sha": "685cb8e2c21e1d82b4ae47f093f6fd1a3e12fc23",
           "ts_mode": "internal_field:generated_at",
           "ts": "2026-12-15T09:39:20Z",
-<<<<<<< Updated upstream
-          "age_hours": 180.01,
+          "age_hours": 185.23,
           "state": "STALE",
-          "reason": "producer data is 180.0h old (limit 168h)"
-=======
-          "age_hours": 183.56,
-          "state": "STALE",
-          "reason": "producer data is 183.6h old (limit 168h)"
->>>>>>> Stashed changes
+          "reason": "producer data is 185.2h old (limit 168h)"
         },
         {
           "kind": "consumer_reference",
@@ -123,10 +103,10 @@
           "repo": "rtynbirf/rtynbirf.github.io",
           "branch": "main",
           "environment": "github-pages",
-          "deployed_sha": "536fe1a3b058f30723e7347abb2fee8b64bc866e",
-          "deployed_at": "2026-12-22T20:56:41Z",
+          "deployed_sha": "116172ec634067d88440d9829d2075ce3ef0c960",
+          "deployed_at": "2026-12-23T01:20:42Z",
           "deploy_status": "success",
-          "head_sha": "e100b49deaad0f340ba8d0a8fd8048da2e813235",
+          "head_sha": "7452e35bcf027c2801a08fe4cf74de892948b5b6",
           "probes": [
             {
               "path": "numbers.json",
@@ -149,7 +129,7 @@
           ],
           "head_ahead_by": 2,
           "state": "DEGRADED",
-          "reason": "deployed SHA 536fe1a3b0 behind HEAD e100b49dea (by 2 commits), but served content matches HEAD — deploy lag on non-served/low-value commits"
+          "reason": "deployed SHA 116172ec63 behind HEAD 7452e35bcf (by 2 commits), but served content matches HEAD — deploy lag on non-served/low-value commits"
         }
       ],
       "verdict": "STALE"
@@ -166,11 +146,7 @@
           "git_blob_sha": "fa9b30f3447495cb5ad9ef678895daa07c645184",
           "ts_mode": "internal_field:generated_at",
           "ts": "2026-12-22T13:00:42Z",
-<<<<<<< Updated upstream
-          "age_hours": 8.66,
-=======
-          "age_hours": 12.2,
->>>>>>> Stashed changes
+          "age_hours": 13.88,
           "live_public_repos": 92,
           "artifact_count": null,
           "state": "UNKNOWN",
