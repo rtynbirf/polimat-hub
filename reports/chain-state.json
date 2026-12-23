@@ -1,9 +1,15 @@
 {
   "schema_version": "1.0",
   "guard": "СВЯЗЬ-СТРАЖ",
+<<<<<<< Updated upstream
   "generated_at": "2026-12-22T21:40:06Z",
   "watch_repo": "rtynbirf/polimat-hub",
   "watch_head": "c54b2807ad293d4947e5c82191e0abd3bb035a87",
+=======
+  "generated_at": "2026-12-23T01:12:55Z",
+  "watch_repo": "rtynbirf/polimat-hub",
+  "watch_head": "76e5f8121cb10f23e9cc00f980a09d851d8e9231",
+>>>>>>> Stashed changes
   "chain_ok": false,
   "overall": "STALE",
   "chains": [
@@ -19,7 +25,11 @@
           "git_blob_sha": "327de8dce5577b5b2c30ae59be887f3b1a990aa7",
           "ts_mode": "file_commit_date",
           "ts": "2026-12-12T10:18:10Z",
+<<<<<<< Updated upstream
           "age_hours": 251.36,
+=======
+          "age_hours": 254.91,
+>>>>>>> Stashed changes
           "state": "INTACT",
           "reason": "artifact fresh and consistent"
         },
@@ -47,7 +57,11 @@
           "branch": "rumu",
           "environment": "github-pages",
           "deployed_sha": "97bccb8faa60e6dfaed286bbf7dc6e82e417eb69",
+<<<<<<< Updated upstream
           "deployed_at": "2026-12-22T17:32:58Z",
+=======
+          "deployed_at": "2026-12-22T22:27:55Z",
+>>>>>>> Stashed changes
           "deploy_status": "success",
           "head_sha": "97bccb8faa60e6dfaed286bbf7dc6e82e417eb69",
           "state": "INTACT",
@@ -68,9 +82,15 @@
           "git_blob_sha": "685cb8e2c21e1d82b4ae47f093f6fd1a3e12fc23",
           "ts_mode": "internal_field:generated_at",
           "ts": "2026-12-15T09:39:20Z",
+<<<<<<< Updated upstream
           "age_hours": 180.01,
           "state": "STALE",
           "reason": "producer data is 180.0h old (limit 168h)"
+=======
+          "age_hours": 183.56,
+          "state": "STALE",
+          "reason": "producer data is 183.6h old (limit 168h)"
+>>>>>>> Stashed changes
         },
         {
           "kind": "consumer_reference",
@@ -146,7 +166,11 @@
           "git_blob_sha": "fa9b30f3447495cb5ad9ef678895daa07c645184",
           "ts_mode": "internal_field:generated_at",
           "ts": "2026-12-22T13:00:42Z",
+<<<<<<< Updated upstream
           "age_hours": 8.66,
+=======
+          "age_hours": 12.2,
+>>>>>>> Stashed changes
           "live_public_repos": 92,
           "artifact_count": null,
           "state": "UNKNOWN",
