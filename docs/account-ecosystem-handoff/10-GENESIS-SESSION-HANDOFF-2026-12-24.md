@@ -1,0 +1,47 @@
+# GENESIS session handoff — 2026-12-24
+
+## Session
+- Date: 2026-12-24 (UTC date; exact minute not captured)
+- Executor: Polymath / multi-agent engineering session
+- Scope / orbit: INIT-GEN-001, primary orbit `rtynbirf/genesis-v05`
+- Base handoff: current INIT-GEN-001 registry and canonical production package
+- Sources checked: `rtynbirf/rtynbirf/INITIATIVES.md`, `genesis-v05/AGENTS.md`, `PRODUCTION_PIPELINE.json` v1.9, production orchestrator PRs #246/#286/#287, exact-head Actions API.
+
+## Confirmed
+- `rtynbirf/genesis-v05` is the canonical primary orbit for INIT-GEN-001.
+- The production pipeline remains `project_status=PAUSED`; `operational_freeze.status=ACTIVE`; EP001–EP003 release authorization is SUSPENDED. This session did not lift or bypass the pause.
+- The earlier dispatcher PR #246 has an owner comment explicitly marking it SUPERSEDED / do-not-merge.
+- PR #286 used `polymath/*`, causing the required agent PR gate to be skipped. It was closed as superseded after preserving its implementation in PR #287.
+
+## Changed
+- Repository: `rtynbirf/genesis-v05`
+- Branch: `agent/production-dag-recovery-verified-v01`
+- PR: https://github.com/rtynbirf/genesis-v05/pull/287
+- Exact HEAD: `c162e581cc2035a39680d43c520d1647503fdad0`
+- Files: `GENESIS/production/apo-chemu/production_orchestrator.py`, `tests/test_production_orchestrator.py`, `PRODUCTION_ORCHESTRATOR.md`, `DECISIONS_LOG.md`, `.github/workflows/production-orchestrator.yml`.
+- Core hardening: on resume, prior SUCCEEDED outputs are revalidated against declared paths, workspace confinement, byte size and SHA-256. Missing, changed, malformed or plan-mismatched evidence turns the node UNKNOWN and prevents downstream reuse.
+- Regression suite: 20 test methods; includes modified and missing artifact cases.
+
+## Checks
+All checks were queued at the time of this handoff; do not claim PASS:
+- Agent PR gate: run 51663401906
+- Production validation: run 51663401916
+- Production orchestrator recovery tests: run 51663401997
+- AAPS source artifact drift gate: run 51663401934
+- AAPS GENESIS read-only integration: run 51663401911
+- PR #287 was open, Draft, and mergeable at last observation; not merged.
+
+## Not done / boundaries
+- No production plan was executed.
+- No episode screenplay, image, voice, audio, video, release package, G0–G7 state, sign-off or release authorization was changed.
+- No media provider adapter, binary media storage or independent media QA has yet been integrated.
+- The earlier PR #286 is closed as superseded. PR #246 remains owner-marked do-not-merge and must not be merged.
+
+## Continue from here
+1. Poll the five exact-HEAD workflow runs above.
+2. Fix any failures on the same feature branch; re-check the final SHA and all required contexts.
+3. Obtain independent review; do not merge while checks or review are incomplete.
+4. Then inspect the next canonical gap: real provider-backed media adapters, binary artifact storage and independent media QA, integrated into the existing GENESIS runtime.
+5. Keep the project-wide production pause intact until its recorded resume condition is met.
+
+Do not repeat the broad repository discovery already recorded in INIT-GEN-001. Start with a delta check from the exact HEAD above.
