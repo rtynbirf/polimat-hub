@@ -56,3 +56,10 @@ Do not repeat the broad repository discovery already recorded in INIT-GEN-001. S
 - Current exact-head CI remains QUEUED: agent gate `51663651845`, production validation `51663651852`, recovery tests `51663651899`, source drift `51663651884`, AAPS read-only integration `51663651880`. No PASS claim.
 - Production pause remains active; no episode assets or gate/sign-off/release state changed.
 - Continue by polling these runs on this exact SHA; if the branch advances, re-check the new head.
+
+
+## Addendum — canonical baseline correction (2026-12-24)
+
+- Live PR API confirms genesis-v05#242 MERGED at 2026-12-21T07:56:45Z; merge commit `2e929a9461debf585ece0b73f21826cf81145c21`. Previous registry status OPEN was stale.
+- Current `genesis-v05/main` HEAD: `704d99883aa5b268333e055cbeca2eb4474a707b`. Pipeline v1.9 on that main reports project PAUSED, operational freeze ACTIVE, 20/32 gates PASS (62.5%); EP001/002 historical G0–G7 PASS, EP003 G0–G3 PASS and G4–G7 NOT_STARTED, EP004 all NOT_STARTED.
+- Historical gate PASS does not lift the freeze. No production work was run.
