@@ -45,3 +45,14 @@ All checks were queued at the time of this handoff; do not claim PASS:
 5. Keep the project-wide production pause intact until its recorded resume condition is met.
 
 Do not repeat the broad repository discovery already recorded in INIT-GEN-001. Start with a delta check from the exact HEAD above.
+
+
+## Addendum — exact-head update (2026-12-24)
+
+- PR #287 advanced after the first handoff. Current exact HEAD: `4087fcad45ce75ea7567af1638ab7e404f78bd44`; PR is Ready for review, mergeable=true, not merged.
+- Added downstream cascade invalidation: when an upstream output becomes UNKNOWN, previously SUCCEEDED dependants also become UNKNOWN on resume.
+- Worker stdout/stderr are discarded (DEVNULL), preventing secrets from entering the persisted run ledger.
+- Regression suite now contains 22 test methods, including cascade invalidation and output redaction behavior.
+- Current exact-head CI remains QUEUED: agent gate `51663651845`, production validation `51663651852`, recovery tests `51663651899`, source drift `51663651884`, AAPS read-only integration `51663651880`. No PASS claim.
+- Production pause remains active; no episode assets or gate/sign-off/release state changed.
+- Continue by polling these runs on this exact SHA; if the branch advances, re-check the new head.
