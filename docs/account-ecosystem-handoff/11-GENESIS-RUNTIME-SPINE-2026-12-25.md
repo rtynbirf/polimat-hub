@@ -53,3 +53,12 @@ Obtain independent review of PR #291, resolve any findings, and merge only throu
 - Intent Envelope crash-window and concurrent deduplication, cross-version adaptive recovery/independent VERIFY, real ffmpeg and final witness pass in the same full workflow.
 - PR #289/#290 are closed as superseded; #291 is the single review/merge surface. Independent review remains required; no ACCEPTED or merge claim.
 - Production remains PAUSED / operational freeze ACTIVE. No production content, assets, G0–G7, human approvals, release authorization or production execution changed.
+
+
+### 2026-12-25 · final documentation-only checkpoint
+
+- Final GENESIS PR #291 HEAD: `d886325191190ff687e42887d3818a905b28424b`; runtime code is unchanged from the previously verified candidate; this head adds only README/TODO/KNOWN_ISSUES/WORK_REPORT alignment.
+- Full exact-head workflow `genesis-v05-watch` run `51737507053`: SUCCESS; `agent-pr-gate` + `selftest` run `51737516084`: SUCCESS.
+- 28 distributed runtime tests and 17 real-video runtime tests; all suites in the full workflow passed.
+- PR #291 remains open, mergeable, ready for independent review, not merged. No independent review is recorded.
+- Production pause remains ACTIVE; no production content, assets, G0–G7, approvals, release authorization or execution changed.
