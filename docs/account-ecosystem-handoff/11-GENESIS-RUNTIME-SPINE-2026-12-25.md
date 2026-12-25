@@ -42,3 +42,14 @@ Obtain independent review of PR #291, resolve any findings, and merge only throu
 - Exact-head `genesis-v05-watch` run `51736861214`: SUCCESS; `agent-pr-gate` + `selftest` run `51736868391`: SUCCESS.
 - Independent review remains absent. Do not merge or mark ACCEPTED until review is recorded.
 - Production remains PAUSED / operational freeze ACTIVE; no episode content, assets, G0–G7, human approvals, release authorization or production execution changed.
+
+
+### 2026-12-25 · final unified runtime spine exact-HEAD verification
+
+- Current consolidated PR #291 exact HEAD: `e45cfd78a11a2716252b94d5b7b96b2ea2593a60`; ready for review, mergeable, open and unmerged.
+- Full `genesis-v05-watch` run `51737226122`: SUCCESS; `agent-pr-gate` + `selftest` run `51737232265`: SUCCESS on the same HEAD.
+- Distributed suite: 28 methods, including scoped-integrity ancestry, derivation revision identity, claim fencing, replacement acceptance preservation, external seed resolution and Store Schema v2→v3 migration.
+- Real-video runtime: 17 methods; measured VERIFY rejects non-finite, non-numeric, non-positive and out-of-range evidence.
+- Intent Envelope crash-window and concurrent deduplication, cross-version adaptive recovery/independent VERIFY, real ffmpeg and final witness pass in the same full workflow.
+- PR #289/#290 are closed as superseded; #291 is the single review/merge surface. Independent review remains required; no ACCEPTED or merge claim.
+- Production remains PAUSED / operational freeze ACTIVE. No production content, assets, G0–G7, human approvals, release authorization or production execution changed.
