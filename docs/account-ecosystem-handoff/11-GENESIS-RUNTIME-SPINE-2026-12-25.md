@@ -82,3 +82,12 @@ Obtain independent review of PR #291, resolve any findings, and merge only throu
 - Added over-budget and exact-budget regression tests; updated CHANGELOG.
 - New PR [genesis-v05#293](https://github.com/rtynbirf/genesis-v05/pull/293), exact HEAD `72b5299d97047df4a6a74e14df06e12086fa7f8f`; full workflow `51742250135` SUCCESS; agent PR gate `51742272401` SUCCESS. Open, mergeable, unmerged; independent review pending.
 - This is a technical integrity fix only. No creative content, production assets, G0–G7, human approvals, release authorization or production execution changed. Production remains PAUSED / operational freeze ACTIVE.
+
+
+### 2026-12-25 · Intent Envelope torn-tail append integrity
+
+- **Finding:** `load_events()` classified an incomplete final JSONL line as a recoverable torn tail, but `append_event()` could concatenate a new event onto it, converting tail damage into permanent middle-file corruption.
+- **Change:** GENESIS runtime candidate PR [#291](https://github.com/rtynbirf/genesis-v05/pull/291), branch `agent/genesis-r0-intent-spine-v11`, exact candidate HEAD `e609559c7d681825334f0f6bb9895b48a683a665`. Append now refuses to write after an incomplete tail without changing the existing bytes; a complete valid JSON record without a newline is safely terminated before appending.
+- **Regression coverage:** torn-tail dispatch refusal with byte-for-byte preservation; complete unterminated record separation and successful subsequent read.
+- **Verification:** exact-HEAD full workflow `51744212557` was observed IN_PROGRESS at the time of this record; final result UNKNOWN/PENDING until completed. No PASS claimed.
+- **Scope:** runtime journal integrity only. No production execution, episode assets, G0–G7, human sign-off, release authorization or pause state changed.
