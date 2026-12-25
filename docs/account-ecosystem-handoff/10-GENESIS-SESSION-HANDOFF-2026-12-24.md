@@ -63,3 +63,18 @@ Do not repeat the broad repository discovery already recorded in INIT-GEN-001. S
 - Live PR API confirms genesis-v05#242 MERGED at 2026-12-21T07:56:45Z; merge commit `2e929a9461debf585ece0b73f21826cf81145c21`. Previous registry status OPEN was stale.
 - Current `genesis-v05/main` HEAD: `704d99883aa5b268333e055cbeca2eb4474a707b`. Pipeline v1.9 on that main reports project PAUSED, operational freeze ACTIVE, 20/32 gates PASS (62.5%); EP001/002 historical G0–G7 PASS, EP003 G0–G3 PASS and G4–G7 NOT_STARTED, EP004 all NOT_STARTED.
 - Historical gate PASS does not lift the freeze. No production work was run.
+
+
+## Addendum — 2026-12-25 unified runtime spine
+
+
+### 2026-12-25 · unified GENESIS runtime spine — exact-HEAD CI complete
+
+- Canonical production repo main at verification: `252373989ae9cdf4ca69592f14e48d91176ba9b5`. The current `PRODUCTION_PIPELINE.json` remains `project_status=PAUSED`; operational freeze is `ACTIVE`. Its explicit resume conditions and prohibited production activities remain binding.
+- Consolidated R0 derivation revision / claim-generation fencing, Intent Envelope v1, adaptive one-call replanning, measured real-video VERIFY, independent witness checks, and distributed replacement recovery into PR #291: https://github.com/rtynbirf/genesis-v05/pull/291.
+- PR #291 branch `agent/genesis-r0-intent-spine-v11`, exact HEAD `3f6d5ce50452db1a4213dcf5bb56132de29a61ff`; ready for review, mergeable, not merged. Independent review is still absent; do not mark accepted or merge until it is recorded.
+- Exact-HEAD `genesis-v05-watch` run `51736262116`: SUCCESS. Exact-HEAD `agent-pr-gate` and `selftest` run `51736269781`: SUCCESS.
+- Distributed suite: 27 test methods; Store Schema v3 includes append-only/idempotent v2→v3 migration for `tasks.spawned_by`. Integration covers transport crash recovery, eight-process deduplication, bounded adaptive replacement, inherited acceptance rules, external seed resolution, derivation lineage, claim fencing, real ffmpeg and independent VERIFY.
+- PR #289 and PR #290 are closed as superseded; their changes are carried into PR #291. Their branches remain preserved. No parallel runtime implementation is to be merged.
+- No production episode assets, creative content, G0–G7, human approvals, release authorization, or production execution were changed. The production pause remains ACTIVE.
+- Next: obtain independent review, resolve review findings, then integrate only through the single PR #291. Subsequent provider/storage/QA work must remain engineering-only while the production freeze is active.
