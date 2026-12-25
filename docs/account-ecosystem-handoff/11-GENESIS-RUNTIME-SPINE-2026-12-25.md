@@ -1,0 +1,35 @@
+# GENESIS runtime spine handoff — 2026-12-25
+
+## Canonical line
+- Production repository: `rtynbirf/genesis-v05`.
+- Current main: `252373989ae9cdf4ca69592f14e48d91176ba9b5`.
+- Single consolidated engineering PR: https://github.com/rtynbirf/genesis-v05/pull/291
+- Branch: `agent/genesis-r0-intent-spine-v11`.
+- Exact HEAD: `3f6d5ce50452db1a4213dcf5bb56132de29a61ff`.
+- State: ready for review, mergeable, not merged. Independent review is not yet recorded.
+
+## Implemented and verified
+- Exact content/derivation identity, exact parent revision snapshots, monotonic claim-generation fencing, targeted descendant invalidation, and iterative ancestry verification in the existing SQLite DistributedStore.
+- Store Schema v3 with append-only/idempotent v2→v3 migration for `tasks.spawned_by`.
+- Intent Envelope v1: durable transport dispatch, idempotency, cross-process journal lock, crash-window recovery, independent NOT_EXECUTED evidence.
+- Existing Intent→Artifact runtime remains the sole execution/acceptance authority; bounded adaptive replanning and independent VERIFY remain in that runtime.
+- Measured real-video VERIFY and independent witnesses; packaging cannot substitute for or alter the verified master.
+- Distributed replacement recovery: only FAILED tasks, new process ID, full output coverage, satisfiable requirements, inherited acceptance rules, external seed resolution, old task SUPERSEDED, spawned_by provenance recorded.
+- 27 distributed runtime test methods plus envelope, cross-version, adaptive runtime, real ffmpeg and independent witness suites.
+
+## Exact-HEAD CI evidence
+- `genesis-v05-watch` push run `51736262116`: SUCCESS.
+- `agent-pr-gate` and `selftest` run `51736269781`: SUCCESS.
+- These results apply to the exact HEAD above. Independent review remains a separate acceptance gate.
+
+## Supersession
+- PR #289 (R0 derivation revision) and PR #290 (Intent/adaptive spine) are closed as superseded.
+- Their implementation is consolidated in PR #291. Their branches remain preserved; do not merge them separately.
+
+## Production boundary
+- Current `GENESIS/production/apo-chemu/PRODUCTION_PIPELINE.json`: `project_status=PAUSED`, operational freeze `ACTIVE`.
+- No episode assets/content, G0–G7, human approvals, release authorization or production execution changed.
+- Continue engineering-only work on the runtime. Do not resume episode production or publishing without the explicit recorded resume conditions and separate authorization.
+
+## Next action
+Obtain independent review of PR #291, resolve any findings, and merge only through the canonical branch-protection path. After engineering acceptance, continue provider-backed media adapters, binary artifact storage and independent media QA without crossing the active production freeze.
