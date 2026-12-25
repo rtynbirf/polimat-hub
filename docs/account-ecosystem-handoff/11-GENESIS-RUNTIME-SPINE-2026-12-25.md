@@ -72,3 +72,13 @@ Obtain independent review of PR #291, resolve any findings, and merge only throu
 - Added Pentad selftest to `.github/workflows/genesis-v05-watch.yml` so this regression is continuously executed.
 - PR [genesis-v05#292](https://github.com/rtynbirf/genesis-v05/pull/292), exact HEAD `982eed791958bd31416fcf0d56d8d8b7d1394467`; full workflow `51741839394` SUCCESS; agent PR gate `51741846706` SUCCESS. PR open, mergeable, not merged; independent review pending. Issue #60 remains open pending review/merge.
 - No production assets, episode gates, human approvals, release authorization, or production execution changed.
+
+
+### 2026-12-25 · Creative Discovery search-budget integrity fix
+
+- Audited open PR #272 against current main: it was diverged and 46 commits behind, so the stale branch was not merged. Its focused fix was ported to a clean current-main-based branch; original branch preserved; #272 closed as superseded.
+- Defect: Cartesian enumeration stopped at `max_candidates`, making the chosen prefix depend on axis/variant order and silently hiding unexplored combinations.
+- Implementation in `creative_discovery_v10.py`: calculate full Cartesian search-space size before enumeration; return fail-closed `BLOCKED` with zero partial candidates if over budget; report `search_space_size`, `explored_count`, `truncation_policy` on blocked and successful runs. Exact-budget requests still explore all combinations.
+- Added over-budget and exact-budget regression tests; updated CHANGELOG.
+- New PR [genesis-v05#293](https://github.com/rtynbirf/genesis-v05/pull/293), exact HEAD `72b5299d97047df4a6a74e14df06e12086fa7f8f`; full workflow `51742250135` SUCCESS; agent PR gate `51742272401` SUCCESS. Open, mergeable, unmerged; independent review pending.
+- This is a technical integrity fix only. No creative content, production assets, G0–G7, human approvals, release authorization or production execution changed. Production remains PAUSED / operational freeze ACTIVE.
