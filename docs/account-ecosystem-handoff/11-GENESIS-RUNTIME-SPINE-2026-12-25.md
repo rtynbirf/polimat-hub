@@ -91,3 +91,12 @@ Obtain independent review of PR #291, resolve any findings, and merge only throu
 - **Regression coverage:** torn-tail dispatch refusal with byte-for-byte preservation; complete unterminated record separation and successful subsequent read.
 - **Verification:** exact-HEAD full workflow `51744212557` was observed IN_PROGRESS at the time of this record; final result UNKNOWN/PENDING until completed. No PASS claimed.
 - **Scope:** runtime journal integrity only. No production execution, episode assets, G0–G7, human sign-off, release authorization or pause state changed.
+
+
+### 2026-12-25 · Intent Envelope torn-tail append safety — exact-HEAD verification pending
+
+- **Finding:** `load_events()` correctly identifies an incomplete final JSONL record as a torn tail, but appending another event could concatenate it to the damaged bytes and turn recoverable tail damage into permanent middle-file corruption.
+- **Implementation:** GENESIS PR [#291](https://github.com/rtynbirf/genesis-v05/pull/291), branch `agent/genesis-r0-intent-spine-v11`, exact candidate HEAD `8bec4ea6cbf26cc62f9ed0364f5a3cc6c64b09c4`. `append_event()` now refuses writes after an incomplete tail without changing the existing bytes; a complete valid JSON record lacking only its final newline is terminated before the next append.
+- **Regression coverage:** incomplete tail blocks dispatch and preserves bytes; complete unterminated record is separated and remains readable after append.
+- **Verification:** exact-HEAD full workflow `51744378571` is still IN_PROGRESS. Ten early steps completed successfully; `Install real media tools` remains IN_PROGRESS, with real-ffmpeg and downstream runtime tests not yet run. No full-CI PASS claimed.
+- **Governance:** PR #291 remains OPEN/unmerged and has no independent review. Production pause, episode assets, G0–G7, human sign-offs and release authorization remain unchanged.
