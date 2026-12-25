@@ -62,3 +62,13 @@ Obtain independent review of PR #291, resolve any findings, and merge only throu
 - 28 distributed runtime tests and 17 real-video runtime tests; all suites in the full workflow passed.
 - PR #291 remains open, mergeable, ready for independent review, not merged. No independent review is recorded.
 - Production pause remains ACTIVE; no production content, assets, G0–G7, approvals, release authorization or execution changed.
+
+
+### 2026-12-25 · Pentad projection semantics + CI regression
+
+- GENESIS main at task start: `252373989ae9cdf4ca69592f14e48d91176ba9b5`. Production pipeline v1.9 confirms `project_status=PAUSED`, `operational_freeze=ACTIVE`; no production work was performed.
+- Investigated open issue [genesis-v05#60](https://github.com/rtynbirf/genesis-v05/issues/60). The observed `chain.n=288` vs `graph_counts.цепь=287` is correct: one value counts ledger events/nodes, the other counts typed edges in a linear graph (N nodes → N−1 chain edges). Existing selftest covered the general rule, but the snapshot lacked explicit node/edge metrics.
+- Implemented additive `graph_metrics` in `pentad/pentad.py` and an exact 288-event regression; preserved backward-compatible `graph_counts`, append-only `dm/ledger.jsonl`, and `dm/state.json` history.
+- Added Pentad selftest to `.github/workflows/genesis-v05-watch.yml` so this regression is continuously executed.
+- PR [genesis-v05#292](https://github.com/rtynbirf/genesis-v05/pull/292), exact HEAD `982eed791958bd31416fcf0d56d8d8b7d1394467`; full workflow `51741839394` SUCCESS; agent PR gate `51741846706` SUCCESS. PR open, mergeable, not merged; independent review pending. Issue #60 remains open pending review/merge.
+- No production assets, episode gates, human approvals, release authorization, or production execution changed.
