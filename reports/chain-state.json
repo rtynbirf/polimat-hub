@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "guard": "СВЯЗЬ-СТРАЖ",
-  "generated_at": "2026-12-25T06:55:04Z",
+  "generated_at": "2026-12-25T15:57:50Z",
   "watch_repo": "rtynbirf/polimat-hub",
-  "watch_head": "45a40823c3a52edaddfa388f5121893b27b83fcc",
+  "watch_head": "b77a46e553163a2be78125e6686179077c51a879",
   "chain_ok": false,
   "overall": "STALE",
   "chains": [
@@ -19,7 +19,7 @@
           "git_blob_sha": "327de8dce5577b5b2c30ae59be887f3b1a990aa7",
           "ts_mode": "file_commit_date",
           "ts": "2026-12-12T10:18:10Z",
-          "age_hours": 308.61,
+          "age_hours": 317.66,
           "state": "INTACT",
           "reason": "artifact fresh and consistent"
         },
@@ -77,9 +77,9 @@
           "git_blob_sha": "685cb8e2c21e1d82b4ae47f093f6fd1a3e12fc23",
           "ts_mode": "internal_field:generated_at",
           "ts": "2026-12-15T09:39:20Z",
-          "age_hours": 237.26,
+          "age_hours": 246.31,
           "state": "STALE",
-          "reason": "producer data is 237.3h old (limit 168h)"
+          "reason": "producer data is 246.3h old (limit 168h)"
         },
         {
           "kind": "consumer_reference",
@@ -112,10 +112,10 @@
           "repo": "rtynbirf/rtynbirf.github.io",
           "branch": "main",
           "environment": "github-pages",
-          "deployed_sha": "92f16c58666e82697d8735fb965d576a38bcc425",
-          "deployed_at": "2026-12-25T01:24:10Z",
+          "deployed_sha": "b6acefaca5bba99e6bf38a8da1a1941b7583157a",
+          "deployed_at": "2026-12-25T15:43:49Z",
           "deploy_status": "success",
-          "head_sha": "b788575183c1ba88067768b71bf8a753a0063577",
+          "head_sha": "77b1893f538c976675b9a9292f953b8645d906d0",
           "probes": [
             {
               "path": "numbers.json",
@@ -138,7 +138,7 @@
           ],
           "head_ahead_by": 2,
           "state": "DEGRADED",
-          "reason": "deployed SHA 92f16c5866 behind HEAD b788575183 (by 2 commits), but served content matches HEAD — deploy lag on non-served/low-value commits"
+          "reason": "deployed SHA b6acefaca5 behind HEAD 77b1893f53 (by 2 commits), but served content matches HEAD — deploy lag on non-served/low-value commits"
         }
       ],
       "verdict": "STALE"
@@ -152,10 +152,10 @@
           "repo": "rtynbirf/karta",
           "branch": "main",
           "path": "karta.json",
-          "git_blob_sha": "4f70c982601d064f0a58a5e1f51b1c9681a625a0",
+          "git_blob_sha": "5a2e42cb20951055271a71768b692a8da4f22122",
           "ts_mode": "internal_field:generated_at",
-          "ts": "2026-12-24T12:51:21Z",
-          "age_hours": 18.06,
+          "ts": "2026-12-25T12:41:28Z",
+          "age_hours": 3.27,
           "live_public_repos": 92,
           "artifact_count": null,
           "state": "UNKNOWN",
@@ -166,7 +166,7 @@
           "repo": "rtynbirf/karta",
           "branch": "main",
           "path": "karta.md",
-          "stamp": "2026-12-24T12:51:21Z",
+          "stamp": "2026-12-25T12:41:28Z",
           "delta_hours": 0.0,
           "state": "INTACT",
           "reason": "projection stamp matches producer run"
