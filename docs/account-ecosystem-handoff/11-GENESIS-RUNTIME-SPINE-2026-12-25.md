@@ -33,3 +33,12 @@
 
 ## Next action
 Obtain independent review of PR #291, resolve any findings, and merge only through the canonical branch-protection path. After engineering acceptance, continue provider-backed media adapters, binary artifact storage and independent media QA without crossing the active production freeze.
+
+
+### 2026-12-25 · PR #291 scoped-integrity follow-up — exact HEAD reverified
+
+- Consolidated branch advanced to exact HEAD `193a3bb4f617d5226ec90cebed7acdddacf4bd43`; PR #291 remains ready for review, mergeable, open and unmerged.
+- Added scoped-integrity regression: `verify_integrity(names=[...])` retains full invalidation ancestry context, preventing a descendant from escaping detection when its invalidated parent is outside the requested audit subset. Distributed runtime suite: 28 methods.
+- Exact-head `genesis-v05-watch` run `51736861214`: SUCCESS; `agent-pr-gate` + `selftest` run `51736868391`: SUCCESS.
+- Independent review remains absent. Do not merge or mark ACCEPTED until review is recorded.
+- Production remains PAUSED / operational freeze ACTIVE; no episode content, assets, G0–G7, human approvals, release authorization or production execution changed.
