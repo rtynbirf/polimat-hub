@@ -44,4 +44,8 @@
 ## Первое действие следующего исполнителя
 
 Прочитать все восемь документов пакета, затем повторно проверить живое состояние GitHub и открытые PR/issues. Не начинать с повторной инвентаризации с нуля: использовать этот пакет как стартовую точку, обновляя факты с датой, ссылкой и SHA/ID доказательства.
-11. [15 — Срез сессии 2026-12-28](15-SESSION-HANDOFF-2026-12-28.md) — Protohuman V6 readiness, SINGULYAR family audit, GENESIS-V05 live gates and account SSOT reconciliation.
+11. [11 — Срез сессии 2026-12-15 · Universal Agent](11-SESSION-HANDOFF-2026-12-15-UNIVERSAL-AGENT.md).
+12. [12 — Срез сессии 2026-12-15 · FOND R1215](12-SESSION-HANDOFF-2026-12-15-FOND-R1215.md).
+13. [13 — Срез сессии 2026-12-15 · завершение реестра](13-SESSION-HANDOFF-2026-12-15-REGISTRY-COMPLETION.md).
+14. [14 — Срез сессии 2026-12-15 · приёмка R1215](14-SESSION-HANDOFF-2026-12-15-ACCEPTANCE-R1215.md).
+15. [15 — Срез сессии 2026-12-28](15-SESSION-HANDOFF-2026-12-28.md) — Protohuman V6 readiness, SINGULYAR family audit, GENESIS-V05 live gates and account SSOT reconciliation.
