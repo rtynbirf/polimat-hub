@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "guard": "СВЯЗЬ-СТРАЖ",
-  "generated_at": "2026-12-28T07:26:01Z",
+  "generated_at": "2026-12-28T08:27:52Z",
   "watch_repo": "rtynbirf/polimat-hub",
-  "watch_head": "bc2e8387517ad90a6cec6bb71f6703570d75802a",
+  "watch_head": "926c0ff4c32dac27ea8f9b406d06ac77c96c65ac",
   "chain_ok": false,
   "overall": "STALE",
   "chains": [
@@ -19,9 +19,9 @@
           "git_blob_sha": "327de8dce5577b5b2c30ae59be887f3b1a990aa7",
           "ts_mode": "file_commit_date",
           "ts": "2026-12-12T10:18:10Z",
-          "age_hours": 381.13,
+          "age_hours": 382.16,
           "state": "STALE",
-          "reason": "producer data is 381.1h old (limit 336h)"
+          "reason": "producer data is 382.2h old (limit 336h)"
         },
         {
           "kind": "consumer_reference",
@@ -47,7 +47,7 @@
           "branch": "rumu",
           "environment": "github-pages",
           "deployed_sha": "dc8faf61caf276b917866e1cecabaf63c60935ac",
-          "deployed_at": "2026-12-28T01:03:53Z",
+          "deployed_at": "2026-12-28T08:01:46Z",
           "deploy_status": "success",
           "head_sha": "dc8faf61caf276b917866e1cecabaf63c60935ac",
           "state": "INTACT",
@@ -65,12 +65,14 @@
           "repo": "rtynbirf/rtynbirf.github.io",
           "branch": "main",
           "path": "numbers.json",
-          "git_blob_sha": "685cb8e2c21e1d82b4ae47f093f6fd1a3e12fc23",
+          "git_blob_sha": "485bd436791eb35942b7a316839470d51f994255",
           "ts_mode": "internal_field:generated_at",
-          "ts": "2026-12-15T09:39:20Z",
-          "age_hours": 309.78,
-          "state": "STALE",
-          "reason": "producer data is 309.8h old (limit 168h)"
+          "ts": "2026-12-28T08:26:01Z",
+          "age_hours": 0.03,
+          "live_public_repos": 93,
+          "artifact_count": 93,
+          "reason": "count consistent with live API (93)",
+          "state": "INTACT"
         },
         {
           "kind": "consumer_reference",
@@ -103,36 +105,15 @@
           "repo": "rtynbirf/rtynbirf.github.io",
           "branch": "main",
           "environment": "github-pages",
-          "deployed_sha": "a85e86cdfff294f38b76b1fcfa1d4efd8f7bef72",
-          "deployed_at": "2026-12-28T07:16:52Z",
+          "deployed_sha": "cd102373a434421d9662e78e4f66dff32067ec63",
+          "deployed_at": "2026-12-28T08:26:07Z",
           "deploy_status": "success",
-          "head_sha": "2ef4e06e8b900924fa43d3df88de888421b22186",
-          "probes": [
-            {
-              "path": "numbers.json",
-              "live_sha256": "aad1ba50a1296dce",
-              "repo_sha256": "aad1ba50a1296dce",
-              "state": "MATCH"
-            },
-            {
-              "path": "index.html",
-              "live_sha256": "686050ff1ab2e82e",
-              "repo_sha256": "686050ff1ab2e82e",
-              "state": "MATCH"
-            },
-            {
-              "path": "svyaz/index.html",
-              "live_sha256": "5e7789566868e946",
-              "repo_sha256": "5e7789566868e946",
-              "state": "MATCH"
-            }
-          ],
-          "head_ahead_by": 2,
-          "state": "DEGRADED",
-          "reason": "deployed SHA a85e86cdff behind HEAD 2ef4e06e8b (by 2 commits), but served content matches HEAD — deploy lag on non-served/low-value commits"
+          "head_sha": "cd102373a434421d9662e78e4f66dff32067ec63",
+          "state": "INTACT",
+          "reason": "deployed commit == source branch HEAD, deploy success"
         }
       ],
-      "verdict": "STALE"
+      "verdict": "INTACT"
     },
     {
       "id": "karta-projection",
@@ -146,7 +127,7 @@
           "git_blob_sha": "eab97983dbc42ca032ec62e47adb075b0d446f5b",
           "ts_mode": "internal_field:generated_at",
           "ts": "2026-12-27T12:10:33Z",
-          "age_hours": 19.26,
+          "age_hours": 20.29,
           "live_public_repos": 93,
           "artifact_count": null,
           "state": "UNKNOWN",
@@ -172,7 +153,7 @@
     }
   ],
   "sirena": {
-    "action": "unchanged",
+    "action": "updated",
     "issue": 154
   }
 }
