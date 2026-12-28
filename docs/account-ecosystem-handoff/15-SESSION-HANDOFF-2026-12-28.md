@@ -24,10 +24,10 @@
 
 ### Изменено
 
-1. **PROTOHUMAN:** [protochelovek#2](https://github.com/rtynbirf/protochelovek/pull/2), branch `agent/v6-readiness-audit`, HEAD `dbad0b385e91f547109cb7ac63cc3fe581c508b4`. Добавлен аудит 11 условий. PR open, mergeable=true; workflows не обнаружены. Вердикт: NOT READY — запуск запрещён.
-2. **SINGULYAR:** [singulyar#294](https://github.com/rtynbirf/singulyar/pull/294), branch `docs/einnoe-okno-family-audit`, HEAD `4eedf3b9cfa516e0d62af761c0025bcbd7f0aa7c`. Добавлены три карточки для communication-map, legacy-proposal-43 и one-screen-mockup; обновлён индекс пилотной партии. Вместе с прежней карточкой EMERGENT prototype покрыто 4/55 вне-реестровых HTML. PR open, mergeable=true; workflows не обнаружены. Код/двери/контракты не менялись.
+1. **PROTOHUMAN:** [protochelovek#2](https://github.com/rtynbirf/protochelovek/pull/2), branch `agent/v6-readiness-audit`, HEAD `dbad0b385e91f547109cb7ac63cc3fe581c508b4`. Добавлен аудит 11 условий. PR open, mergeable=true; CodeQL, летопись-страж, FENS/gitleaks, zizmor и protocol-verify завершились action_required (runs 52292733205, 52292733673, 52292732889, 52292732934, 52292733615); PASS не заявляется. Вердикт: NOT READY — запуск запрещён.
+2. **SINGULYAR:** [singulyar#294](https://github.com/rtynbirf/singulyar/pull/294), branch `docs/einnoe-okno-family-audit`, HEAD `4eedf3b9cfa516e0d62af761c0025bcbd7f0aa7c`. Добавлены три карточки для communication-map, legacy-proposal-43 и one-screen-mockup; обновлён индекс пилотной партии. Вместе с прежней карточкой EMERGENT prototype покрыто 4/55 вне-реестровых HTML. PR open, mergeable=true. После создания PR exact-HEAD CI: 6/7 workflows SUCCESS; sovereign oracle run 52292327406 FAILURE на сверке pin cell-swarm после 3×90s retries. Код/двери/контракты не менялись; PR не merge-ready.
 3. **Account SSOT:** [index#29](https://github.com/rtynbirf/index/pull/29), branch `docs/register-new-active-bodies`, HEAD `79c6bd87ecaabdb681648261f4c4bec1a9db8fd5`. Добавлены активные `pid-integrity` и `protochelovek`; read-back 94/94, missing=0, extra=0. PR open, mergeable=true; workflows не обнаружены.
-4. **Initiative journal:** [rtynbirf#48](https://github.com/rtynbirf/rtynbirf/pull/48), branch `docs/session-2026-12-28-continuation`, HEAD `165a0a20a472faa35e1266caf6be901fadc8a8bf`. Добавлены append-only записи Protohuman/SINGULYAR/GENESIS-V05 и SSOT. PR open, mergeable=true; CodeQL, летопись-страж и protocol-verify QUEUED на момент handoff.
+4. **Initiative journal:** [rtynbirf#48](https://github.com/rtynbirf/rtynbirf/pull/48), branch `docs/session-2026-12-28-continuation`, HEAD `165a0a20a472faa35e1266caf6be901fadc8a8bf`. Добавлены append-only записи Protohuman/SINGULYAR/GENESIS-V05 и SSOT. PR open, mergeable=true; CodeQL, летопись-страж, zizmor и protocol-verify завершились action_required на exact HEAD (runs 52292910424, 52292910919, 52292910237, 52292910921); PASS не заявляется.
 
 ### Проверки и блокеры
 
@@ -60,3 +60,10 @@
 **Критерий готовности:** определения однозначны; алгоритм и параметры воспроизводимы; synthetic tests покрывают положительные, отрицательные, граничные и missing-data cases; ни один реальный проект не анализируется; запуск всё ещё запрещён до всех 11 условий.
 
 **Что не повторять:** не перечитывать с нуля весь корпус; использовать текущие SHA и PR #2/#294/#29/#48. Не повторять поиск по index/projects.json — разница 94/92 уже доказана. Не менять cell-swarm ledger/pin и не обходить GENESIS global freeze.
+
+
+### Correction after PR creation · polimat-hub own append-only observer
+
+- PR [polimat-hub#159](https://github.com/rtynbirf/polimat-hub/pull/159) unexpectedly includes automated append-only changes to `dm/ledger.jsonl` (records 252–254) and a refreshed `dm/state.json`. These writes were made by the repository's observation automation after branch pushes, not by the documentation update.
+- Live main at the same time: ledger 251 records; state `ОСТАНОВ/TAMPERED`, `chain.n=40` (valid prefix). The PR branch has 254 records; chain remains `TAMPERED`. This is the pre-existing R-018 integrity stop, not a recovery.
+- PR #159 body was corrected to disclose the side effect and explicitly prohibit merge until R-018 and the append-only branch delta are independently reviewed. No ledger rewrite, force-push or recovery attempt was made.
