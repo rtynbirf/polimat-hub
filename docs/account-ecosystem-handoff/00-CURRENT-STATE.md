@@ -93,3 +93,41 @@
 - **Догон 5 high-алертов dependabot исполнен и верифицирован:** ws GHSA-37g9-w4hg-h9qr — singulyar#254 MERGED squash `43a8b62ec1` (ws 8.22.2→8.23.2 ×4 LINK + server лочфайл сведён с манифестом); DEP#1/#2/#3/#6/#7 state=fixed (fixed_at 2026-12-15T17:01Z); открытых dep-алертов singulyar = 0 (OBSERVED).
 - **INIT-S-001 пилот §7 исполнен:** singulyar#255 MERGED squash `cf8bc35b5e68` — карточки §4 (хаб ·00 KEEP; ЛАДОМ ·31 KEEP + риски CSP/вес; EMERGENT prototype KEEP-UNKNOWN, 0 входящих в дереве); живая сверка счётчиков: HTML 102 (+3 к ТЗ-снимку), реестр 53, маршруты 52/52, вне-реестровых 50, удалённых 0. Вердикт §7: reconciled — ВЫПОЛНЕН; карточки 3/102; трассировка/карта/ADR не начаты → ACTIVE. CI head `01fb2b0a670d` 15/15, oracle success (M-11 OBSERVED). Пин генома сведён штатно (genome-drift mode=fix run `49599725630` success).
 - **Ключ-носитель:** токен из сессии истёк (401) → владелец выдал живой ghp_-ключ; discipline носителя — территория владельца (табу-запрет на тему ключа соблюдён: секреты не печатались).
+
+
+---
+
+## 8. Срез 2026-12-28 — INIT-GEN-001 / GENESIS R0 self-audit
+
+**Инициатива:** INIT-GEN-001 остаётся ACTIVE. Основная орбита — rtynbirf/genesis-v05. Проектная пауза производства остаётся ACTIVE; operational_freeze также ACTIVE. Никаких production runs, EP003 G4, генерации эпизодов, записи звука, аниматики, монтажа, QC, упаковки или релиза не выполнялось.
+
+### PR #291 — текущая точка и проверки
+
+- HEAD: 8de217b70ccfeba206344203e031c160aef14ce2, ветка agent/genesis-r0-intent-spine-v11.
+- Current main: 1515b6754889290248aabec84bcbdf0c1be5e5d7.
+- Divergence: 141 commits ahead / 18 behind.
+- Exact-HEAD push watch 52252042413 — SUCCESS; PR watch 52252047603 — SUCCESS; agent PR gate 52252047605 — SUCCESS.
+- **Важное уточнение:** agent PR gate SUCCESS не доказывает применение политики. Текущий agent_pr_gate.py возвращает 0 для нераспознанного имени ветки до проверки PAUSE и protected paths. Ветка PR #291 не соответствует managed pattern agent/<role>/<product>/G[0-7]. Это false-green именно для enforcement; обычные watch-тесты остаются успешными в пределах их покрытия.
+- Независимых review submissions: 0. PR открыт, не слит и не готов к слиянию.
+
+### Подтверждённые блокеры
+
+1. **P0 — аутентичность NOT_EXECUTED:** intent_envelope_v01.py принимает caller-supplied producer label, отличный от producer payload, и unkeyed digest. Подписи и trusted identity lookup нет. Производитель может назвать собственную декларацию свидетельством другого участника. Это не независимое доказательство и не может разрешать redispatch. До подключения существующего authenticated witness путь остаётся UNKNOWN; повторное исполнение блокируется.
+2. **P0 — gate fail-open:** unmanaged branch early-return в agent_pr_gate.py обходит PAUSE/protected-path checks. Подтверждение внесено в существующий governance маршрут genesis-v05 issues #57/#70; защищённые gate/rule файлы не изменялись.
+3. **P0 — protected paths:** PR #291 меняет AGENTS.md и .github/** при том, что AGENT_WORK_RULES.json объявляет эти пути global_forbidden для обычных runtime PR. Изменения должны быть удалены из runtime diff или проведены по разрешённому governance маршруту.
+4. **P1 — overlap:** media_adapters_v07.py и test_media_adapters_v07.py byte-identical в PR #291 и #295; workflow changes пересекаются, но различаются. Двойное слияние запрещено до выбора единственного runtime owner.
+5. **P1 — QA scope:** FinalMasterQAWorker проверяет хеш/размер/контейнер/потоки/длительность; VisualMediaQAWorker — ограниченные визуальные патологии. Это техническая QA, не семантическая проверка содержания, идентичности персонажей, повествования и соответствия человеческому намерению.
+6. **P1 — интеграционная готовность:** ветка PR #291 отстаёт от current main на 18 commits; текущий CI не заменяет сверку с актуальной базой и независимый review.
+
+PR #289 и #290 закрыты без слияния. PR #295 остаётся открытым с зафиксированным overlap. PR #291 остаётся BLOCKED / NOT MERGE-READY.
+
+### Другие открытые хвосты
+
+- polymath-os PR #78 закрыт без слияния после проверки орбит: прямой задачи в активных INIT-S-001/INIT-GEN-001 нет; main не изменён.
+- Исследовательские проверки X.3.5–X.3.7 собраны в external genesis-engine-project/genesis PR #235 (Draft, не слит): это программно-документальная проверка источников/структуры, не эмпирическое или научное подтверждение. PR #233/#234 закрыты как superseded.
+- PR #201 в genesis-engine-project/genesis остаётся открытым/behind main; исправление строк MANIFEST X.3.3–X.3.7 ещё не находится в main.
+- Реестр инициатив: append-only self-audit добавлен в draft PR rtynbirf/rtynbirf#46; PR #45 закрыт как superseded из-за посторонних dm/ledger.jsonl и dm/state.json изменений на его ветке. Эти append-only файлы не сливались.
+
+### Следующий шаг
+
+Сначала привести PR #291 к безопасной и проверяемой форме: reconcile с current main; убрать/разделить protected-path изменения через #57/#70; сохранить UNKNOWN и запрет redispatch без аутентифицированного свидетеля; закрепить единственного владельца media-store изменений. Не сливать PR и не снимать production pause до независимой проверки и отдельного разрешения.
