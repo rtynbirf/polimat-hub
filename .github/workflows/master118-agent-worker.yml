@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: Checkout trusted base
         uses: actions/checkout@v7
+          with:
+            persist-credentials: false
         with:
           ref: ${{ inputs.target_branch }}
           persist-credentials: false
