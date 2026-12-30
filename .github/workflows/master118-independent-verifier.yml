@@ -19,13 +19,15 @@ jobs:
     steps:
       - name: Checkout trusted default branch
         uses: actions/checkout@v7
+          with:
+            persist-credentials: false
         with:
           ref: main
           persist-credentials: false
           fetch-depth: 0
 
       - name: Download executor evidence
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0 канон М-28
         with:
           github-token: ${{ github.token }}
           repository: ${{ github.repository }}
@@ -218,7 +220,7 @@ jobs:
 
       - name: Upload verifier receipt
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: master118-verifier-receipt-${{ github.event.workflow_run.id }}
           path: verifier-evidence/
