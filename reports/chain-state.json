@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "guard": "СВЯЗЬ-СТРАЖ",
-  "generated_at": "2026-12-30T02:58:47Z",
+  "generated_at": "2026-12-30T12:14:14Z",
   "watch_repo": "rtynbirf/polimat-hub",
-  "watch_head": "dfcd721fcae95e1a0eced4aa1804fbbdd505f255",
+  "watch_head": "3a1eb187058c62439833d7ebf84c3f8f6ec7e296",
   "chain_ok": false,
   "overall": "BROKEN",
   "chains": [
@@ -19,7 +19,7 @@
           "git_blob_sha": "85c5114424069f63fb4694f73845ba052cfbb906",
           "ts_mode": "file_commit_date",
           "ts": "2026-12-28T09:30:43Z",
-          "age_hours": 41.47,
+          "age_hours": 50.72,
           "state": "INTACT",
           "reason": "artifact fresh and consistent"
         },
@@ -47,7 +47,7 @@
           "branch": "rumu",
           "environment": "github-pages",
           "deployed_sha": "1edd1ccad31fbde654446f9ee254b5e63fb717b9",
-          "deployed_at": "2026-12-29T22:54:55Z",
+          "deployed_at": "2026-12-30T11:17:18Z",
           "deploy_status": "success",
           "head_sha": "1edd1ccad31fbde654446f9ee254b5e63fb717b9",
           "state": "INTACT",
@@ -68,7 +68,7 @@
           "git_blob_sha": "485bd436791eb35942b7a316839470d51f994255",
           "ts_mode": "internal_field:generated_at",
           "ts": "2026-12-28T08:26:01Z",
-          "age_hours": 42.54,
+          "age_hours": 51.8,
           "live_public_repos": 95,
           "artifact_count": 93,
           "state": "BROKEN",
@@ -105,10 +105,10 @@
           "repo": "rtynbirf/rtynbirf.github.io",
           "branch": "main",
           "environment": "github-pages",
-          "deployed_sha": "b3b6bafb84526073481f1242c33ffc52dd66ec11",
-          "deployed_at": "2026-12-29T23:33:01Z",
+          "deployed_sha": "447158d3a860656c4670e5782e4004e1fcad6307",
+          "deployed_at": "2026-12-30T10:49:51Z",
           "deploy_status": "success",
-          "head_sha": "f7a17d96a8f556dd0b848082f28c43d4a6c129e2",
+          "head_sha": "c570b1f1d3b105994db8d2b0a0b11cbe581a829e",
           "probes": [
             {
               "path": "numbers.json",
@@ -131,7 +131,7 @@
           ],
           "head_ahead_by": 2,
           "state": "DEGRADED",
-          "reason": "deployed SHA b3b6bafb84 behind HEAD f7a17d96a8 (by 2 commits), but served content matches HEAD — deploy lag on non-served/low-value commits"
+          "reason": "deployed SHA 447158d3a8 behind HEAD c570b1f1d3 (by 2 commits), but served content matches HEAD — deploy lag on non-served/low-value commits"
         }
       ],
       "verdict": "BROKEN"
@@ -148,7 +148,7 @@
           "git_blob_sha": "bd049e00c5ca432a7f1b987fe17d0d55553c6f03",
           "ts_mode": "internal_field:generated_at",
           "ts": "2026-12-29T14:01:22Z",
-          "age_hours": 12.96,
+          "age_hours": 22.21,
           "live_public_repos": 95,
           "artifact_count": null,
           "state": "UNKNOWN",
