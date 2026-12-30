@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0",
   "guard": "СВЯЗЬ-СТРАЖ",
-  "generated_at": "2026-12-30T15:10:47Z",
+  "generated_at": "2026-12-30T15:16:34Z",
   "watch_repo": "rtynbirf/polimat-hub",
-  "watch_head": "76f1fc517f2582191e36cf99622137dc7055aa85",
+  "watch_head": "a559737b6f3de1db23fe8aa245b577a039dbb7a4",
   "chain_ok": false,
   "overall": "BROKEN",
   "chains": [
@@ -19,7 +19,7 @@
           "git_blob_sha": "85c5114424069f63fb4694f73845ba052cfbb906",
           "ts_mode": "file_commit_date",
           "ts": "2026-12-28T09:30:43Z",
-          "age_hours": 53.67,
+          "age_hours": 53.76,
           "state": "INTACT",
           "reason": "artifact fresh and consistent"
         },
@@ -68,7 +68,7 @@
           "git_blob_sha": "984de26cc68aeb9d4e09d1a653f73df56e07a813",
           "ts_mode": "internal_field:generated_at",
           "ts": "2026-12-30T15:07:13Z",
-          "age_hours": 0.06,
+          "age_hours": 0.16,
           "live_public_repos": 95,
           "artifact_count": 95,
           "reason": "count consistent with live API (95)",
@@ -126,7 +126,7 @@
           "git_blob_sha": "6ea7d7d478ffb915fd5a823dff2d0aa13d82129d",
           "ts_mode": "internal_field:generated_at",
           "ts": "2026-12-30T13:13:51Z",
-          "age_hours": 1.95,
+          "age_hours": 2.05,
           "live_public_repos": 95,
           "artifact_count": null,
           "state": "UNKNOWN",
