@@ -162,7 +162,7 @@ jobs:
             "$PR_NUMBER" "$PR_URL" "$BRANCH" "$TARGET_BRANCH" > .agent-evidence/pr.json
       - name: Upload reproducible evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2 канон М-28
+        uses: actions/upload-artifact@v7
         with:
           name: master118-${{ inputs.task_id }}-evidence-${{ github.run_id }}
           path: .agent-evidence/
