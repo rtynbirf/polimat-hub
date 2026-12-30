@@ -18,9 +18,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Checkout trusted default branch
-        uses: actions/checkout@v7
-          with:
-            persist-credentials: false
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 канон М-28
         with:
           ref: main
           persist-credentials: false
@@ -220,7 +218,7 @@ jobs:
 
       - name: Upload verifier receipt
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7 канон М-28
         with:
           name: master118-verifier-receipt-${{ github.event.workflow_run.id }}
           path: verifier-evidence/
