@@ -475,6 +475,19 @@ def observe(url):
 
 def tick(ledger, observe_url, emit):
     led = read_ledger(ledger)
+    # FAIL-CLOSED (polimat-hub#118, false-green прогона 52922668127): тик на порваной
+    # цепи лишь плодит мёртвые записи (автомат уже в ОСТАНОВе), а workflow раньше
+    # глотал любой код через `|| echo`. Теперь: порвана цепь -> тик не исполняется,
+    # журнал не дополняется, состояние не переписывается, код выхода 3 (красный CI).
+    ok, first_bad, _head = verify_chain(led)
+    if not ok:
+        snap = snapshot(led)
+        print(json.dumps(snap, ensure_ascii=False, indent=2))
+        print(f"FAIL-CLOSED: цепь журнала нарушена на записи #{first_bad} "
+              f"(state={snap['state']}, flags={snap['flags']}, chain.ok={snap['chain']['ok']}) — "
+              "тик не исполняется, журнал не дополняется; восстановление только по "
+              "доктрине репо (polimat-hub#118, R-018)", file=sys.stderr)
+        return 3
     fresh = observe(observe_url)
     last = None
     for e in led:
