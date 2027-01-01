@@ -269,6 +269,11 @@ def main(argv=None):
     # Exit with appropriate code
     if state.get("error"):
         error = state["error"]
+        # FIX-WF 2027-01-01: провал вслух — причина в stderr лога рана, а не только в
+        # state.json (раны 52837874982/52838735860 ушли с exit 5 молча: улика писалась
+        # в .agent-evidence/llm/state.json и терялась вместе с пустым артефактом).
+        print(f"llm_agent: executor failed: {error}", file=sys.stderr)
+        print(f"llm_agent: детали раундов и state.json — в out-dir {args.out_dir}", file=sys.stderr)
         if "Protected paths hit" in error:
             sys.exit(4)
         elif "Transport error" in error:

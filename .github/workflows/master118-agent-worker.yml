@@ -164,5 +164,9 @@ jobs:
         with:
           name: master118-${{ inputs.task_id }}-evidence-${{ github.run_id }}
           path: .agent-evidence/
+          # FIX-WF 2027-01-01: .agent-evidence — скрытая папка (точка); без include-hidden-files
+          # артефакт пуст («No files were found», раны 52837874982/52838735860) и state.json
+          # с причиной провала LLM-транспорта терялся — улики должны переживать красный ран.
+          include-hidden-files: true
           if-no-files-found: warn
           retention-days: 30
